@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+[build.environment]
+  NODE_VERSION = "22"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Old Conference Circuit products URL now points to top-level ecosystem products
+[[redirects]]
+  from = "/conferences/products/*"
+  to = "/products/"
+  status = 301
+# Development deploy refresh after updating research access password in Netlify.

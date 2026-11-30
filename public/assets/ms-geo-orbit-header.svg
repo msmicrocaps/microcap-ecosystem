@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" role="img" aria-labelledby="title">
+<title id="title">MS Microcaps and GeoInvesting — connected orbital identity</title>
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#078db4"/><stop offset="1" stop-color="#092a4b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e7a621"/><stop offset="1" stop-color="#f3bd46"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#07345e"/><stop offset=".55" stop-color="#096c81"/><stop offset="1" stop-color="#0085a7"/></linearGradient>
+</defs>
+<!-- Gold and blue orbital strokes link the two brands without occupying extra header height. -->
+<path d="M49 117 C17 61 129 16 299 18" fill="none" stroke="url(#gold)" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M305 18 C452 -2 656 9 719 71" fill="none" stroke="url(#blue)" stroke-width="4.7" stroke-linecap="round"/>
+<path d="M52 125 C143 183 531 179 703 115" fill="none" stroke="url(#blue)" stroke-width="5" stroke-linecap="round"/>
+<path d="M417 169 C555 171 673 148 709 107" fill="none" stroke="url(#gold)" stroke-width="4.6" stroke-linecap="round"/>
+<!-- Small orbital globe above the shared wordmark. -->
+<g fill="none" stroke="#0c3f65" stroke-width="2.3" opacity=".92">
+ <path d="M328 33 A47 47 0 0 1 422 33"/>
+ <path d="M349 10 Q375 3 401 10"/>
+ <path d="M375 0 V33"/>
+ <path d="M375 0 C359 8 356 20 356 33"/>
+ <path d="M375 0 C391 8 394 20 394 33"/>
+ <path d="M332 22 Q375 8 418 22"/>
+</g>
+<circle cx="625" cy="20" r="7" fill="#fff" stroke="#e8ae26" stroke-width="4"/>
+<circle cx="379" cy="168" r="7" fill="#fff" stroke="#087caa" stroke-width="4"/>
+<!-- Growing-bars MS cue -->
+<g fill="#087f98"><path d="M88 92h13v16H88z"/><path d="M106 79h13v29h-13z"/><path d="M124 67h13v41h-13z"/><path d="M142 54h13v54h-13z"/></g>
+<text x="169" y="101" fill="#0b2e50" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="61" letter-spacing="-2.3">MS Microcaps</text>
+<path d="M214 116 H579" stroke="#c99529" stroke-width="2.3"/>
+<text x="379" y="159" fill="url(#teal)" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="56" letter-spacing="-2" text-anchor="middle">GeoInvesting</text>
+</svg>

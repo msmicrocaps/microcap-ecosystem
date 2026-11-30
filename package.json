@@ -1,0 +1,22 @@
+{
+  "name": "msmicrocaps-ecosystem-showcase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 4321",
+    "build": "node scripts/generate-social-images.mjs && node scripts/import-conferences.mjs && next build",
+    "preview": "next start --hostname 0.0.0.0 --port 4321",
+    "start": "next start --hostname 0.0.0.0 --port 4321",
+    "import:conferences": "node scripts/import-conferences.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sharp": "^0.34.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

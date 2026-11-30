@@ -1,0 +1,95 @@
+import Icon from './Icon.jsx';
+import { event } from '../data/site.js';
+
+export default function SiteHeader({ pathname = '/' }) {
+  const isConferences = pathname === '/' || pathname.startsWith('/conferences/');
+  const isProducts = pathname === '/products/';
+  const isLegal = ['/disclaimer/', '/privacy/', '/terms/'].includes(pathname);
+
+  const circuitActive = isConferences;
+
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="site-head">
+        <div className="header-inner shell">
+          <a className="brand-logo" href="/" aria-label="Virtual Conferences by MS Microcaps and GeoInvesting">
+            <span className="conference-brand-title">Virtual Conferences</span>
+            <img src="/assets/ms-geo-orbit-header.svg" alt="MS Microcaps and GeoInvesting" width="760" height="180" decoding="async" fetchPriority="high" />
+          </a>
+          <nav className="nav" id="primary-nav" aria-label="Main navigation">
+            <details className="nav-circuit" id="circuit-dropdown">
+              <summary className={['nav-circuit-trigger', circuitActive && 'is-active'].filter(Boolean).join(' ')}>
+                Conferences <Icon name="chevron" size={15} />
+              </summary>
+              <div className="circuit-menu circuit-menu-focused">
+                <div className="circuit-menu-platform">
+                  <p className="circuit-menu-kicker">Discover the Circuit</p>
+                  <a href="/" className="circuit-menu-primary"><span>About Our Conference Platform</span><Icon name="arrow" size={17} /></a>
+                  <nav className="circuit-menu-shortcuts" aria-label="Other Conference Circuit pages">
+                    <a href="/conferences/december-2026/">December 15–16, 2026 Event</a>
+                    <a href="/conferences/december-2026/research/">Research Hub</a>
+                    <a href="/conferences/archive/">Past Conferences</a>
+                    <a href="/products/">Our Ecosystem</a>
+                  </nav>
+                </div>
+                <div className="circuit-menu-feature">
+                  <p className="circuit-menu-kicker">Upcoming virtual conference</p>
+                  <h3>December 15–16, 2026</h3>
+                  <p>Session times coming soon</p>
+                  <div className="ticker-strip">
+                    {event.participants.filter(p => p.ticker && p.type !== 'Investor Pitch').map(p => (
+                      <span key={p.ticker}>{p.ticker}</span>
+                    ))}
+                  </div>
+                  <p className="circuit-feature-pitch">Investor Insights / Pitch: James Sbrolla (BRM.V, YES.V, YAY.V) · Investor Pitch: Diego La Torre</p>
+                  <div className="circuit-menu-actions">
+                    <a className="btn btn-gold btn-small" href="/conferences/december-2026/">Event Details <Icon name="arrow" size={16} /></a>
+                    <button type="button" className="btn btn-outline-light btn-small" data-free-pass>Get Free Pass</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <a
+              className="mobile-conference-link"
+              href="/"
+              aria-current={isConferences ? 'page' : undefined}
+            >
+              Conferences
+            </a>
+            <button
+              type="button"
+              className="header-pass-cta"
+              data-free-pass
+              aria-label="Get a free pass for the December 15–16, 2026 conference"
+            >
+              Free December 15–16, 2026 Conference Pass
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      {(isConferences || isProducts) && (
+        <nav className="circuit-subnav" aria-label="Conference Circuit sections">
+          <div className="shell circuit-subnav-inner">
+            <a href="/" aria-current={pathname === '/' || pathname === '/conferences/' ? 'page' : undefined}>Overview</a>
+            <a href="/conferences/december-2026/" aria-current={pathname === '/conferences/december-2026/' ? 'page' : undefined}>December 15–16, 2026 Event</a>
+            <a href="/conferences/december-2026/research/" aria-current={pathname.startsWith('/conferences/december-2026/research/') ? 'page' : undefined}>Research Hub</a>
+            <a href="/conferences/archive/" aria-current={pathname === '/conferences/archive/' ? 'page' : undefined}>Past Conferences</a>
+            <a href="/products/" aria-current={pathname === '/products/' ? 'page' : undefined}>Our Ecosystem</a>
+          </div>
+        </nav>
+      )}
+
+      {isLegal && (
+        <nav className="circuit-subnav legal-subnav" aria-label="Legal pages">
+          <div className="shell circuit-subnav-inner">
+            <a href="/disclaimer/" aria-current={pathname === '/disclaimer/' ? 'page' : undefined}>Disclaimer</a>
+            <a href="/privacy/" aria-current={pathname === '/privacy/' ? 'page' : undefined}>Privacy Policy</a>
+            <a href="/terms/" aria-current={pathname === '/terms/' ? 'page' : undefined}>Terms of Use</a>
+          </div>
+        </nav>
+      )}
+    </>
+  );
+}
