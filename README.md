@@ -1,4 +1,5 @@
 # MS Microcaps — showcase website (draft v0.1)
+
 A **public showcase** for Research, Portfolios, Conference Circuit, and Technology. Not a members portal. The latest design mockup informs the typography, palette and homepage hierarchy.
 
 Built with **Next.js** (App Router) and deployed on Netlify.
