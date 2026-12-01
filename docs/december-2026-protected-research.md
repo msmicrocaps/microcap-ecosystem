@@ -14,7 +14,7 @@ In Netlify site settings > Environment Variables, set these **as secret variable
 
 Do not commit either value, paste them into issues, expose them via public build variables, or put them into HTML. Redeploy the **development** branch after saving. Both variables must exist for the gate to enable. Keep them stable after launch or existing sessions will be invalidated.
 
-Research routes and Zoom integration currently **only function on** `development--msecosystem.netlify.app`. Production go-live requires an explicit review and change to the allowed hosts in the registration and research endpoints.
+Research routes and Zoom integration currently function on `development--msecosystem.netlify.app` and on local Next.js hosts during development (when env vars are set). Production go-live requires an explicit review and allowlisting of production hosts via `ALLOWED_INTEGRATION_HOSTS` (or updating `lib/env.js`).
 
 ## Registration flow
 

@@ -1,3 +1,5 @@
+import { getFmpConfig } from '../../../lib/env.js';
+
 // Temporary diagnostics for the FMP mini-chart on the development site.
 // Returns only sanitized status. Never include credentials, proxy URLs,
 // authorization headers, or raw upstream responses.
@@ -8,9 +10,8 @@ function reply(stage, details = {}) {
 }
 export async function GET(request) {
   if(request.method!=="GET")return new Response(null,{status:405});
-  const token=process.env.FMP_PROXY_KEY;
-  const base=process.env.FMP_PROXY_BASE_URL;
-  if(!token||!base)return reply("environment_missing",{
+  const { proxyKey: token, proxyBaseUrl: base, configured } = getFmpConfig();
+  if(!configured)return reply("environment_missing",{
     proxyKeyPresent:Boolean(token),proxyBasePresent:Boolean(base)
   });
   let endpoint;

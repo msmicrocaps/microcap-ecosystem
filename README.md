@@ -13,13 +13,23 @@ npm run dev
 
 Open `http://localhost:4321`. To build: `npm run build`. Preview the production build with `npm run preview`.
 
+### Local environment variables
+
+Create a gitignored `.env.local` with Zoom, research, and FMP values for local API testing. Restart `npm run dev` after changing it.
+
+Showcase pages work without env vars. These backend features need secrets:
+
+- Zoom / Free Pass registration → `ZOOM_*`
+- Protected research access → `RESEARCH_ACCESS_PASSWORD`, `RESEARCH_SESSION_SECRET`
+- FMP mini-charts → `FMP_PROXY_BASE_URL`, `FMP_PROXY_KEY`
+
 ## Deploy on Netlify
 
 1. Create a Git repository with these files and connect it to Netlify.
 2. Netlify recognizes `netlify.toml`: command `npm run build`. Use the Netlify Next.js runtime (do not set a static `publish` folder).
 3. Deploy to a Netlify preview URL first. Do not change DNS until reviewed.
 4. Optional `NEXT_PUBLIC_SITE_URL` (or `PUBLIC_SITE_URL`) sets the canonical deployment hostname; change it if the umbrella domain changes.
-5. **Registration is deliberately disabled** until an actual, tested provider is ready. Zoom registration and research access currently only enable on the development Netlify host when the required function environment variables are set.
+5. Zoom registration and research access enable on `development--msecosystem.netlify.app` (and local Next.js during development) when the required Function environment variables are set. Production/custom domains stay disabled until explicitly allowlisted via `ALLOWED_INTEGRATION_HOSTS`.
 6. Change brand tokens in `src/styles/global.css`, copy in `src/data/site.js`, and shared chrome in `src/components/SiteHeader.jsx` / `SiteFooter.jsx`.
 
 ## Archive: Google Sheet → exported CSV tabs
