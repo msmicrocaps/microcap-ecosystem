@@ -28,7 +28,7 @@ export default function SiteHeader({ pathname = '/' }) {
                   <a href="/" className="circuit-menu-primary"><span>About Our Conference Platform</span><Icon name="arrow" size={17} /></a>
                   <nav className="circuit-menu-shortcuts" aria-label="Other Conference Circuit pages">
                     <a href="/conferences/december-2026/">December 15–16, 2026 Event</a>
-                    <a href="/conferences/december-2026/research/">Research Hub</a>
+                    <a href="/conferences/december-2026/research/">Conference Research Hub</a>
                     <a href="/conferences/archive/">Past Conferences</a>
                     <a href="/products/">Our Ecosystem</a>
                   </nav>
@@ -74,7 +74,7 @@ export default function SiteHeader({ pathname = '/' }) {
           <div className="shell circuit-subnav-inner">
             <a href="/" aria-current={pathname === '/' || pathname === '/conferences/' ? 'page' : undefined}>Overview</a>
             <a href="/conferences/december-2026/" aria-current={pathname === '/conferences/december-2026/' ? 'page' : undefined}>December 15–16, 2026 Event</a>
-            <a href="/conferences/december-2026/research/" aria-current={pathname.startsWith('/conferences/december-2026/research/') ? 'page' : undefined}>Research Hub</a>
+            <a href="/conferences/december-2026/research/" aria-current={pathname.startsWith('/conferences/december-2026/research/') ? 'page' : undefined}>Conference Research Hub</a>
             <a href="/conferences/archive/" aria-current={pathname === '/conferences/archive/' ? 'page' : undefined}>Past Conferences</a>
             <a href="/products/" aria-current={pathname === '/products/' ? 'page' : undefined}>Our Ecosystem</a>
           </div>
