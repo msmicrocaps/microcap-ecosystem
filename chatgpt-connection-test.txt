@@ -1,0 +1,5 @@
+ChatGPT repository connection test
+Date: 2026-12-01
+Repository: msmicrocaps/microcap-ecosystem
+Branch: dev
+Purpose: Verify direct commits from ChatGPT without a local clone.
