@@ -16,7 +16,6 @@ Do not commit either value, paste them into issues, expose them via public build
 
 Research routes and Zoom integration currently function on `development--msecosystem.netlify.app` and on local Next.js hosts during development (when env vars are set). Production go-live requires an explicit review and allowlisting of production hosts via `ALLOWED_INTEGRATION_HOSTS` (or updating `lib/env.js`).
 
-
 ## Registration flow
 1. Attendee registers via either embedded site registration form.
 2. `/api/webinar-register` first waits for successful Zoom Webinar registration.
