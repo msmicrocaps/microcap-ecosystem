@@ -3,3 +3,5 @@ Date: 2026-12-01
 Repository: msmicrocaps/microcap-ecosystem
 Branch: dev
 Purpose: Verify direct commits from ChatGPT without a local clone.
+
+Deployment retest: 2026-12-01 — after Vercel/GitHub account connection correction.
