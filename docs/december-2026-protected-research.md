@@ -16,8 +16,8 @@ Do not commit either value, paste them into issues, expose them via public build
 
 Research routes and Zoom integration currently function on `development--msecosystem.netlify.app` and on local Next.js hosts during development (when env vars are set). Production go-live requires an explicit review and allowlisting of production hosts via `ALLOWED_INTEGRATION_HOSTS` (or updating `lib/env.js`).
 
-## Registration flow
 
+## Registration flow
 1. Attendee registers via either embedded site registration form.
 2. `/api/webinar-register` first waits for successful Zoom Webinar registration.
 3. On verified success, if both private research secrets are configured, it sets a signed, HttpOnly, Secure, SameSite=Lax research session cookie with a 30-day duration and sends the shared conference password **in the successful registration JSON response only**. It never outputs the password for failed registrations or unauthenticated GETs.
