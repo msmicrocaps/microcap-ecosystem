@@ -72,10 +72,10 @@ export default function SiteHeader({ pathname = '/' }) {
       {(isConferences || isProducts) && (
         <nav className="circuit-subnav" aria-label="Conference Circuit sections">
           <div className="shell circuit-subnav-inner">
-            <a href="/" aria-current={pathname === '/' || pathname === '/conferences/' ? 'page' : undefined}>Overview</a>
             <a href="/conferences/december-2026/" aria-current={pathname === '/conferences/december-2026/' ? 'page' : undefined}>December 15–16, 2026 Event</a>
             <a href="/conferences/december-2026/research/" aria-current={pathname.startsWith('/conferences/december-2026/research/') ? 'page' : undefined}>Conference Research Hub</a>
             <a href="/conferences/archive/" aria-current={pathname === '/conferences/archive/' ? 'page' : undefined}>Past Conferences</a>
+            <a href="/" aria-current={pathname === '/' || pathname === '/conferences/' ? 'page' : undefined}>Overview</a>
             <a href="/products/" aria-current={pathname === '/products/' ? 'page' : undefined}>Our Ecosystem</a>
           </div>
         </nav>
