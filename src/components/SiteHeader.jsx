@@ -13,9 +13,9 @@ export default function SiteHeader({ pathname = '/' }) {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-head">
         <div className="header-inner shell">
-          <a className="brand-logo" href="/" aria-label="Virtual Conferences by MS Microcaps and GeoInvesting">
-            <span className="conference-brand-title">Virtual Conferences</span>
-            <img src="/assets/ms-geo-orbit-header.svg" alt="MS Microcaps and GeoInvesting" width="760" height="180" decoding="async" fetchPriority="high" />
+          <a className="brand-logo conference-wordmark" href="/" aria-label="Microcap Conferences by MS Microcaps and GeoInvesting">
+            <span className="conference-wordmark-title">Microcap Conferences</span>
+            <span className="conference-wordmark-subtitle">by MS Microcaps and GeoInvesting</span>
           </a>
           <nav className="nav" id="primary-nav" aria-label="Main navigation">
             <details className="nav-circuit" id="circuit-dropdown">
