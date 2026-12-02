@@ -1878,13 +1878,14 @@ html:has(.circuit-subnav){scroll-padding-top:145px}
 .circuit-subnav .subnav-pass-cta{display:none}
 @media(min-width:761px){
  .site-head .nav > .header-pass-mobile{display:none}
- .circuit-subnav .subnav-pass-cta{display:inline-flex;margin-left:auto;max-width:300px;min-height:36px;padding:7px 12px;font-size:.78rem}
- .circuit-subnav-inner{flex-wrap:wrap}
+ .circuit-subnav .subnav-pass-cta{display:inline-flex;margin-left:auto;flex:0 1 auto;min-width:155px;max-width:300px;min-height:36px;padding:7px 12px;font-size:.78rem;white-space:normal}
+ .circuit-subnav-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;align-items:center;gap:4px}
+ .circuit-subnav-inner > a{flex:0 0 auto;padding-inline:clamp(6px,1vw,16px);font-size:clamp(.73rem,1vw,.87rem)}
 }
 @media(min-width:761px) and (max-width:1150px){
- .circuit-subnav-inner{gap:2px}
- .circuit-subnav a{padding-inline:9px;font-size:.78rem}
- .circuit-subnav .subnav-pass-cta{max-width:230px;font-size:.73rem}
+ .circuit-subnav-inner{gap:2px;width:calc(100% - 24px)}
+ .circuit-subnav-inner > a{padding-inline:7px;font-size:.73rem}
+ .circuit-subnav .subnav-pass-cta{max-width:230px;font-size:.73rem;padding-inline:8px}
 }
 @media(max-width:760px){
  .site-head .nav{flex-wrap:wrap}
