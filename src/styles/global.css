@@ -1861,3 +1861,35 @@ html:has(.circuit-subnav){scroll-padding-top:145px}
 @media(max-width:800px){.fc-hero-inner{grid-template-columns:1fr;gap:27px;padding-top:42px;padding-bottom:42px}.fc-hero-aside{max-width:600px}.fc-section{padding-top:50px;padding-bottom:53px}.fc-about-layout,.fc-ecosystem-layout{grid-template-columns:1fr;gap:12px}.fc-section-heading{align-items:flex-start;flex-direction:column;gap:12px}.fc-video-section-heading{align-items:flex-start}.fc-ecosystem-links{margin-top:10px}}
 @media(max-width:600px){.fc-hero-inner{padding-top:28px;padding-bottom:30px}.fc-hero h1{font-size:clamp(2.25rem,9.2vw,3.1rem)}.fc-hero-aside{padding:21px}.fc-hero-aside-title{margin:17px 0 16px}.fc-benefit-band,.fc-process-band{padding:43px 0 47px}.fc-benefits,.fc-process-list{grid-template-columns:1fr}.fc-benefit{padding:18px 18px 20px}.fc-benefit-number{margin-bottom:7px}.fc-process-list{gap:18px}.fc-process-step{display:grid;grid-template-columns:39px 1fr;gap:13px;align-items:start}.fc-process-index{padding-top:12px}.fc-process-step>div{padding-top:12px}.fc-format-grid,.fc-video-grid{grid-template-columns:1fr}.fc-format-card{min-height:0;padding:22px}.fc-video-cover{height:206px}.fc-ecosystem-band{padding:44px 0 30px}.fc-ecosystem-links{grid-template-columns:1fr 1fr}.fc-bottom{align-items:flex-start;flex-direction:column;gap:10px;margin-top:27px}.fc-section{padding-top:43px;padding-bottom:47px}}
 @media(max-width:380px){.fc-ecosystem-links{grid-template-columns:1fr}}
+
+/* Conference text wordmark: editorial serif title with understated byline. */
+.site-head .brand-logo.conference-wordmark{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:max-content;max-width:100%;text-align:left}
+.site-head .conference-wordmark-title{font:700 clamp(24px,2.5vw,36px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.025em;color:#101d2c;white-space:nowrap}
+.site-head .conference-wordmark-subtitle{font:500 14px/1.3 var(--sans);color:#6b7280;white-space:nowrap}
+@media(max-width:760px){
+ .site-head .brand-logo.conference-wordmark{align-items:center;align-self:center;text-align:center;width:100%;max-width:100%;gap:4px}
+ .site-head .conference-wordmark-title{font-size:clamp(22px,6vw,30px)}
+ .site-head .conference-wordmark-subtitle{font-size:12px}
+}
+
+/* Conference navigation: event CTA in desktop tab strip; Monitor return in header. */
+.site-head .nav > .monitor-return-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 18px;border:1px solid #174e69;border-radius:6px;background:#fff;color:#174e69;font:700 .88rem/1.25 var(--sans);white-space:nowrap}
+.site-head .nav > .monitor-return-cta:hover,.site-head .nav > .monitor-return-cta:focus-visible{background:#edf4f6;color:#103849}
+.circuit-subnav .subnav-pass-cta{display:none}
+@media(min-width:761px){
+ .site-head .nav > .header-pass-mobile{display:none}
+ .circuit-subnav .subnav-pass-cta{display:inline-flex;margin-left:auto;flex:0 1 auto;min-width:155px;max-width:300px;min-height:36px;padding:7px 12px;font-size:.78rem;white-space:normal}
+ .circuit-subnav-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;align-items:center;gap:4px}
+ .circuit-subnav-inner > a{flex:0 0 auto;padding-inline:clamp(6px,1vw,16px);font-size:clamp(.73rem,1vw,.87rem)}
+}
+@media(min-width:761px) and (max-width:1150px){
+ .circuit-subnav-inner{gap:2px;width:calc(100% - 24px)}
+ .circuit-subnav-inner > a{padding-inline:7px;font-size:.73rem}
+ .circuit-subnav .subnav-pass-cta{max-width:230px;font-size:.73rem;padding-inline:8px}
+}
+@media(max-width:760px){
+ .site-head .nav{flex-wrap:nowrap;justify-content:center}
+ .site-head .nav > .header-pass-cta{display:none}
+ .site-head .nav > .monitor-return-cta{order:0;flex:0 1 auto;min-width:0;min-height:40px;padding:9px 12px;border:1px solid #174e69;background:#fff;font-size:clamp(.72rem,2.8vw,.85rem);white-space:normal;text-align:center}
+ .site-head .nav > .monitor-return-cta:hover,.site-head .nav > .monitor-return-cta:focus-visible{background:#edf4f6}
+}

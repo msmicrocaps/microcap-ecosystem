@@ -13,9 +13,9 @@ export default function SiteHeader({ pathname = '/' }) {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-head">
         <div className="header-inner shell">
-          <a className="brand-logo" href="/" aria-label="Virtual Conferences by MS Microcaps and GeoInvesting">
-            <span className="conference-brand-title">Virtual Conferences</span>
-            <img src="/assets/ms-geo-orbit-header.svg" alt="MS Microcaps and GeoInvesting" width="760" height="180" decoding="async" fetchPriority="high" />
+          <a className="brand-logo conference-wordmark" href="/" aria-label="Microcap Conferences by MS Microcaps and GeoInvesting">
+            <span className="conference-wordmark-title">Microcap Conferences</span>
+            <span className="conference-wordmark-subtitle">by MS Microcaps and GeoInvesting</span>
           </a>
           <nav className="nav" id="primary-nav" aria-label="Main navigation">
             <details className="nav-circuit" id="circuit-dropdown">
@@ -57,9 +57,12 @@ export default function SiteHeader({ pathname = '/' }) {
             >
               Conferences
             </a>
+            <a className="monitor-return-cta" href="https://infoarb.io/">
+              <span aria-hidden="true">←</span> Back to InfoArb Monitor
+            </a>
             <button
               type="button"
-              className="header-pass-cta"
+              className={`header-pass-cta${isConferences || isProducts ? ' header-pass-mobile' : ''}`}
               data-free-pass
               aria-label="Get a free pass for the December 15–16, 2026 conference"
             >
@@ -72,11 +75,14 @@ export default function SiteHeader({ pathname = '/' }) {
       {(isConferences || isProducts) && (
         <nav className="circuit-subnav" aria-label="Conference Circuit sections">
           <div className="shell circuit-subnav-inner">
-            <a href="/" aria-current={pathname === '/' || pathname === '/conferences/' ? 'page' : undefined}>Overview</a>
             <a href="/conferences/december-2026/" aria-current={pathname === '/conferences/december-2026/' ? 'page' : undefined}>December 15–16, 2026 Event</a>
             <a href="/conferences/december-2026/research/" aria-current={pathname.startsWith('/conferences/december-2026/research/') ? 'page' : undefined}>Conference Research Hub</a>
             <a href="/conferences/archive/" aria-current={pathname === '/conferences/archive/' ? 'page' : undefined}>Past Conferences</a>
+            <a href="/" aria-current={pathname === '/' || pathname === '/conferences/' ? 'page' : undefined}>Overview</a>
             <a href="/products/" aria-current={pathname === '/products/' ? 'page' : undefined}>Our Ecosystem</a>
+            <button type="button" className="header-pass-cta subnav-pass-cta" data-free-pass aria-label="Get a free pass for the December 15–16, 2026 conference">
+              Free December 15–16, 2026 Conference Pass
+            </button>
           </div>
         </nav>
       )}
