@@ -1888,8 +1888,8 @@ html:has(.circuit-subnav){scroll-padding-top:145px}
  .circuit-subnav .subnav-pass-cta{max-width:230px;font-size:.73rem;padding-inline:8px}
 }
 @media(max-width:760px){
- .site-head .nav{flex-wrap:wrap}
- .site-head .nav > .header-pass-cta{display:inline-flex;max-width:100%;width:auto}
- .site-head .nav > .monitor-return-cta{order:5;flex:0 0 100%;min-height:40px;padding:7px 10px;border:0;background:transparent;font-size:.82rem}
- .site-head .nav > .monitor-return-cta:hover,.site-head .nav > .monitor-return-cta:focus-visible{background:transparent;text-decoration:underline}
+ .site-head .nav{flex-wrap:nowrap;justify-content:center}
+ .site-head .nav > .header-pass-cta{display:none}
+ .site-head .nav > .monitor-return-cta{order:0;flex:0 1 auto;min-width:0;min-height:40px;padding:9px 12px;border:1px solid #174e69;background:#fff;font-size:clamp(.72rem,2.8vw,.85rem);white-space:normal;text-align:center}
+ .site-head .nav > .monitor-return-cta:hover,.site-head .nav > .monitor-return-cta:focus-visible{background:#edf4f6}
 }
