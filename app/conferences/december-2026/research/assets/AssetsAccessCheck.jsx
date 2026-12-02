@@ -9,6 +9,17 @@ export default function AssetsAccessCheck() {
       try {
         const response = await fetch('/api/research-assets', { credentials: 'same-origin', cache: 'no-store' });
         if (response.ok) {
+          const data = await response.json();
+          const available = new Set(Array.isArray(data.availablePdfs) ? data.availablePdfs : []);
+          content.querySelectorAll('[data-pdf-id]').forEach(cell => {
+            const ready = available.has(cell.dataset.pdfId);
+            const pending = cell.querySelector('[data-pdf-pending]');
+            const actions = cell.querySelector('[data-pdf-actions]');
+            if (pending && actions) {
+              pending.hidden = ready;
+              actions.hidden = !ready;
+            }
+          });
           loading.hidden = true;
           content.hidden = false;
           return;

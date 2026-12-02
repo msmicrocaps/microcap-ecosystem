@@ -9,13 +9,13 @@ export const metadata = pageMetadata({
 });
 
 const researchRows = [
-  ['POWW', 'Outdoor Holding Company', 'Company Presentation'],
-  ['INXSF / INX.V', 'Intouch Insight Ltd.', 'Company Presentation'],
-  ['SYRA', 'Syra Health Corp.', 'Company Presentation'],
-  ['CANOF / CNO.V', 'California Nanotechnologies Corp.', 'Fireside Chat'],
-  ['ASYS', 'Amtech Systems', 'Company Presentation'],
-  ['ELWT', 'Elauwit Connection Inc.', 'Fireside Chat'],
-  ['BOF', 'BranchOut Food', 'Company Presentation'],
+  ['POWW', 'Outdoor Holding Company', 'Company Presentation', 'POWW'],
+  ['INXSF / INX.V', 'Intouch Insight Ltd.', 'Company Presentation', 'INXSF'],
+  ['SYRA', 'Syra Health Corp.', 'Company Presentation', 'SYRA'],
+  ['CANOF / CNO.V', 'California Nanotechnologies Corp.', 'Fireside Chat', 'CNO.V'],
+  ['ASYS', 'Amtech Systems', 'Company Presentation', 'ASYS'],
+  ['ELWT', 'Elauwit Connection Inc.', 'Fireside Chat', 'ELWT'],
+  ['BOF', 'BranchOut Food', 'Company Presentation', 'BOF'],
   ['???', "Diego La Torre's Mystery Stock", 'Investor Pitch']
 ];
 
@@ -33,17 +33,23 @@ export default function AssetsPage() {
       <section id="protected-research-content" className="research-private-content" hidden aria-labelledby="protected-research-title">
         <p className="eyebrow">Complimentary attendee research</p>
         <h2 id="protected-research-title">Company Research One-Pagers</h2>
-        <p>Research PDFs will be available to view or download as they are added.</p>
+        <p>Select a research PDF to view or download.</p>
         <div className="attendee-research-table-wrap">
           <table className="attendee-research-table" aria-label="Company research one-pagers">
             <thead><tr><th scope="col">Symbol</th><th scope="col">Company</th><th scope="col">Session Type</th><th scope="col">Research PDF</th></tr></thead>
             <tbody>
-              {researchRows.map(([symbol, company, session]) => (
+              {researchRows.map(([symbol, company, session, pdfId]) => (
                 <tr key={symbol}>
                   <th scope="row">{symbol}</th>
                   <td>{company}</td>
                   <td className="attendee-session-type">{session}</td>
-                  <td className="attendee-pdf-status"><span>Coming Soon</span></td>
+                  <td className="attendee-pdf-status" data-pdf-id={pdfId}>
+                    <span data-pdf-pending>Coming Soon</span>
+                    {pdfId && <span className="attendee-pdf-actions" data-pdf-actions hidden>
+                      <a href={`/api/research-pdf?symbol=${encodeURIComponent(pdfId)}`} target="_blank" rel="noopener noreferrer" aria-label={`View ${symbol} research PDF (opens in new tab)`}>View PDF</a>
+                      <a href={`/api/research-pdf?symbol=${encodeURIComponent(pdfId)}&download=1`} aria-label={`Download ${symbol} research PDF`}>Download</a>
+                    </span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
