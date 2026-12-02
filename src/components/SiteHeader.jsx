@@ -57,9 +57,12 @@ export default function SiteHeader({ pathname = '/' }) {
             >
               Conferences
             </a>
+            <a className="monitor-return-cta" href="https://monitor.infoarb.io/">
+              <span aria-hidden="true">←</span> Back to InfoArb Monitor
+            </a>
             <button
               type="button"
-              className="header-pass-cta"
+              className={`header-pass-cta${isConferences || isProducts ? ' header-pass-mobile' : ''}`}
               data-free-pass
               aria-label="Get a free pass for the December 15–16, 2026 conference"
             >
@@ -77,6 +80,9 @@ export default function SiteHeader({ pathname = '/' }) {
             <a href="/conferences/archive/" aria-current={pathname === '/conferences/archive/' ? 'page' : undefined}>Past Conferences</a>
             <a href="/" aria-current={pathname === '/' || pathname === '/conferences/' ? 'page' : undefined}>Overview</a>
             <a href="/products/" aria-current={pathname === '/products/' ? 'page' : undefined}>Our Ecosystem</a>
+            <button type="button" className="header-pass-cta subnav-pass-cta" data-free-pass aria-label="Get a free pass for the December 15–16, 2026 conference">
+              Free December 15–16, 2026 Conference Pass
+            </button>
           </div>
         </nav>
       )}
