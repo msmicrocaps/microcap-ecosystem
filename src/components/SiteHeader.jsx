@@ -57,7 +57,7 @@ export default function SiteHeader({ pathname = '/' }) {
             >
               Conferences
             </a>
-            <a className="monitor-return-cta" href="https://monitor.infoarb.io/">
+            <a className="monitor-return-cta" href="https://infoarb.io/">
               <span aria-hidden="true">←</span> Back to InfoArb Monitor
             </a>
             <button
