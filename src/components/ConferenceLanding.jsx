@@ -20,7 +20,7 @@ export default function ConferenceLanding() {
       <section className="circuit-hero">
         <div className="shell">
           <p className="eyebrow">Virtual conference platform</p>
-          <h1>Conference Circuit</h1>
+          <h1>Conference Circuits</h1>
           <h2 className="circuit-mission-heading">Meet the companies. Find your next idea.</h2>
           <p className="lead circuit-mission-copy">We handpick microcap companies from GeoInvesting and the MS Microcaps Quality Index for live virtual conferences. Hear directly from management, ask your questions live, and join from anywhere around the world.</p>
           <p className="circuit-mission-formats">Company presentations, fireside chats, investor pitches, expert insights, and roundtables.</p>
