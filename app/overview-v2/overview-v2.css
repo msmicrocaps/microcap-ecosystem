@@ -1,0 +1,19 @@
+/* Temporary Overview V2 only — no changes to the live overview styles. */
+.overview-v2 .v2-join-intro{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:0 0 23px;color:#fff;font:600 clamp(.98rem,1.5vw,1.16rem)/1.5 var(--sans)}
+.overview-v2 .v2-join-intro a{color:#f3ca71;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;font-weight:700}
+.overview-v2 #two-ways-to-join{scroll-margin-top:18px;margin-top:25px}
+.overview-v2 #two-ways-to-join h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.overview-v2 .circuit-access{margin-bottom:17px}
+.overview-v2 .v2-research-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#f2f6f3;border:1px solid #cfddd7;border-radius:10px;border-left:4px solid #ba8527;color:#102d3e;padding:22px 26px;margin-bottom:25px}
+.overview-v2 .v2-research-card h2{font:400 clamp(1.3rem,2.1vw,1.75rem)/1.24 var(--serif);color:#102d3e;margin:5px 0 8px}
+.overview-v2 .v2-research-card .eyebrow{color:#95620f;margin:0}
+.overview-v2 .v2-research-card p:not(.eyebrow){color:#425366;font-size:.93rem;line-height:1.5;margin:0}
+.overview-v2 .v2-research-actions{display:flex;flex-direction:column;align-items:center;gap:9px;flex-shrink:0}
+.overview-v2 .v2-research-existing{font-size:.79rem;font-weight:700;color:#174e70;text-decoration:underline;text-underline-offset:3px;text-align:center}
+@media(max-width:760px){
+ .overview-v2 .v2-join-intro{gap:4px;margin-bottom:17px;flex-direction:column;align-items:flex-start}
+ .overview-v2 #two-ways-to-join{margin-top:19px}
+ .overview-v2 .v2-research-card{flex-direction:column;align-items:stretch;padding:19px;gap:15px;margin-bottom:19px}
+ .overview-v2 .v2-research-actions{align-items:stretch}
+ .overview-v2 .v2-research-actions .btn{white-space:normal;text-align:center}
+}

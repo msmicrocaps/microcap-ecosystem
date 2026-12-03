@@ -2,7 +2,8 @@ import Icon from './Icon.jsx';
 import { event } from '../data/site.js';
 
 export default function SiteHeader({ pathname = '/' }) {
-  const isConferences = pathname === '/' || pathname.startsWith('/conferences/');
+  const isOverviewV2 = pathname === '/overview-v2/';
+  const isConferences = pathname === '/' || isOverviewV2 || pathname.startsWith('/conferences/');
   const isProducts = pathname === '/products/';
   const isLegal = ['/disclaimer/', '/privacy/', '/terms/'].includes(pathname);
 
@@ -78,7 +79,7 @@ export default function SiteHeader({ pathname = '/' }) {
             <a href="/conferences/december-2026/" aria-current={pathname === '/conferences/december-2026/' ? 'page' : undefined}>December 15–16, 2026 Event</a>
             <a href="/conferences/december-2026/research/" aria-current={pathname.startsWith('/conferences/december-2026/research/') ? 'page' : undefined}>Conference Research Hub</a>
             <a href="/conferences/archive/" aria-current={pathname === '/conferences/archive/' ? 'page' : undefined}>Past Conferences</a>
-            <a href="/" aria-current={pathname === '/' || pathname === '/conferences/' ? 'page' : undefined}>Overview</a>
+            <a href={isOverviewV2 ? "/overview-v2/" : "/"} aria-current={pathname === '/' || pathname === '/conferences/' || isOverviewV2 ? 'page' : undefined}>Overview</a>
             <a href="/products/" aria-current={pathname === '/products/' ? 'page' : undefined}>Our Ecosystem</a>
             <button type="button" className="header-pass-cta subnav-pass-cta" data-free-pass aria-label="Get a free pass for the December 15–16, 2026 conference">
               Free December 15–16, 2026 Conference Pass
