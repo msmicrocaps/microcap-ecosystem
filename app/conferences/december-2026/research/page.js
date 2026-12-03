@@ -89,8 +89,8 @@ export default function ResearchPage() {
                         </>
                       ) : (
                         <>
-                          <strong>{p.placeholder ? 'TBD' : (p.displayTicker || p.ticker)}</strong>
-                          {p.displayTicker && <p className="research-company-name">Also listed as {p.ticker}</p>}
+                          <strong>{p.placeholder ? 'TBD' : p.ticker}</strong>
+                          {p.displayTicker && <p className="research-company-name">OTC: {p.displayTicker}</p>}
                           <p className="research-company-name">{p.placeholder ? 'Company to be announced' : p.companyName}</p>
                         </>
                       )}
@@ -127,7 +127,7 @@ export default function ResearchPage() {
                     </td>
                     <td className="research-news-cell">
                       {p.pitches?.length ? (
-                        <div className="research-pitch-news-list" aria-label="Company news for James Sbrolla's three stock pitches">
+                        <div className="research-pitch-news-list" aria-label="Company news for companies discussed by James Sbrolla">
                           {p.pitches.map(item => (
                             <a
                               key={item.ticker}
