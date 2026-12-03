@@ -1,15 +1,14 @@
 /* Temporary Overview V2 only — no changes to the live overview styles. */
-.overview-v2 .v2-join-intro{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:0 0 23px;color:#fff;font:600 clamp(.98rem,1.5vw,1.16rem)/1.5 var(--sans)}
+.overview-v2 .v2-join-intro{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:0 0 23px;color:#fff;font-weight:600}
 .overview-v2 .v2-join-intro a{color:#f3ca71;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;font-weight:700}
 .overview-v2 #two-ways-to-join{scroll-margin-top:18px;margin-top:25px}
-.overview-v2 #two-ways-to-join h2{font-size:clamp(1.8rem,3vw,2.5rem)}
 .overview-v2 .circuit-access{margin-bottom:17px}
 .overview-v2 .v2-research-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#f2f6f3;border:1px solid #cfddd7;border-radius:10px;border-left:4px solid #ba8527;color:#102d3e;padding:22px 26px;margin-bottom:25px}
-.overview-v2 .v2-research-card h2{font:400 clamp(1.3rem,2.1vw,1.75rem)/1.24 var(--serif);color:#102d3e;margin:5px 0 8px}
+.overview-v2 .v2-research-card h2{color:#102d3e;margin:5px 0 8px}
 .overview-v2 .v2-research-card .eyebrow{color:#95620f;margin:0}
-.overview-v2 .v2-research-card p:not(.eyebrow){color:#425366;font-size:.93rem;line-height:1.5;margin:0}
+.overview-v2 .v2-research-card p:not(.eyebrow){color:#425366;line-height:1.5;margin:0}
 .overview-v2 .v2-research-actions{display:flex;flex-direction:column;align-items:center;gap:9px;flex-shrink:0}
-.overview-v2 .v2-research-existing{font-size:.79rem;font-weight:700;color:#174e70;text-decoration:underline;text-underline-offset:3px;text-align:center}
+.overview-v2 .v2-research-existing{font-weight:700;color:#174e70;text-decoration:underline;text-underline-offset:3px;text-align:center}
 @media(max-width:760px){
  .overview-v2 .v2-join-intro{gap:4px;margin-bottom:17px;flex-direction:column;align-items:flex-start}
  .overview-v2 #two-ways-to-join{margin-top:19px}
@@ -18,48 +17,56 @@
  .overview-v2 .v2-research-actions .btn{white-space:normal;text-align:center}
 }
 
-/* V2 typography pilot: one semantic scale, two font families. */
+/* V2 typography: four sizes, with the original expressive hero restored.
+   Everything below the headline shares a simple, repeatable hierarchy. */
 .overview-v2{
- --v2-h1:44px;--v2-h2:30px;--v2-h3:22px;
- --v2-lead:18px;--v2-body:16px;--v2-small:14px;--v2-label:12px;--v2-cta:15px;
- font:400 var(--v2-body)/1.6 var(--sans);
+ --v2-display:clamp(2.3rem,4.4vw,4.2rem);
+ --v2-heading:28px;
+ --v2-body:16px;
+ --v2-small:13px;
+ font:400 var(--v2-body)/1.55 var(--sans);
 }
-.overview-v2 .circuit-hero h1{font:400 var(--v2-h1)/1.15 var(--serif);letter-spacing:-.035em}
+.overview-v2 .circuit-hero h1{font:700 var(--v2-display)/1.1 var(--sans);letter-spacing:-.045em;margin-bottom:15px}
 .overview-v2 .circuit-hero .circuit-mission-heading,
 .overview-v2 #two-ways-to-join h2,
 .overview-v2 .circuit-formats .section-heading h2,
-.overview-v2 .conference-panel h2{font:400 var(--v2-h2)/1.25 var(--serif);letter-spacing:-.025em}
+.overview-v2 .conference-panel h2{font:400 var(--v2-heading)/1.25 var(--serif);letter-spacing:-.03em}
 .overview-v2 .circuit-access article h2,
 .overview-v2 .v2-research-card h2,
-.overview-v2 .format-video-details h3{font:700 var(--v2-h3)/1.3 var(--sans);letter-spacing:-.02em}
+.overview-v2 .format-video-details h3,
+.overview-v2 .archive-player-head h2{font:700 var(--v2-body)/1.4 var(--sans);letter-spacing:0}
 .overview-v2 .circuit-hero .circuit-mission-copy,
-.overview-v2 .v2-join-intro{font:400 var(--v2-lead)/1.55 var(--sans)}
-.overview-v2 .v2-join-intro strong{font-weight:700}
 .overview-v2 .circuit-mission-formats,
+.overview-v2 .v2-join-intro,
 .overview-v2 .circuit-access-benefits,
 .overview-v2 .circuit-access-benefits li,
 .overview-v2 .v2-research-card p:not(.eyebrow),
 .overview-v2 .format-video-details p,
 .overview-v2 .conference-panel p:not(.eyebrow):not(.inline-note),
-.overview-v2 .company-mini strong{font:400 var(--v2-body)/1.5 var(--sans)}
-.overview-v2 .company-mini strong{font-weight:700}
-.overview-v2 .circuit-join-heading>p,
+.overview-v2 .circuit-join-heading>p{font:400 var(--v2-body)/1.55 var(--sans);letter-spacing:0}
+.overview-v2 .v2-join-intro strong,
+.overview-v2 .company-mini strong,
+.overview-v2 .format-video-identity strong,
+.overview-v2 .btn,
+.overview-v2 .circuit-access .access-cta,
+.overview-v2 .circuit-formats .section-heading .link-arrow,
+.overview-v2 .v2-join-intro a{font:700 var(--v2-body)/1.4 var(--sans);letter-spacing:0}
 .overview-v2 .v2-research-existing,
 .overview-v2 .company-mini small,
 .overview-v2 .company-mini-pitch-stocks,
 .overview-v2 .conference-panel .inline-note,
 .overview-v2 .format-video-identity span,
 .overview-v2 .mobile-format-controls,
-.overview-v2 .mobile-format-controls span{font:400 var(--v2-small)/1.45 var(--sans)}
+.overview-v2 .mobile-format-controls span{font:400 var(--v2-small)/1.45 var(--sans);letter-spacing:0}
 .overview-v2 .eyebrow,
 .overview-v2 .circuit-access .access-tag,
-.overview-v2 .format-video-category{font:700 var(--v2-label)/1.4 var(--sans);letter-spacing:.045em}
-.overview-v2 .format-video-identity strong{font:700 var(--v2-body)/1.3 var(--sans)}
-.overview-v2 .btn,
-.overview-v2 .circuit-access .access-cta,
-.overview-v2 .circuit-formats .section-heading .link-arrow,
-.overview-v2 .v2-join-intro a{font:700 var(--v2-cta)/1.35 var(--sans)}
-.overview-v2 .archive-player-head h2{font:700 var(--v2-h3)/1.3 var(--sans)}
+.overview-v2 .format-video-category{font:700 var(--v2-small)/1.4 var(--sans);letter-spacing:.04em}
+.overview-v2 .v2-research-existing{font-weight:700}
+.overview-v2 .v2-join-intro{margin-bottom:23px}
+.overview-v2 .circuit-access .access-tag{white-space:normal}
+.overview-v2 .format-video-identity strong{overflow-wrap:anywhere}
 @media(max-width:760px){
- .overview-v2{--v2-h1:32px;--v2-h2:25px;--v2-h3:19px;--v2-lead:16px;--v2-body:15px;--v2-small:13px;--v2-cta:14px}
+ .overview-v2{--v2-display:2.2rem;--v2-heading:24px;--v2-body:16px;--v2-small:13px}
+ .overview-v2 .circuit-hero h1{margin-bottom:11px}
+ .overview-v2 .v2-join-intro{margin-bottom:17px}
 }
