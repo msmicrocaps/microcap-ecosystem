@@ -2,15 +2,15 @@ export const brand = { name: 'MS Microcaps', strap: 'An ecosystem for microcap i
 // November 24 organizer updates: participation formats revised; specific session times pending confirmation.
 export const conferenceSchedule = [
  {day:1,date:'2026-12-15',label:'Tuesday, December 15, 2026',sessions:[
-  {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro'},
-  {time:'Time to be confirmed',title:'James Sbrolla',type:'Investor Insights / Pitch',detail:'Cleantech in MicroCaps · Three stock pitches: BioRem Technologies (BRM.V), CHAR Technologies (YES.V), THS Maple (YAY.V)'},
+  {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro',detail:'Maj Soueidan'},
+  {time:'Time to be confirmed',title:'James Sbrolla',type:'Expert Insights',detail:'Cleantech in MicroCaps · Companies discussed: BioRem Technologies (BRM.V), CHAR Technologies (YES.V), THS Maple (YAY.V)'},
   {time:'Time to be confirmed',title:'POWW',ticker:'POWW',type:'Company Presentation'},
-  {time:'Time to be confirmed',title:'INXSF',ticker:'INX.V',displayTicker:'INXSF',type:'Company Presentation'},
+  {time:'Time to be confirmed',title:'INX.V',ticker:'INX.V',displayTicker:'INXSF',type:'Company Presentation'},
   {time:'Time to be confirmed',title:'SYRA',ticker:'SYRA',type:'Company Presentation'},
-  {time:'Time to be confirmed',title:'CANOF',ticker:'CNO.V',displayTicker:'CANOF',type:'Fireside Chat'}
+  {time:'Time to be confirmed',title:'CNO.V',ticker:'CNO.V',displayTicker:'CANOF',type:'Fireside Chat'}
  ]},
  {day:2,date:'2026-12-16',label:'Wednesday, December 16, 2026',sessions:[
-  {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro'},
+  {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro',detail:'Maj Soueidan'},
   {time:'Time to be confirmed',title:'Diego La Torre',type:'Investor Pitch',detail:'Company TBD'},
   {time:'Time to be confirmed',title:'TBD',type:'TBD'},
   {time:'Time to be confirmed',title:'ASYS',ticker:'ASYS',type:'Company Presentation'},
@@ -26,7 +26,7 @@ export const event = {
  registrationUrl:process.env.NEXT_PUBLIC_CONFERENCE_REGISTRATION_URL || process.env.PUBLIC_CONFERENCE_REGISTRATION_URL || '',
  scheduleStatus:'Session times coming soon · All times Eastern',
  participants:[
-  {name:'James Sbrolla',day:1,type:'Investor Insights / Pitch',status:'Confirmed',topic:'Cleantech in MicroCaps',organization:'Environmental Business Consultants (EBC)',pitches:[{name:'BioRem Technologies',ticker:'BRM.V',exchange:'TSXV'},{name:'CHAR Technologies',ticker:'YES.V',exchange:'TSXV'},{name:'THS Maple',ticker:'YAY.V',exchange:'TSXV'}]},
+  {name:'James Sbrolla',day:1,type:'Expert Insights',status:'Confirmed',topic:'Cleantech in MicroCaps',organization:'Environmental Business Consultants (EBC)',pitches:[{name:'BioRem Technologies',ticker:'BRM.V',exchange:'TSXV'},{name:'CHAR Technologies',ticker:'YES.V',exchange:'TSXV'},{name:'THS Maple',ticker:'YAY.V',exchange:'TSXV'}]},
   {ticker:'POWW',day:1,type:'Company Presentation',status:'Confirmed'},
   {ticker:'INX.V',displayTicker:'INXSF',day:1,type:'Company Presentation',status:'Confirmed'},
   {ticker:'SYRA',day:1,type:'Company Presentation',status:'Confirmed'},
