@@ -99,7 +99,8 @@ export default function ConferenceLanding() {
               <div className="company-mini-grid">
                 {event.participants.filter(p => p.day === 1).map((p, i) => (
                   <div key={i} className={['company-mini', Boolean(p.name || p.presenter) && 'company-mini-pitch'].filter(Boolean).join(' ')}>
-                    <strong>{p.placeholder ? 'TBD' : (p.name || p.presenter || p.displayTicker || p.ticker)}</strong>
+                    <strong>{p.placeholder ? 'TBD' : (p.name || p.presenter || p.ticker)}</strong>
+                    {p.displayTicker && <small className="company-mini-secondary">OTC: {p.displayTicker}</small>}
                     {p.pitches
                       ? <><small>{p.type} · {p.topic}</small><span className="company-mini-pitch-stocks">{p.pitches.map(s => `${s.name} (${s.ticker})`).join(' · ')}</span></>
                       : p.presenter
@@ -113,7 +114,8 @@ export default function ConferenceLanding() {
               <div className="company-mini-grid">
                 {event.participants.filter(p => p.day === 2).map((p, i) => (
                   <div key={i} className={['company-mini', Boolean(p.name || p.presenter) && 'company-mini-pitch'].filter(Boolean).join(' ')}>
-                    <strong>{p.placeholder ? 'TBD' : (p.name || p.presenter || p.displayTicker || p.ticker)}</strong>
+                    <strong>{p.placeholder ? 'TBD' : (p.name || p.presenter || p.ticker)}</strong>
+                    {p.displayTicker && <small className="company-mini-secondary">OTC: {p.displayTicker}</small>}
                     {p.pitches
                       ? <><small>{p.type} · {p.topic}</small><span className="company-mini-pitch-stocks">{p.pitches.map(s => `${s.name} (${s.ticker})`).join(' · ')}</span></>
                       : p.presenter
