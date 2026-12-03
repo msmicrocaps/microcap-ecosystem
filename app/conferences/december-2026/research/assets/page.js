@@ -10,9 +10,9 @@ export const metadata = pageMetadata({
 
 const researchRows = [
   ['POWW', 'Outdoor Holding Company', 'Company Presentation', 'POWW'],
-  ['INXSF / INX.V', 'Intouch Insight Ltd.', 'Company Presentation', 'INXSF'],
+  ['INX.V / INXSF', 'Intouch Insight Ltd.', 'Company Presentation', 'INXSF'],
   ['SYRA', 'Syra Health Corp.', 'Company Presentation', 'SYRA'],
-  ['CANOF / CNO.V', 'California Nanotechnologies Corp.', 'Fireside Chat', 'CNO.V'],
+  ['CNO.V / CANOF', 'California Nanotechnologies Corp.', 'Fireside Chat', 'CNO.V'],
   ['ASYS', 'Amtech Systems', 'Company Presentation', 'ASYS'],
   ['ELWT', 'Elauwit Connection Inc.', 'Fireside Chat', 'ELWT'],
   ['BOF', 'BranchOut Food', 'Company Presentation', 'BOF'],
@@ -40,7 +40,7 @@ export default function AssetsPage() {
             <tbody>
               {researchRows.map(([symbol, company, session, pdfId]) => (
                 <tr key={symbol}>
-                  <th scope="row">{symbol}</th>
+                  <th scope="row">{symbol.split(' / ')[0]}{symbol.includes(' / ') && <span className="attendee-secondary-symbol">OTC: {symbol.split(' / ')[1]}</span>}</th>
                   <td>{company}</td>
                   <td className="attendee-session-type">{session}</td>
                   <td className="attendee-pdf-status" data-pdf-id={pdfId}>
