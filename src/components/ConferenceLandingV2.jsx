@@ -19,43 +19,39 @@ export default function ConferenceLandingV2() {
     <div className="circuit-page overview-v2">
       <section className="circuit-hero">
         <div className="shell">
-          <p className="eyebrow">Virtual conference platform</p>
           <h1>Conference Circuits</h1>
-          <div className="v2-join-intro"><strong>Two ways to join: Free Access or Premium Access.</strong><a href="#two-ways-to-join">See what’s included <span aria-hidden="true">↓</span></a></div>
+          <div className="v2-join-intro"><strong>Two ways to join: Free or Premium.</strong><a href="#two-ways-to-join">See what’s included <span aria-hidden="true">↓</span></a></div>
           <h2 className="circuit-mission-heading">Meet the companies. Find your next idea.</h2>
           <p className="lead circuit-mission-copy">We handpick microcap companies from GeoInvesting and the MS Microcaps Quality Index for live virtual conferences. Hear directly from management, ask your questions live, and join from anywhere around the world.</p>
-          <p className="circuit-mission-formats">Company presentations, fireside chats, investor pitches, expert insights, and roundtables.</p>
           <div className="circuit-join-heading" id="two-ways-to-join">
-            <div><h2>Two Ways to Join</h2></div>
-            <p>Choose how you want to participate.</p>
+            <h2>Choose Your Access</h2>
           </div>
           <div className="circuit-access">
             <article className="circuit-access-free">
-              <span className="access-tag">Free Access · No subscription required</span>
-              <h2>Come for the conversation.</h2>
+              <h2>Free Access</h2>
               <ul className="circuit-access-benefits">
-                <li>Attend live company presentations and investor pitches</li>
-                <li>Ask questions during moderated Q&amp;A</li>
-                <li>Explore pre-conference research assets</li>
+                <li>Live conference sessions</li>
+                <li>Moderated Q&amp;A</li>
+                <li>Pre-conference research</li>
               </ul>
-              <button type="button" className="access-cta" data-free-pass>Get your free pass →</button>
+              <button type="button" className="btn btn-primary v2-access-button" data-free-pass>Get your free pass →</button>
             </article>
             <article className="member">
-              <span className="access-tag">Included with any paid subscription in our ecosystem</span>
-              <h2>Keep researching after the call.</h2>
+              <h2>Premium Access</h2>
               <ul className="circuit-access-benefits">
-                <li>Everything included in Free Access</li>
-                <li>Access to the paid offering you subscribe to, plus all post-conference research assets</li>
-                <li>Unembargoed access to conference replays</li>
+                <li>Everything in Free Access</li>
+                <li>All post-conference research</li>
+                <li>Replays without an embargo</li>
+                <li>All Research</li>
               </ul>
-              <a href="/products/" className="access-cta">Explore our paid offerings →</a>
+              <p className="v2-premium-note">Included with any paid subscription in our ecosystem.</p>
+              <a href="/products/" className="btn btn-gold v2-access-button">Explore paid offerings →</a>
             </article>
           </div>
           <aside className="v2-research-card" aria-labelledby="v2-research-title">
             <div>
-              <p className="eyebrow">Complimentary attendee research</p>
               <h2 id="v2-research-title">Get Your Free Pre-Conference Research</h2>
-              <p>Register for the December 15–16, 2026 virtual conference to access complimentary company research. No paid subscription required.</p>
+              <p>Register for the December 15–16, 2026 virtual conference to access complimentary company research.</p>
             </div>
             <div className="v2-research-actions">
               <a href="/conferences/december-2026/research/" className="btn btn-primary">Get Your Free Research <Icon name="arrow" size={17} /></a>
@@ -103,7 +99,7 @@ export default function ConferenceLandingV2() {
       <section className="conference-lower shell">
         <div className="conference-columns conference-columns-single">
           <article className="conference-panel conference-panel-dark">
-            <p className="eyebrow">Upcoming two-day virtual conference</p>
+            <p className="eyebrow">Upcoming Conference</p>
             <h2>{event.dateLabel}</h2>
             <p>Two days of company sessions, investor insights, and fireside chats. One free registration covers both days, December 15 and 16, 2026.</p>
             <div className="conference-mini-agenda">

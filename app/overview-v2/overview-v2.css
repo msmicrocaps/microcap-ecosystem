@@ -70,3 +70,26 @@
  .overview-v2 .circuit-hero h1{margin-bottom:11px}
  .overview-v2 .v2-join-intro{margin-bottom:17px}
 }
+
+/* V2 content simplification: fewer labels, prominent access headings, compact cards. */
+.overview-v2 .circuit-hero .circuit-mission-copy{margin-bottom:0}
+.overview-v2 .circuit-join-heading{border-top:1px solid rgba(210,230,239,.23);padding-top:22px}
+.overview-v2 .circuit-access{margin:14px 0 20px;align-items:stretch}
+.overview-v2 .circuit-access article{padding:22px 24px;gap:0;min-height:0}
+.overview-v2 .circuit-access article h2{font:700 var(--v2-heading)/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid rgba(122,156,170,.35)}
+.overview-v2 .circuit-access-benefits{list-style:none;padding:0;margin:0 0 16px;flex:0 0 auto}
+.overview-v2 .circuit-access-benefits li{position:relative;padding:0 0 0 25px;margin:0 0 8px}
+.overview-v2 .circuit-access-benefits li:last-child{margin-bottom:0}
+.overview-v2 .circuit-access-benefits li::before{content:"✓";position:absolute;left:0;top:0;font-weight:700;color:#246459}
+.overview-v2 .circuit-access .member .circuit-access-benefits li::before{color:#f3ca71}
+.overview-v2 .circuit-access .v2-premium-note{font:400 var(--v2-body)/1.5 var(--sans);color:#dce8ef;margin:0 0 16px}
+.overview-v2 .circuit-access .v2-access-button{margin-top:auto;align-self:stretch;min-height:44px;text-align:center;text-decoration:none}
+.overview-v2 .circuit-access .circuit-access-free .v2-access-button{color:#fff;background:#092c43}
+.overview-v2 .circuit-access .member .v2-access-button{color:#101d2c;background:#f3ca71}
+.overview-v2 .v2-research-card h2{margin:0 0 8px}
+@media(max-width:760px){
+ .overview-v2 .circuit-join-heading{padding-top:16px}
+ .overview-v2 .circuit-access article{padding:18px}
+ .overview-v2 .circuit-access-benefits{margin-bottom:14px}
+ .overview-v2 .circuit-access .v2-premium-note{margin-bottom:14px}
+}
