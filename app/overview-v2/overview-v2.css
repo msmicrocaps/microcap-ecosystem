@@ -93,3 +93,35 @@
  .overview-v2 .circuit-access-benefits{margin-bottom:14px}
  .overview-v2 .circuit-access .v2-premium-note{margin-bottom:14px}
 }
+
+/* V2 access comparison — isolated from the original Overview. */
+.overview-v2 .v2-access-comparison{max-width:100%;margin:14px 0 20px;background:#fafbf9;color:#102d3e;border:1px solid #cfddd7;border-radius:10px;overflow:hidden}
+.overview-v2 .v2-access-table{border-collapse:collapse;table-layout:fixed;width:100%;font:400 var(--v2-body)/1.4 var(--sans)}
+.overview-v2 .v2-benefit-col{width:52%}
+.overview-v2 .v2-free-col{width:24%}
+.overview-v2 .v2-premium-col{width:24%}
+.overview-v2 .v2-access-table th,.overview-v2 .v2-access-table td{padding:11px 20px;border-bottom:1px solid #dce4df;vertical-align:middle;text-align:center;overflow-wrap:break-word}
+.overview-v2 .v2-access-table th:first-child{text-align:left}
+.overview-v2 .v2-access-table thead th{font-weight:700;color:#102d3e}
+.overview-v2 .v2-access-table tbody th{font-weight:400}
+.overview-v2 .v2-access-table tr>:last-child{background:#edf6ef}
+.overview-v2 .v2-access-table thead tr>:last-child{background:#dceee3;color:#205844}
+.overview-v2 .v2-access-table .v2-included{color:#246459;font-weight:700}
+.overview-v2 .v2-access-table .v2-not-included{color:#68777a}
+.overview-v2 .v2-comparison-footer{padding:16px 20px 17px}
+.overview-v2 .v2-comparison-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.overview-v2 .v2-comparison-actions .btn{min-height:44px;text-align:center;white-space:normal}
+.overview-v2 .v2-comparison-actions .btn-primary{background:#092c43;color:#fff}
+.overview-v2 .v2-comparison-actions .btn-gold{background:#f3ca71;color:#103849}
+.overview-v2 .v2-comparison-footer p{margin:13px 0 0;color:#425366;text-align:center;font:400 var(--v2-small)/1.5 var(--sans)}
+@media(max-width:760px){
+ .overview-v2 .v2-benefit-col{width:54%}
+ .overview-v2 .v2-free-col{width:19%}
+ .overview-v2 .v2-premium-col{width:27%}
+ .overview-v2 .v2-access-table th,.overview-v2 .v2-access-table td{padding:10px 7px}
+ .overview-v2 .v2-access-table th:first-child{padding-left:12px}
+ .overview-v2 .v2-comparison-footer{padding:12px}
+ .overview-v2 .v2-comparison-actions{gap:8px}
+ .overview-v2 .v2-comparison-actions .btn{padding:10px 8px}
+}
+@media(max-width:380px){.overview-v2 .v2-comparison-actions{grid-template-columns:1fr}}

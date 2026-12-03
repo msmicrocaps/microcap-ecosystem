@@ -26,27 +26,34 @@ export default function ConferenceLandingV2() {
           <div className="circuit-join-heading" id="two-ways-to-join">
             <h2>Choose Your Access</h2>
           </div>
-          <div className="circuit-access">
-            <article className="circuit-access-free">
-              <h2>Free Access</h2>
-              <ul className="circuit-access-benefits">
-                <li>Live conference sessions</li>
-                <li>Moderated Q&amp;A</li>
-                <li>Pre-conference research</li>
-              </ul>
-              <button type="button" className="btn btn-primary v2-access-button" data-free-pass>Get your free pass →</button>
-            </article>
-            <article className="member">
-              <h2>Premium Access</h2>
-              <ul className="circuit-access-benefits">
-                <li>Everything in Free Access</li>
-                <li>All post-conference research</li>
-                <li>Replays without an embargo</li>
-                <li>All Research</li>
-              </ul>
-              <p className="v2-premium-note">Included with any paid subscription in our ecosystem.</p>
-              <a href="/products/" className="btn btn-gold v2-access-button">Explore paid offerings →</a>
-            </article>
+          <div className="v2-access-comparison">
+            <table className="v2-access-table" aria-label="Compare free and premium conference access">
+              <colgroup><col className="v2-benefit-col" /><col className="v2-free-col" /><col className="v2-premium-col" /></colgroup>
+              <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+              <tbody>
+                {[
+                  ['Live conference sessions', true],
+                  ['Moderated Q&A', true],
+                  ['Pre-conference research', true],
+                  ['All post-conference research', false],
+                  ['Replays without an embargo', false],
+                  ['All Research', false]
+                ].map(([benefit, free]) => (
+                  <tr key={benefit}>
+                    <th scope="row">{benefit}</th>
+                    <td><span className={free ? 'v2-included' : 'v2-not-included'} role="img" aria-label={free ? 'Included' : 'Not included'}>{free ? '✓' : '—'}</span></td>
+                    <td><span className="v2-included" role="img" aria-label="Included">✓</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="v2-comparison-footer">
+              <div className="v2-comparison-actions">
+                <button type="button" className="btn btn-primary" data-free-pass>Get your free pass →</button>
+                <a href="/products/" className="btn btn-gold">Explore paid offerings →</a>
+              </div>
+              <p>Any paid subscription in our ecosystem includes full Conference Circuit access.</p>
+            </div>
           </div>
           <aside className="v2-research-card" aria-labelledby="v2-research-title">
             <div>
