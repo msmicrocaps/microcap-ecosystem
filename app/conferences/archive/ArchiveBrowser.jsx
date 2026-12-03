@@ -117,9 +117,11 @@ export default function ArchiveBrowser({ archiveSessions, archiveEvents, archive
         const tickers = primary.map(t => '<span class="archive-ticker">' + safe(t) + '</span>').join('') +
           secondary.map(t => '<span class="archive-ticker archive-ticker-us">OTC: ' + safe(t) + '</span>').join('');
         const logos = primary.length ? '<span class="archive-company-logo-group">' + primary.map((ticker, i) => {
-          if (ticker === 'CNS.L') return '';
           const alternate = secondary.length === primary.length ? secondary[i] : primary.length === 1 ? secondary[0] : '';
-          const url = 'https://images.financialmodelingprep.com/symbol/' + encodeURIComponent(ticker) + '.png';
+          const localLogos = { 'ALCH.V': 'ALCH.V.webp', 'AUUA.V': 'AUUA.V.webp', 'CNS.L': 'CNS.L.webp', 'WOLF.V': 'WOLF.V.webp' };
+          const url = localLogos[ticker]
+            ? '/assets/company-logos/' + localLogos[ticker]
+            : 'https://images.financialmodelingprep.com/symbol/' + encodeURIComponent(ticker) + '.png';
           const fallback = alternate ? ' data-fallback="' + safe('https://images.financialmodelingprep.com/symbol/' + encodeURIComponent(alternate) + '.png') + '"' : '';
           return '<span class="archive-company-logo-shell" title="' + safe(ticker) + '"><img class="archive-company-logo" src="' + safe(url) + '"' + fallback + ' alt="" loading="lazy" decoding="async"></span>';
         }).join('') + '</span>' : '';
