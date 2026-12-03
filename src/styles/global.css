@@ -1922,3 +1922,23 @@ html:has(.circuit-subnav){scroll-padding-top:145px}
 .attendee-pdf-actions a{color:#174e70;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .attendee-pdf-actions a:focus-visible{outline:2px solid #174e70;outline-offset:3px}
 @media(max-width:760px){.attendee-pdf-actions{justify-content:flex-end;gap:8px}}
+
+/* Conference tab strip: fixed same-row mobile scroll affordances. */
+.circuit-subnav-frame{width:100%;min-width:0}
+.circuit-scroll-arrow{display:none}
+.attendee-secondary-symbol{display:block;color:#526873;font-weight:400;font-size:.85em;margin-top:3px}
+@media(max-width:760px){
+ .circuit-subnav-scroll .circuit-subnav-frame{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:stretch;max-width:100%;overflow:hidden}
+ .circuit-subnav-scroll .circuit-subnav-inner{width:100%;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:0}
+ .circuit-subnav-scroll .circuit-subnav-inner::-webkit-scrollbar{display:none}
+ .circuit-subnav-scroll .circuit-subnav-inner>a{flex:0 0 auto}
+ .circuit-subnav-scroll .circuit-scroll-arrow{display:flex;align-items:center;justify-content:center;min-height:44px;width:36px;border:0;padding:0;background:#f5f7f3;color:#111;cursor:pointer}
+ .circuit-subnav-scroll .circuit-scroll-arrow span{display:block;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;animation:circuitTrianglePulse 2.2s ease-in-out infinite}
+ .circuit-subnav-scroll .circuit-scroll-prev span{border-right:10px solid currentColor}
+ .circuit-subnav-scroll .circuit-scroll-next span{border-left:10px solid currentColor}
+ .circuit-subnav-scroll .circuit-scroll-arrow:disabled{opacity:.25;cursor:default}
+ .circuit-subnav-scroll .circuit-scroll-arrow:disabled span{animation:none}
+ .circuit-subnav-scroll .circuit-scroll-arrow:focus-visible{outline:2px solid #174e70;outline-offset:-3px}
+}
+@keyframes circuitTrianglePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.circuit-subnav-scroll .circuit-scroll-arrow span{animation:none}}
