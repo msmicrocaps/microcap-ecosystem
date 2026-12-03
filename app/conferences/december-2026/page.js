@@ -9,12 +9,12 @@ export const metadata = pageMetadata({
 });
 
 const companyInfo = {
-  POWW: { name: 'Outdoor Holding Company', focus: 'Online firearms and outdoor marketplace' },
+  POWW: { name: 'Outdoor Holding Company', focus: 'Online marketplace for firearms, ammunition and accessories' },
   'INX.V': { name: 'Intouch Insight', focus: 'Customer experience analytics' },
-  SYRA: { name: 'Syra Health', focus: 'Healthcare solutions' },
+  SYRA: { name: 'Syra Health', focus: 'Healthcare analytics and operational efficiency solutions' },
   'CNO.V': { name: 'California Nanotechnologies', focus: 'Advanced materials' },
   ASYS: { name: 'Amtech Systems', focus: 'Semiconductor equipment' },
-  ELWT: { name: 'Elauwit Connection Inc.', focus: '' },
+  ELWT: { name: 'Elauwit Connection Inc.', focus: 'Managed fiber internet and Wi-Fi networks for multifamily properties' },
   BOF: { name: 'BranchOut Food', focus: 'Dried fruit and vegetable products' }
 };
 
@@ -46,7 +46,7 @@ export default function December2026Page() {
           </div>
           <span className="chip">Session times coming soon · ET</span>
         </div>
-        <p className="inline-note">Each day includes opening remarks, investor insights and company sessions. Exact session times will be announced when confirmed.</p>
+        <p className="inline-note">Each day includes opening remarks, expert and investor insights, and company sessions. Exact session times will be announced when confirmed.</p>
         <div className="event-agenda-grid">
           {conferenceSchedule.map(day => (
             <article key={day.day} className="event-agenda-day">
@@ -66,8 +66,8 @@ export default function December2026Page() {
                             ? <><strong>{session.title}</strong><span className="agenda-detail">MS Microcaps / GeoInvesting Analyst</span></>
                             : session.ticker && companyInfo[session.ticker]
                               ? <>
-                                  <strong>{companyInfo[session.ticker].name} ({session.displayTicker || session.ticker})</strong>
-                                  {session.displayTicker && <span className="agenda-alias">Also traded as {session.ticker}</span>}
+                                  <strong>{companyInfo[session.ticker].name} ({session.ticker})</strong>
+                                  {session.displayTicker && <span className="agenda-alias">OTC: {session.displayTicker}</span>}
                                   {companyInfo[session.ticker].focus && <span className="agenda-detail">{companyInfo[session.ticker].focus}</span>}
                                 </>
                               : <><strong>{session.title}</strong>{session.detail && <span className="agenda-detail">{session.detail}</span>}</>
