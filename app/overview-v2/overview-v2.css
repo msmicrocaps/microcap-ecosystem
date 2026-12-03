@@ -1,0 +1,127 @@
+/* Temporary Overview V2 only — no changes to the live overview styles. */
+.overview-v2 .v2-join-intro{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:0 0 23px;color:#fff;font-weight:600}
+.overview-v2 .v2-join-intro a{color:#f3ca71;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;font-weight:700}
+.overview-v2 #two-ways-to-join{scroll-margin-top:18px;margin-top:25px}
+.overview-v2 .circuit-access{margin-bottom:17px}
+.overview-v2 .v2-research-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#f2f6f3;border:1px solid #cfddd7;border-radius:10px;border-left:4px solid #ba8527;color:#102d3e;padding:22px 26px;margin-bottom:25px}
+.overview-v2 .v2-research-card h2{color:#102d3e;margin:5px 0 8px}
+.overview-v2 .v2-research-card .eyebrow{color:#95620f;margin:0}
+.overview-v2 .v2-research-card p:not(.eyebrow){color:#425366;line-height:1.5;margin:0}
+.overview-v2 .v2-research-actions{display:flex;flex-direction:column;align-items:center;gap:9px;flex-shrink:0}
+.overview-v2 .v2-research-existing{font-weight:700;color:#174e70;text-decoration:underline;text-underline-offset:3px;text-align:center}
+@media(max-width:760px){
+ .overview-v2 .v2-join-intro{gap:4px;margin-bottom:17px;flex-direction:column;align-items:flex-start}
+ .overview-v2 #two-ways-to-join{margin-top:19px}
+ .overview-v2 .v2-research-card{flex-direction:column;align-items:stretch;padding:19px;gap:15px;margin-bottom:19px}
+ .overview-v2 .v2-research-actions{align-items:stretch}
+ .overview-v2 .v2-research-actions .btn{white-space:normal;text-align:center}
+}
+
+/* V2 typography: four sizes, with the original expressive hero restored.
+   Everything below the headline shares a simple, repeatable hierarchy. */
+.overview-v2{
+ --v2-display:clamp(2.3rem,4.4vw,4.2rem);
+ --v2-heading:28px;
+ --v2-body:16px;
+ --v2-small:13px;
+ font:400 var(--v2-body)/1.55 var(--sans);
+}
+.overview-v2 .circuit-hero h1{font:700 var(--v2-display)/1.1 var(--sans);letter-spacing:-.045em;margin-bottom:15px}
+.overview-v2 .circuit-hero .circuit-mission-heading,
+.overview-v2 #two-ways-to-join h2,
+.overview-v2 .circuit-formats .section-heading h2,
+.overview-v2 .conference-panel h2{font:400 var(--v2-heading)/1.25 var(--serif);letter-spacing:-.03em}
+.overview-v2 .circuit-access article h2,
+.overview-v2 .v2-research-card h2,
+.overview-v2 .format-video-details h3,
+.overview-v2 .archive-player-head h2{font:700 var(--v2-body)/1.4 var(--sans);letter-spacing:0}
+.overview-v2 .circuit-hero .circuit-mission-copy,
+.overview-v2 .circuit-mission-formats,
+.overview-v2 .v2-join-intro,
+.overview-v2 .circuit-access-benefits,
+.overview-v2 .circuit-access-benefits li,
+.overview-v2 .v2-research-card p:not(.eyebrow),
+.overview-v2 .format-video-details p,
+.overview-v2 .conference-panel p:not(.eyebrow):not(.inline-note),
+.overview-v2 .circuit-join-heading>p{font:400 var(--v2-body)/1.55 var(--sans);letter-spacing:0}
+.overview-v2 .v2-join-intro strong,
+.overview-v2 .company-mini strong,
+.overview-v2 .format-video-identity strong,
+.overview-v2 .btn,
+.overview-v2 .circuit-access .access-cta,
+.overview-v2 .circuit-formats .section-heading .link-arrow,
+.overview-v2 .v2-join-intro a{font:700 var(--v2-body)/1.4 var(--sans);letter-spacing:0}
+.overview-v2 .v2-research-existing,
+.overview-v2 .company-mini small,
+.overview-v2 .company-mini-pitch-stocks,
+.overview-v2 .conference-panel .inline-note,
+.overview-v2 .format-video-identity span,
+.overview-v2 .mobile-format-controls,
+.overview-v2 .mobile-format-controls span{font:400 var(--v2-small)/1.45 var(--sans);letter-spacing:0}
+.overview-v2 .eyebrow,
+.overview-v2 .circuit-access .access-tag,
+.overview-v2 .format-video-category{font:700 var(--v2-small)/1.4 var(--sans);letter-spacing:.04em}
+.overview-v2 .v2-research-existing{font-weight:700}
+.overview-v2 .v2-join-intro{margin-bottom:23px}
+.overview-v2 .circuit-access .access-tag{white-space:normal}
+.overview-v2 .format-video-identity strong{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .overview-v2{--v2-display:2.2rem;--v2-heading:24px;--v2-body:16px;--v2-small:13px}
+ .overview-v2 .circuit-hero h1{margin-bottom:11px}
+ .overview-v2 .v2-join-intro{margin-bottom:17px}
+}
+
+/* V2 content simplification: fewer labels, prominent access headings, compact cards. */
+.overview-v2 .circuit-hero .circuit-mission-copy{margin-bottom:0}
+.overview-v2 .circuit-join-heading{border-top:1px solid rgba(210,230,239,.23);padding-top:22px}
+.overview-v2 .circuit-access{margin:14px 0 20px;align-items:stretch}
+.overview-v2 .circuit-access article{padding:22px 24px;gap:0;min-height:0}
+.overview-v2 .circuit-access article h2{font:700 var(--v2-heading)/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid rgba(122,156,170,.35)}
+.overview-v2 .circuit-access-benefits{list-style:none;padding:0;margin:0 0 16px;flex:0 0 auto}
+.overview-v2 .circuit-access-benefits li{position:relative;padding:0 0 0 25px;margin:0 0 8px}
+.overview-v2 .circuit-access-benefits li:last-child{margin-bottom:0}
+.overview-v2 .circuit-access-benefits li::before{content:"✓";position:absolute;left:0;top:0;font-weight:700;color:#246459}
+.overview-v2 .circuit-access .member .circuit-access-benefits li::before{color:#f3ca71}
+.overview-v2 .circuit-access .v2-premium-note{font:400 var(--v2-body)/1.5 var(--sans);color:#dce8ef;margin:0 0 16px}
+.overview-v2 .circuit-access .v2-access-button{margin-top:auto;align-self:stretch;min-height:44px;text-align:center;text-decoration:none}
+.overview-v2 .circuit-access .circuit-access-free .v2-access-button{color:#fff;background:#092c43}
+.overview-v2 .circuit-access .member .v2-access-button{color:#101d2c;background:#f3ca71}
+.overview-v2 .v2-research-card h2{margin:0 0 8px}
+@media(max-width:760px){
+ .overview-v2 .circuit-join-heading{padding-top:16px}
+ .overview-v2 .circuit-access article{padding:18px}
+ .overview-v2 .circuit-access-benefits{margin-bottom:14px}
+ .overview-v2 .circuit-access .v2-premium-note{margin-bottom:14px}
+}
+
+/* V2 access comparison — isolated from the original Overview. */
+.overview-v2 .v2-access-comparison{max-width:100%;margin:14px 0 20px;background:#fafbf9;color:#102d3e;border:1px solid #cfddd7;border-radius:10px;overflow:hidden}
+.overview-v2 .v2-access-table{border-collapse:collapse;table-layout:fixed;width:100%;font:400 var(--v2-body)/1.4 var(--sans)}
+.overview-v2 .v2-benefit-col{width:52%}
+.overview-v2 .v2-free-col{width:24%}
+.overview-v2 .v2-premium-col{width:24%}
+.overview-v2 .v2-access-table th,.overview-v2 .v2-access-table td{padding:11px 20px;border-bottom:1px solid #dce4df;vertical-align:middle;text-align:center;overflow-wrap:break-word}
+.overview-v2 .v2-access-table th:first-child{text-align:left}
+.overview-v2 .v2-access-table thead th{font-weight:700;color:#102d3e}
+.overview-v2 .v2-access-table tbody th{font-weight:400}
+.overview-v2 .v2-access-table tr>:last-child{background:#edf6ef}
+.overview-v2 .v2-access-table thead tr>:last-child{background:#dceee3;color:#205844}
+.overview-v2 .v2-access-table .v2-included{color:#246459;font-weight:700}
+.overview-v2 .v2-access-table .v2-not-included{color:#68777a}
+.overview-v2 .v2-comparison-footer{padding:16px 20px 17px}
+.overview-v2 .v2-comparison-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.overview-v2 .v2-comparison-actions .btn{min-height:44px;text-align:center;white-space:normal}
+.overview-v2 .v2-comparison-actions .btn-primary{background:#092c43;color:#fff}
+.overview-v2 .v2-comparison-actions .btn-gold{background:#f3ca71;color:#103849}
+.overview-v2 .v2-comparison-footer p{margin:13px 0 0;color:#425366;text-align:center;font:400 var(--v2-small)/1.5 var(--sans)}
+@media(max-width:760px){
+ .overview-v2 .v2-benefit-col{width:54%}
+ .overview-v2 .v2-free-col{width:19%}
+ .overview-v2 .v2-premium-col{width:27%}
+ .overview-v2 .v2-access-table th,.overview-v2 .v2-access-table td{padding:10px 7px}
+ .overview-v2 .v2-access-table th:first-child{padding-left:12px}
+ .overview-v2 .v2-comparison-footer{padding:12px}
+ .overview-v2 .v2-comparison-actions{gap:8px}
+ .overview-v2 .v2-comparison-actions .btn{padding:10px 8px}
+}
+@media(max-width:380px){.overview-v2 .v2-comparison-actions{grid-template-columns:1fr}}
