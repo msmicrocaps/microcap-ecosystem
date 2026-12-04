@@ -39,7 +39,7 @@ export default function ResearchPage() {
           <p className="eyebrow line">Conference Circuit / December 15–16, 2026 / Research</p>
           <h1>Conference Research Hub</h1>
           <p className="lead">Explore the participating companies and company news below. Everyone can attend for free, including Premium members. One registration covers both days.</p>
-          <p>Any paid subscription in our ecosystem includes additional conference research and post-conference benefits. <a href="/products/" className="link-arrow">Explore Premium Benefits →</a></p>
+          <p>Any paid subscription in our ecosystem includes additional conference research and post-conference benefits. <a href="/products/" className="link-arrow">After you register, explore our Premium ecosystem →</a></p>
           <p className="research-password-notice"><strong>Your research access password is provided in your registration confirmation on this website. Save it for use on another device.</strong></p>
         </div>
         <aside className="research-hub-access" aria-labelledby="hub-access-title">
@@ -47,7 +47,7 @@ export default function ResearchPage() {
           <h2 id="hub-access-title">Unlock Pre-Conference Research</h2>
           <p>All attendees, including Premium members, must register for the conference. Your free pass includes complimentary pre-conference research. No paid subscription required.</p>
           <button type="button" className="btn btn-primary research-hub-register" data-research-cta data-research-registration>
-            Get Your Free Conference Pass <Icon name="arrow" size={17} />
+            Register to Attend for Free <Icon name="arrow" size={17} />
           </button>
           <div className="research-hub-login">
             <h3>Already registered?</h3>
@@ -124,9 +124,9 @@ export default function ResearchPage() {
                           className="research-asset-cta"
                           data-research-cta
                           data-research-registration
-                          aria-label={`Get your free conference pass and pre-conference research`}
+                          aria-label={`Register to attend for free and access pre-conference research`}
                         >
-                          Get Your Free Conference Pass <Icon name="arrow" size={15} />
+                          Register to Attend for Free <Icon name="arrow" size={15} />
                         </button>
                       </div>}
                     </td>
