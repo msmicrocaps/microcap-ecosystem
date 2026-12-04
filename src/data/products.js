@@ -3,6 +3,7 @@
 export const products = [
   {
     id:'active-portfolio',
+    annualPrice:2499,
     logo:'/assets/product-logos/geoinvesting.webp',
     badge:'MS Active Portfolio - Paid',
     badgeTone:'paid',
@@ -16,6 +17,7 @@ export const products = [
   },
   {
     id:'cliff-notes',
+    annualPrice:299,
     logo:'/assets/product-logos/cliff-notes.webp',
     badge:'Cliff Notes - Paid',
     badgeTone:'paid',
@@ -29,6 +31,7 @@ export const products = [
   },
   {
     id:'geoinvesting',
+    annualPrice:397,
     logo:'/assets/product-logos/geoinvesting-globe.svg',
     badge:'GeoInvesting - Paid',
     badgeTone:'paid',
@@ -42,6 +45,7 @@ export const products = [
   },
   {
     id:'infoarb',
+    annualPrice:380,
     logo:'/assets/product-logos/praap.svg',
     badge:'InfoArb Monitor - Paid · Free for a Limited Time',
     badgeTone:'paid',
@@ -55,6 +59,7 @@ export const products = [
   },
   {
     id:'skull-sessions',
+    annualPrice:120,
     logo:'/assets/product-logos/skull-sessions.svg',
     badge:'Skull Sessions - Free and Paid',
     badgeTone:'available',
@@ -68,6 +73,7 @@ export const products = [
   },
   {
     id:'ihound',
+    annualPrice:0,
     logo:'/assets/product-logos/ihound.webp',
     badge:'Investor Hound - Currently Free',
     badgeTone:'free',
