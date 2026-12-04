@@ -112,13 +112,13 @@ export default function ResearchPage() {
                               width="220" height="76" loading="lazy" decoding="async"
                             />
                           : <span className="research-chart-pending">
-                              {p.presenter ? 'Pitch revealed during conference' : (p.placeholder ? 'Company to be announced · No chart yet' : '')}
+                              {p.presenter ? 'Pitch revealed during conference' : (p.placeholder ? 'Company to be announced' : '')}
                             </span>
                         }
                       </div>
                     </td>
                     <td>
-                      {p.name ? <span className="research-chart-pending">No complimentary one-pager</span> : p.presenter ? <span className="research-chart-pending">Revealed during conference</span> : p.placeholder ? <span className="research-chart-pending">To be announced</span> : <div className="asset-badges">
+                      {p.name ? null : p.presenter ? <span className="research-chart-pending">Revealed during conference</span> : p.placeholder ? <span className="research-chart-pending">To be announced</span> : <div className="asset-badges">
                         <button
                           type="button"
                           className="research-asset-cta"
