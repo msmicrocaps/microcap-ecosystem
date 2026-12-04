@@ -5,7 +5,7 @@ import { event, conferenceSchedule } from '@/data/site.js';
 
 export const metadata = pageMetadata({
   title: 'December 15\u201316, 2026 Virtual Microcap Conference',
-  description: 'December 15\u201316, 2026 virtual microcap conference with company presentations, fireside chats and investor pitches. View the tentative conference schedule.',
+  description: 'December 15\u201316, 2026 virtual microcap conference with company presentations, fireside chats and investor pitches. View the conference schedule.',
   pathname: '/conferences/december-2026/'
 });
 
@@ -25,14 +25,14 @@ export default function December2026Page() {
       <div className="pagehead">
         <p className="eyebrow line">Conference Circuit · December 15–16, 2026</p>
         <h1>Meet the companies. Ask better questions.</h1>
-        <p className="lead">Join our two-day virtual conference on December 15 and 16, 2026. See the participating companies and session formats below. See the tentative schedule below.</p>
+        <p className="lead">Join our two-day virtual conference on December 15 and 16, 2026. See the participating companies and session formats below. See the schedule below.</p>
         <ConferenceCTA />
       </div>
       <div className="event-banner">
         <div>
           <p className="eyebrow" style={{ color: '#f3c776' }}>Two-day virtual conference</p>
           <h2>December 15–16, 2026</h2>
-          <p>Tentative schedule · Daily program 10:30 AM–3:30 PM ET</p>
+          <p>Daily program 10:30 AM–3:30 PM ET</p>
         </div>
       </div>
       <section className="section event-agenda-section" id="schedule">
@@ -41,7 +41,7 @@ export default function December2026Page() {
             <p className="eyebrow">Conference program</p>
             <h2>Two days of conversations and presentations</h2>
           </div>
-          <span className="chip">Tentative schedule · ET</span>
+          <span className="chip">All times ET</span>
         </div>
         <p className="inline-note">Each day includes opening remarks, expert and investor insights, and company sessions. Session times are subject to change; the Surprise Company is to be announced.</p>
         <div className="event-agenda-grid">
