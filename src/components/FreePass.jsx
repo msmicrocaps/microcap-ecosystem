@@ -105,6 +105,13 @@ export default function FreePass() {
           note.textContent = 'Your Zoom registration is confirmed, but your optional future-event updates preference could not be saved. Please contact MS Microcaps if you want to subscribe.';
           resultBox.append(note);
         }
+        const premium = document.createElement('div');
+        premium.className = 'registration-premium-benefits';
+        const premiumText = document.createElement('p');
+        premiumText.textContent = 'Your conference registration is complete. Any paid subscription in our ecosystem includes additional research and post-conference benefits. No second registration is needed.';
+        const premiumLink = document.createElement('a');
+        premiumLink.href = '/products/'; premiumLink.className = 'link-arrow'; premiumLink.textContent = 'Explore Premium Benefits →';
+        premium.append(premiumText, premiumLink); resultBox.append(premium);
         const done = document.createElement('button'); done.type = 'button'; done.className = 'free-pass-submit';
         done.textContent = 'Close'; done.addEventListener('click', () => dialog.close());
         resultBox.append(done);
@@ -124,7 +131,7 @@ export default function FreePass() {
       form.hidden = false;
       dialog.querySelector('.free-pass-disclosure').hidden = false;
       dialog.querySelector('.free-pass-intro').hidden = false;
-      dialog.querySelector('#free-pass-title').textContent = 'Get your free pass.';
+      dialog.querySelector('#free-pass-title').textContent = 'Get Your Free Conference Pass';
       dialog.querySelector('.free-pass-close').setAttribute('aria-label', 'Close registration');
       dialog.querySelector('.free-pass-success')?.remove();
     }
@@ -144,8 +151,8 @@ export default function FreePass() {
       <div className="free-pass-inner">
         <button className="free-pass-close" type="button" data-close-free-pass aria-label="Close registration">×</button>
         <p className="eyebrow">December 15–16, 2026 · Virtual</p>
-        <h2 id="free-pass-title">Get your free pass.</h2>
-        <p className="free-pass-intro">Register for the December 15–16, 2026 virtual conference and receive access to complimentary pre-conference research. One registration covers both occurrences of the recurring Zoom webinar. Zoom will email your joining details and scheduled reminders. <strong>No paid subscription required.</strong></p>
+        <h2 id="free-pass-title">Get Your Free Conference Pass</h2>
+        <p className="free-pass-intro">Everyone can attend for free. All attendees, including Premium members, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation.</p>
         <form id="free-pass-form" name="december-2026-free-pass" method="POST" action="/products/" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="december-2026-free-pass" />
           <input type="hidden" name="event" value="December 15–16, 2026 Virtual Microcap Conference" />
