@@ -1942,3 +1942,26 @@ html:has(.circuit-subnav){scroll-padding-top:145px}
 }
 @keyframes circuitTrianglePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.circuit-subnav-scroll .circuit-scroll-arrow span{animation:none}}
+
+/* Universal conference registration: one free pass, optional paid benefits. */
+.conference-universal-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;margin:22px 0;border:1px solid #cbd9d7;border-radius:12px;background:#eef4f1;color:#103849}
+.conference-universal-cta h2{font-size:1.25rem;color:#103849;margin:0 0 8px}
+.conference-universal-cta p{color:#315365;font-size:.94rem;line-height:1.45;margin:5px 0}
+.conference-universal-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex-shrink:0;max-width:100%}
+.conference-universal-actions .btn{white-space:normal;text-align:center}
+.conference-universal-actions .link-arrow{color:#174e70}
+.conference-universal-cta.is-compact{flex-wrap:wrap;padding:16px}
+.products-member-note .conference-universal-cta{margin:0;border:0;padding:0}
+.products-member-note .conference-universal-actions .link-arrow{display:none}
+.circuit-access .member .access-cta+.access-cta,.join-member .join-cta+.join-cta{margin-top:10px}
+.circuit-access .member button.access-cta,.join-member button.join-cta{cursor:pointer}
+.surprise-company{border-color:#f3c776!important;color:#f3c776!important}
+.surprise-label{color:#885805;background:#fff3ce;padding:3px 6px;border-radius:4px;display:inline-block}
+.research-password-notice{padding:12px;border-left:3px solid #bc8a2d;background:#f9f1dd;color:#183d50}
+.registration-premium-benefits{border-top:1px solid #d6dfdc;padding-top:12px;margin-top:12px}
+.footer p .footer-infoarb-link{display:inline;color:inherit;text-decoration:underline}
+.product-offering-link{display:inline-flex;align-self:flex-start;background:#f2cd82;color:#163c50!important;padding:8px 12px;border-radius:6px}
+.archive-search-combobox[hidden],.archive-reset-icon[hidden]{display:none!important}
+.archive-between-cta .archive-between-text{flex:1;min-width:0}
+.archive-between-cta .archive-between-actions{flex-wrap:wrap}
+@media(max-width:760px){.conference-universal-cta{flex-direction:column;align-items:stretch;padding:16px;gap:12px}.conference-universal-actions{width:100%;align-items:flex-start}.conference-universal-actions .btn{width:100%;justify-content:center}.archive-search-row:has(.archive-search-combobox[hidden]){display:none}}
