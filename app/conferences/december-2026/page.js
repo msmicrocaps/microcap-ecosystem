@@ -1,3 +1,4 @@
+import ConferenceCTA from '@/components/ConferenceCTA.jsx';
 import { pageMetadata } from '@/lib/metadata.js';
 import Icon from '@/components/Icon.jsx';
 import { event, conferenceSchedule } from '@/data/site.js';
@@ -25,11 +26,7 @@ export default function December2026Page() {
         <p className="eyebrow line">Conference Circuit · December 15–16, 2026</p>
         <h1>Meet the companies. Ask better questions.</h1>
         <p className="lead">Join our two-day virtual conference on December 15 and 16, 2026. See the participating companies and session formats below. Individual session times will be announced soon.</p>
-        <div className="hero-actions">
-          <button type="button" data-free-pass className="btn btn-primary">
-            Get Your Free Pass + Pre-Conference Research <Icon name="arrow" size={18} />
-          </button>
-        </div>
+        <ConferenceCTA />
       </div>
       <div className="event-banner">
         <div>
@@ -83,37 +80,31 @@ export default function December2026Page() {
           ))}
         </div>
       </section>
-      <section className="section accent-bg" style={{ borderRadius: 12, padding: 30, marginBottom: 38 }}>
-        <p className="eyebrow">Complimentary Conference Research</p>
-        <h2>Your free conference pass includes pre-conference research.</h2>
-        <p>Register once for both days to receive access to complimentary research. Browse company news through InfoArb Monitor and access conference research through the dedicated Research Hub. No paid subscription required.</p>
-        <a className="link-arrow" href="/conferences/december-2026/research/" data-research-cta>Explore the Research Hub <Icon name="arrow" size={17} /></a>
-      </section>
       <section className="section-tight" id="registration">
         <div className="join-header">
-          <div><p className="eyebrow">Two ways to join</p><h2>Your seat at the table.</h2></div>
-          <p>The conference is the starting point.<br />Choose how you want to participate.</p>
+          <div><p className="eyebrow">Conference Access & Premium Benefits</p><h2>Everyone can attend for free.</h2></div>
+          <p>All attendees, including Premium members, must register.<br />One registration covers both days.</p>
         </div>
         <div className="join-grid">
           <article className="join-card join-free">
-            <div className="join-card-top"><p className="eyebrow">Free Access</p><span className="chip">No paid subscription required</span></div>
+            <div className="join-card-top"><p className="eyebrow">All Attendees</p><span className="chip">No paid subscription required</span></div>
             <h3>Come for the conversation.</h3>
             <ul>
               <li>Attend company presentations, fireside chats and investor insights across both days</li>
               <li>Submit questions during moderated Q&amp;A</li>
               <li>Explore pre-conference research assets</li>
             </ul>
-            <button type="button" data-free-pass className="join-cta">Get your free pass <Icon name="arrow" size={17} /></button>
+            <button type="button" data-free-pass className="join-cta">Get Your Free Conference Pass <Icon name="arrow" size={17} /></button>
           </article>
           <article className="join-card join-member">
-            <div className="join-card-top"><p className="eyebrow">Included with any paid subscription in our ecosystem</p></div>
-            <h3>Keep researching after the call.</h3>
+            <div className="join-card-top"><p className="eyebrow">Additional benefits with any paid subscription in our ecosystem</p></div>
+            <h3>Keep researching after the event.</h3>
             <ul>
-              <li>Everything included in Free Access</li>
+              <li>Everything available to all attendees</li>
               <li>Access to the paid offering you subscribe to, plus all post-conference research assets</li>
               <li>Unembargoed access to conference replays</li>
             </ul>
-            <a href="/products/" className="join-cta">Explore paid offerings <Icon name="arrow" size={17} /></a>
+            <button type="button" data-free-pass className="join-cta">Get Your Free Conference Pass <Icon name="arrow" size={17} /></button><a href="/products/" className="join-cta">Explore Premium Benefits <Icon name="arrow" size={17} /></a>
             <p className="join-footnote">A subscription to any paid offering includes full Conference Circuit access.</p>
           </article>
         </div>
