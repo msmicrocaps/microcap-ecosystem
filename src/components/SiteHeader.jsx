@@ -37,7 +37,7 @@ export default function SiteHeader({ pathname = '/' }) {
                 <div className="circuit-menu-feature">
                   <p className="circuit-menu-kicker">Upcoming virtual conference</p>
                   <h3>December 15–16, 2026</h3>
-                  <p>Session times coming soon</p>
+                  <p>Everyone can attend for free. All attendees, including Premium members, must register once for both days.</p>
                   <div className="ticker-strip">
                     {event.participants.filter(p => p.ticker && p.type !== 'Investor Pitch').map(p => (
                       <span key={p.ticker}>{p.ticker}</span>
@@ -46,7 +46,7 @@ export default function SiteHeader({ pathname = '/' }) {
                   <p className="circuit-feature-pitch">Expert Insights: James Sbrolla (BRM.V, YES.V, YAY.V) · Investor Pitch: Diego La Torre</p>
                   <div className="circuit-menu-actions">
                     <a className="btn btn-gold btn-small" href="/conferences/december-2026/">Event Details <Icon name="arrow" size={16} /></a>
-                    <button type="button" className="btn btn-outline-light btn-small" data-free-pass>Get Free Pass</button>
+                    <button type="button" className="btn btn-outline-light btn-small" data-free-pass>Get Your Free Conference Pass</button>
                   </div>
                 </div>
               </div>
@@ -67,7 +67,7 @@ export default function SiteHeader({ pathname = '/' }) {
               data-free-pass
               aria-label="Get a free pass for the December 15–16, 2026 conference"
             >
-              Free December 15–16, 2026 Conference Pass
+              Get Your Free Conference Pass
             </button>
           </nav>
         </div>
@@ -78,13 +78,13 @@ export default function SiteHeader({ pathname = '/' }) {
           <div className="circuit-subnav-frame">
           <button type="button" className="circuit-scroll-arrow circuit-scroll-prev" data-circuit-scroll="-1" aria-label="Scroll conference tabs left" aria-controls="conference-tab-strip"><span aria-hidden="true" /></button>
           <div className="shell circuit-subnav-inner" id="conference-tab-strip">
+            <a href={isOverviewV2 ? "/overview-v2/" : "/"} aria-current={pathname === '/' || pathname === '/conferences/' || isOverviewV2 ? 'page' : undefined}>About</a>
             <a href="/conferences/december-2026/" aria-current={pathname === '/conferences/december-2026/' ? 'page' : undefined}>December 15–16, 2026 Event</a>
             <a href="/conferences/december-2026/research/" aria-current={pathname.startsWith('/conferences/december-2026/research/') ? 'page' : undefined}>Conference Research Hub</a>
             <a href="/conferences/archive/" aria-current={pathname === '/conferences/archive/' ? 'page' : undefined}>Past Conferences</a>
-            <a href={isOverviewV2 ? "/overview-v2/" : "/"} aria-current={pathname === '/' || pathname === '/conferences/' || isOverviewV2 ? 'page' : undefined}>About</a>
             <a href="/products/" aria-current={pathname === '/products/' ? 'page' : undefined}>Our Ecosystem</a>
             <button type="button" className="header-pass-cta subnav-pass-cta" data-free-pass aria-label="Get a free pass for the December 15–16, 2026 conference">
-              Free December 15–16, 2026 Conference Pass
+              Get Your Free Conference Pass
             </button>
           </div>
           <button type="button" className="circuit-scroll-arrow circuit-scroll-next" data-circuit-scroll="1" aria-label="Scroll conference tabs right" aria-controls="conference-tab-strip"><span aria-hidden="true" /></button>
