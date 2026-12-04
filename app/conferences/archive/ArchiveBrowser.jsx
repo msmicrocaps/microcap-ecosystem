@@ -157,9 +157,9 @@ export default function ArchiveBrowser({ archiveSessions, archiveEvents, archive
       function render() {
         const found = matching();
         const typeChip = document.getElementById('archive-type-title');
-        typeChip.textContent = state.category ? 'Session type: ' + state.category + ' ×' : 'All Sessions';
+        typeChip.textContent = state.category ? 'Session type: ' + state.category + ' ×' : 'All Conferences';
         typeChip.disabled = !state.category;
-        typeChip.setAttribute('aria-label', state.category ? 'Clear session type: ' + state.category : 'All Sessions');
+        typeChip.setAttribute('aria-label', state.category ? 'Clear session type: ' + state.category : 'All Conferences');
         counter.textContent = found.length + ' recording' + (found.length === 1 ? '' : 's');
         const grouped = new Map();
         found.forEach(s => { if (!grouped.has(s.eventId)) grouped.set(s.eventId, []); grouped.get(s.eventId).push(s); });
@@ -172,7 +172,7 @@ export default function ArchiveBrowser({ archiveSessions, archiveEvents, archive
           const list = grouped.get(e.id).sort((a, b) => a.order - b.order);
           const section = '<section class="archive-conference-group"><div class="archive-group-heading"><h3>' + safe(e.name) + '</h3><span class="archive-conference-count">' + list.length + ' recording' + (list.length === 1 ? '' : 's') + '</span></div><div class="archive-video-grid">' + list.map(card).join('') + '</div></section>';
           const actions = ctaPositions.has(index)
-            ? '<aside class="archive-between-cta" aria-label="Conference access options"><div class="archive-between-text"><span class="archive-between-kicker">JOIN THE CONVERSATION</span><p>Take the next step with Conference Circuit.</p></div><div class="archive-between-actions"><button type="button" data-free-pass class="archive-between-free">Get Your Free Pass <span aria-hidden="true">→</span></button><a href="/products/" class="archive-between-premium">Go Premium <span aria-hidden="true">→</span></a></div></aside>'
+            ? '<aside class="archive-between-cta" aria-label="Conference access options"><div class="archive-between-text"><span class="archive-between-kicker">JOIN OUR NEXT CONFERENCE</span><p>Everyone can attend for free. All attendees, including Premium members, must register once for both days. Premium membership includes additional research and post-conference benefits.</p></div><div class="archive-between-actions"><button type="button" data-free-pass class="archive-between-free">Get Your Free Conference Pass <span aria-hidden="true">→</span></button><a href="/products/" class="archive-between-premium">Explore Premium Benefits <span aria-hidden="true">→</span></a></div></aside>'
             : '';
           return section + actions;
         }).join('');
