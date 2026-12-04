@@ -1965,3 +1965,7 @@ html:has(.circuit-subnav){scroll-padding-top:145px}
 .archive-between-cta .archive-between-text{flex:1;min-width:0}
 .archive-between-cta .archive-between-actions{flex-wrap:wrap}
 @media(max-width:760px){.conference-universal-cta{flex-direction:column;align-items:stretch;padding:16px;gap:12px}.conference-universal-actions{width:100%;align-items:flex-start}.conference-universal-actions .btn{width:100%;justify-content:center}.archive-search-row:has(.archive-search-combobox[hidden]){display:none}}
+
+/* Keep the event registration heading and explanatory copy on one left-aligned axis. */
+.event-join-header{flex-direction:column;align-items:flex-start;gap:8px}
+.event-join-header>p{max-width:none;width:100%;margin:0;text-align:left}
