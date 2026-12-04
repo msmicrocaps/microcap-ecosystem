@@ -26,7 +26,7 @@ export const event = {
  dateLabel:'December 15–16, 2026',dateISO:'2026-12-15',endDateISO:'2026-12-16',
  format:'Virtual · Free registration · Two-day recurring webinar',
  registrationUrl:process.env.NEXT_PUBLIC_CONFERENCE_REGISTRATION_URL || process.env.PUBLIC_CONFERENCE_REGISTRATION_URL || '',
- scheduleStatus:'Tentative schedule · All times Eastern',
+ scheduleStatus:'All times Eastern',
  participants:[
 
   {ticker:'SYRA',day:1,type:'Company Presentation',status:'Confirmed'},

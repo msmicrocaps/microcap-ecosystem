@@ -126,7 +126,7 @@ export default function ConferenceLandingV2() {
                 ))}
               </div>
             </div>
-            <p className="inline-note">View the tentative schedule. Surprise Company details to be announced.</p>
+            <p className="inline-note">View the schedule. Surprise Company details to be announced.</p>
             <div className="hero-actions">
               <a href="/conferences/december-2026/" className="btn btn-gold btn-small">View Two-Day Schedule <Icon name="arrow" size={17} /></a>
                
