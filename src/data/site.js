@@ -2,17 +2,17 @@ export const brand = { name: 'MS Microcaps', strap: 'An ecosystem for microcap i
 // November 24 organizer updates: participation formats revised; specific session times pending confirmation.
 export const conferenceSchedule = [
  {day:1,date:'2026-12-15',label:'Tuesday, December 15, 2026',sessions:[
-  {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro',detail:'Maj Soueidan'},
-  {time:'Time to be confirmed',title:'James Sbrolla',type:'Expert Insights',detail:'Cleantech in MicroCaps · Companies discussed: BioRem Technologies (BRM.V), CHAR Technologies (YES.V), THS Maple (YAY.V)'},
+  {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro',detail:'Maj Soueidan · Founder, GeoInvesting and MS Microcaps'},
+  {time:'Time to be confirmed',title:'James Sbrolla',type:'Expert Insights',detail:'Environmental Business Consultants (EBC) · Cleantech in MicroCaps · Companies discussed: BioRem Technologies (BRM.V), CHAR Technologies (YES.V), THS Maple (YAY.V)'},
   {time:'Time to be confirmed',title:'POWW',ticker:'POWW',type:'Company Presentation'},
   {time:'Time to be confirmed',title:'INX.V',ticker:'INX.V',displayTicker:'INXSF',type:'Company Presentation'},
   {time:'Time to be confirmed',title:'SYRA',ticker:'SYRA',type:'Company Presentation'},
   {time:'Time to be confirmed',title:'CNO.V',ticker:'CNO.V',displayTicker:'CANOF',type:'Fireside Chat'}
  ]},
  {day:2,date:'2026-12-16',label:'Wednesday, December 16, 2026',sessions:[
-  {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro',detail:'Maj Soueidan'},
+  {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro',detail:'Maj Soueidan · Founder, GeoInvesting and MS Microcaps'},
   {time:'Time to be confirmed',title:'Diego La Torre',type:'Investor Pitch',detail:'Company TBD'},
-  {time:'Time to be confirmed',title:'TBD',type:'TBD'},
+  {time:'Time to be confirmed',title:'Surprise Company',type:'To be announced',detail:'Infrastructure',placeholder:true},
   {time:'Time to be confirmed',title:'ASYS',ticker:'ASYS',type:'Company Presentation'},
   {time:'Time to be confirmed',title:'ELWT',ticker:'ELWT',type:'Fireside Chat'},
   {time:'Time to be confirmed',title:'BOF',ticker:'BOF',type:'Company Presentation'}
@@ -32,7 +32,7 @@ export const event = {
   {ticker:'SYRA',day:1,type:'Company Presentation',status:'Confirmed'},
   {ticker:'CNO.V',displayTicker:'CANOF',day:1,type:'Fireside Chat',status:'Confirmed'},
   {day:2,type:'Investor Pitch',status:'Confirmed',presenter:'Diego La Torre',companyName:'TBD'},
-  {day:2,type:'TBD',status:'Pending',placeholder:true},
+  {day:2,type:'To be announced',status:'Pending',placeholder:true,industry:'Infrastructure'},
   {ticker:'ASYS',day:2,type:'Company Presentation',status:'Confirmed'},
   {ticker:'ELWT',day:2,type:'Fireside Chat',status:'Confirmed'},
   {ticker:'BOF',day:2,type:'Company Presentation',status:'Confirmed'}
