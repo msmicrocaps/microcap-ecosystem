@@ -7,7 +7,7 @@ export default function SiteFooter() {
           <a className="brand-logo footer-brand-logo" href="/" aria-label="MS Microcaps and GeoInvesting home">
             <img src="/assets/ms-geo-orbit-header.svg" alt="MS Microcaps and GeoInvesting" width="760" height="180" loading="lazy" decoding="async" />
           </a>
-          <p>Virtual microcap conferences from MS Microcaps and GeoInvesting, with research, investor conversations and tools for discovering overlooked public companies.</p>
+          <p>Virtual microcap conferences from MS Microcaps and GeoInvesting, with research, investor conversations and tools for discovering overlooked public companies (<a className="footer-infoarb-link" href="https://infoarb.io/">InfoArb.io</a>).</p>
         </div>
         <div>
           <p className="eyebrow">Explore</p>
