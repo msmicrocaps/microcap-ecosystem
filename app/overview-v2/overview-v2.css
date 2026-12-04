@@ -129,3 +129,8 @@
 .overview-v2 .v2-access-table tr.v2-premium-exclusive td:last-child{background:#dceee3;color:#174e42}
 .overview-v2 .circuit-join-heading p{color:#e5eef2;font-weight:600;margin:8px 0 0}
 .overview-v2 .v2-comparison-footer .conference-universal-cta{margin:0;border:0}
+
+/* Prevent split words in mobile comparison headers. */
+.overview-v2 .v2-join-intro{margin-top:12px}
+.overview-v2 .v2-access-table thead th{overflow-wrap:normal;word-break:normal;white-space:normal}
+@media(max-width:760px){.overview-v2 .v2-benefit-col{width:50%}.overview-v2 .v2-free-col,.overview-v2 .v2-premium-col{width:25%}.overview-v2 .v2-access-table thead th{font-size:13px;padding:10px 4px}.overview-v2 .v2-join-intro a{white-space:normal}}
