@@ -3,6 +3,7 @@
 export const products = [
   {
     id:'active-portfolio',
+    annualPrice:2499,
     logo:'/assets/product-logos/geoinvesting.webp',
     badge:'MS Active Portfolio - Paid',
     badgeTone:'paid',
@@ -16,6 +17,7 @@ export const products = [
   },
   {
     id:'cliff-notes',
+    annualPrice:299,
     logo:'/assets/product-logos/cliff-notes.webp',
     badge:'Cliff Notes - Paid',
     badgeTone:'paid',
@@ -29,45 +31,49 @@ export const products = [
   },
   {
     id:'geoinvesting',
+    annualPrice:397,
     logo:'/assets/product-logos/geoinvesting-globe.svg',
     badge:'GeoInvesting - Paid',
     badgeTone:'paid',
     name:'GeoInvesting',
     eyebrow:'03 / IN-DEPTH RESEARCH',
     category:'Research',
-    description:'Selected microcap ideas and turnarounds, detailed research, Morning Emails, Weekly Wrap-Ups, and investor discussions.',
+    description:'Selected microcap ideas and turnarounds, detailed research, Morning Emails, Weekly Wrap-Ups, the Monthly Open Forum, and investor discussions.',
     cta:'Go to GeoInvesting',
     path:'/research/',
     externalUrl:'https://geoinvesting.com/'
   },
   {
     id:'infoarb',
+    annualPrice:380,
     logo:'/assets/product-logos/praap.svg',
     badge:'InfoArb Monitor - Paid · Free for a Limited Time',
     badgeTone:'paid',
     name:'InfoArb Monitor',
     eyebrow:'04 / RESEARCH TOOLS',
     category:'Technology',
-    description:'Follow press releases and earnings calls with watchlists, alerts, transcripts, D-Sheets, company profiles, and financial tables.',
+    description:'Conduct your investment research in one place with press releases, earnings calls, transcripts, SEC filings, Information Arbitrage Delta Sheets, company profiles, and financial tables. Create watchlists and filters, and set alerts.',
     cta:'Go to InfoArb Monitor',
     path:'/technology/',
     externalUrl:'https://monitor.infoarb.io/'
   },
   {
     id:'skull-sessions',
+    annualPrice:120,
     logo:'/assets/product-logos/skull-sessions.svg',
     badge:'Skull Sessions - Free and Paid',
     badgeTone:'available',
     name:'Skull Sessions',
     eyebrow:'05 / GO INSIDE THE CONVERSATION',
     category:'Conference Circuit',
-    description:'Management conversations, investor insights, and written Q&A sessions exploring businesses, catalysts, and the research process.',
+    description:'Conversations with company management, investor insights and stock pitches, Q&A sessions exploring investor journeys and stock-picking processes, and expert insights into industries and investment opportunities.',
     cta:'Go to Skull Sessions',
     path:'/conferences/',
     externalUrl:'https://skullsessions.video/'
   },
   {
     id:'ihound',
+    annualPrice:0,
     logo:'/assets/product-logos/ihound.webp',
     badge:'Investor Hound - Currently Free',
     badgeTone:'free',

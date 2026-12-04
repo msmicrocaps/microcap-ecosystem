@@ -1,12 +1,13 @@
+import '../overview-v2/overview-v2.css';
 import { pageMetadata } from '@/lib/metadata.js';
-import ConferenceLanding from '@/components/ConferenceLanding.jsx';
+import ConferenceLandingV2 from '@/components/ConferenceLandingV2.jsx';
 
 export const metadata = pageMetadata({
-  title: 'Conference Circuit',
+  title: 'About Conference Circuit',
   description: 'The MS Microcaps virtual conference platform. Attend live company presentations, investor pitches and Q&A for free, with additional benefits available through paid offerings.',
   pathname: '/conferences/'
 });
 
 export default function ConferencesPage() {
-  return <ConferenceLanding />;
+  return <ConferenceLandingV2 />;
 }

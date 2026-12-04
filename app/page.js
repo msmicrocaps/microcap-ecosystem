@@ -1,12 +1,6 @@
-import { pageMetadata } from '@/lib/metadata.js';
-import ConferenceLanding from '@/components/ConferenceLanding.jsx';
+import { redirect } from 'next/navigation';
 
-export const metadata = pageMetadata({
-  title: 'Conference Circuit',
-  description: 'The MS Microcaps virtual conference platform. Attend live company presentations, investor pitches and Q&A for free, with additional benefits available through paid offerings.',
-  pathname: '/'
-});
-
+// The current event is the temporary landing destination for this conference cycle.
 export default function HomePage() {
-  return <ConferenceLanding />;
+  redirect('/conferences/december-2026/');
 }
