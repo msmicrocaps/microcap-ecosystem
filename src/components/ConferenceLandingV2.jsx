@@ -21,16 +21,16 @@ export default function ConferenceLandingV2() {
       <section className="circuit-hero">
         <div className="shell">
           <h1>Conference Circuits</h1>
-          <div className="v2-join-intro"><strong>Everyone can attend for free.</strong><a href="#two-ways-to-join">See conference and Premium benefits <span aria-hidden="true">↓</span></a></div>
           <h2 className="circuit-mission-heading">Meet the companies. Find your next idea.</h2>
           <p className="lead circuit-mission-copy">We handpick microcap companies from GeoInvesting and the MS Microcaps Quality Index for live virtual conferences. Hear directly from management, ask your questions live, and join from anywhere around the world.</p>
+          <div className="v2-join-intro"><strong>Everyone can attend for free.</strong><a href="#two-ways-to-join">See conference and Premium benefits <span aria-hidden="true">↓</span></a></div>
           <div className="circuit-join-heading" id="two-ways-to-join">
-            <div><h2>Conference Access &amp; Premium Benefits</h2><p>Any paid subscription in our ecosystem includes additional conference research and post-conference benefits.</p></div>
+            <div><h2>Free Conference Access &amp; Premium Benefits</h2><p>Any paid subscription in our ecosystem includes additional conference research and post-conference benefits.</p></div>
           </div>
           <div className="v2-access-comparison">
             <table className="v2-access-table" aria-label="Compare benefits for all attendees and Premium members">
               <colgroup><col className="v2-benefit-col" /><col className="v2-free-col" /><col className="v2-premium-col" /></colgroup>
-              <thead><tr><th scope="col">What you get</th><th scope="col">All Attendees</th><th scope="col">Premium Members</th></tr></thead>
+              <thead><tr><th scope="col">What you get</th><th scope="col">Free Access</th><th scope="col">Premium</th></tr></thead>
               <tbody>
                 {[
                   ['Live conference sessions', true],
@@ -126,7 +126,7 @@ export default function ConferenceLandingV2() {
                 ))}
               </div>
             </div>
-            <p className="inline-note">Specific session times will be announced soon.</p>
+            <p className="inline-note">View the tentative schedule. Surprise Company details to be announced.</p>
             <div className="hero-actions">
               <a href="/conferences/december-2026/" className="btn btn-gold btn-small">View Two-Day Schedule <Icon name="arrow" size={17} /></a>
                
