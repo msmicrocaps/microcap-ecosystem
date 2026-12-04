@@ -1,3 +1,4 @@
+import ConferenceCTA from '@/components/ConferenceCTA.jsx';
 import { pageMetadata } from '@/lib/metadata.js';
 import Icon from '@/components/Icon.jsx';
 import ResearchRegistration from '@/components/ResearchRegistration.jsx';
@@ -10,6 +11,7 @@ export const metadata = pageMetadata({
   pathname: '/conferences/december-2026/research/'
 });
 
+const industries = {'SYRA':'Healthcare analytics','POWW':'Outdoor marketplace','INX.V':'Customer experience analytics','CNO.V':'Advanced materials','ASYS':'Semiconductor equipment','ELWT':'Managed fiber internet','BOF':'Food products'};
 const companyNames = {
   'SYRA': 'Syra Health Corp.',
   'POWW': 'Outdoor Holding Company',
@@ -27,7 +29,7 @@ export default function ResearchPage() {
       ...p,
       companyName: p.name
         ? `${p.name} · ${p.topic}`
-        : (p.presenter ? 'TBD' : (p.placeholder ? 'TBD' : (companyNames[p.ticker] || p.ticker)))
+        : (p.presenter ? 'TBD' : (p.placeholder ? 'Surprise Company' : (companyNames[p.ticker] || p.ticker)))
     }));
 
   return (
@@ -36,12 +38,14 @@ export default function ResearchPage() {
         <div className="pagehead research-hub-intro">
           <p className="eyebrow line">Conference Circuit / December 15–16, 2026 / Research</p>
           <h1>Conference Research Hub</h1>
-          <p className="lead">Register for the free December 15–16, 2026 virtual conference to receive access to complimentary pre-conference research. Explore the participating companies and company news below. Session times are still being finalized.</p>
+          <p className="lead">Explore the participating companies and company news below. Everyone can attend for free, including Premium members. One registration covers both days.</p>
+          <p>Any paid subscription in our ecosystem includes additional conference research and post-conference benefits. <a href="/products/" className="link-arrow">Explore Premium Benefits →</a></p>
+          <p className="research-password-notice"><strong>Your research access password is provided in your registration confirmation on this website. Save it for use on another device.</strong></p>
         </div>
         <aside className="research-hub-access" aria-labelledby="hub-access-title">
           <p className="eyebrow">Complimentary attendee research</p>
           <h2 id="hub-access-title">Unlock Pre-Conference Research</h2>
-          <p>Register once for the December 15–16, 2026 virtual conference to access pre-conference research for both days. Your free registration includes a research password. <strong>No paid subscription required.</strong></p>
+          <p>All attendees, including Premium members, must register for the conference. Your free pass includes complimentary pre-conference research. No paid subscription required.</p>
           <button type="button" className="btn btn-primary research-hub-register" data-research-cta data-research-registration>
             Get Your Free Conference Pass <Icon name="arrow" size={17} />
           </button>
@@ -85,13 +89,14 @@ export default function ResearchPage() {
                         <>
                           <strong>{p.presenter || p.name}</strong>
                           {p.presenter && <p className="research-company-name">MS Microcaps / GeoInvesting Analyst</p>}
-                          {p.name && <p className="research-company-name">{p.topic}</p>}
+                          {p.name && <p className="research-company-name">{p.organization} · {p.topic}</p>}
                         </>
                       ) : (
                         <>
-                          <strong>{p.placeholder ? 'TBD' : p.ticker}</strong>
+                          <strong className={p.placeholder ? 'surprise-label' : undefined}>{p.placeholder ? 'Surprise Company' : p.ticker}</strong>
                           {p.displayTicker && <p className="research-company-name">OTC: {p.displayTicker}</p>}
-                          <p className="research-company-name">{p.placeholder ? 'Company to be announced' : p.companyName}</p>
+                          <p className="research-company-name">{p.placeholder ? 'Infrastructure · To be announced' : p.companyName}</p>
+                          {industries[p.ticker] && <p className="research-company-name">{industries[p.ticker]}</p>}
                         </>
                       )}
                       {p.pitches && <p className="research-pitched-stocks">Featuring {p.pitches.map(item => `${item.name} (${item.ticker})`).join(' · ')}</p>}
@@ -113,21 +118,21 @@ export default function ResearchPage() {
                       </div>
                     </td>
                     <td>
-                      <div className="asset-badges">
+                      {p.name ? <span className="research-chart-pending">No complimentary one-pager</span> : p.presenter ? <span className="research-chart-pending">Revealed during conference</span> : p.placeholder ? <span className="research-chart-pending">To be announced</span> : <div className="asset-badges">
                         <button
                           type="button"
                           className="research-asset-cta"
                           data-research-cta
                           data-research-registration
-                          aria-label={`Register to receive pre-conference research for ${p.name || p.presenter || p.ticker || 'the conference'} by email`}
+                          aria-label={`Get your free conference pass and pre-conference research`}
                         >
-                          Register to Receive Research <Icon name="arrow" size={15} />
+                          Get Your Free Conference Pass <Icon name="arrow" size={15} />
                         </button>
-                      </div>
+                      </div>}
                     </td>
                     <td className="research-news-cell">
                       {p.pitches?.length ? (
-                        <div className="research-pitch-news-list" aria-label="Company news for companies discussed by James Sbrolla">
+                        <div className="research-pitch-news-list" aria-label="Company news for James Sbrolla's session">
                           {p.pitches.map(item => (
                             <a
                               key={item.ticker}
@@ -163,6 +168,7 @@ export default function ResearchPage() {
         </div>
       </section>
 
+      <ConferenceCTA research />
       <ResearchRegistration />
       <ResearchHubClient />
     </div>
