@@ -35,7 +35,7 @@ export const products = [
     name:'GeoInvesting',
     eyebrow:'03 / IN-DEPTH RESEARCH',
     category:'Research',
-    description:'Selected microcap ideas and turnarounds, detailed research, Morning Emails, Weekly Wrap-Ups, and investor discussions.',
+    description:'Selected microcap ideas and turnarounds, detailed research, Morning Emails, Weekly Wrap-Ups, the Monthly Open Forum, and investor discussions.',
     cta:'Go to GeoInvesting',
     path:'/research/',
     externalUrl:'https://geoinvesting.com/'
@@ -48,7 +48,7 @@ export const products = [
     name:'InfoArb Monitor',
     eyebrow:'04 / RESEARCH TOOLS',
     category:'Technology',
-    description:'Follow press releases and earnings calls with watchlists, alerts, transcripts, D-Sheets, company profiles, and financial tables.',
+    description:'Conduct your investment research in one place with press releases, earnings calls, transcripts, SEC filings, Information Arbitrage Delta Sheets, company profiles, and financial tables. Create watchlists and filters, and set alerts.',
     cta:'Go to InfoArb Monitor',
     path:'/technology/',
     externalUrl:'https://monitor.infoarb.io/'
@@ -61,7 +61,7 @@ export const products = [
     name:'Skull Sessions',
     eyebrow:'05 / GO INSIDE THE CONVERSATION',
     category:'Conference Circuit',
-    description:'Management conversations, investor insights, and written Q&A sessions exploring businesses, catalysts, and the research process.',
+    description:'Conversations with company management, investor insights and stock pitches, Q&A sessions exploring investor journeys and stock-picking processes, and expert insights into industries and investment opportunities.',
     cta:'Go to Skull Sessions',
     path:'/conferences/',
     externalUrl:'https://skullsessions.video/'
