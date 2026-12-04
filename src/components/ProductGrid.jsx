@@ -24,6 +24,25 @@ export default function ProductGrid({ compact = false }) {
             <h2>{p.name}</h2>
           </div>
           <p className="product-description">{p.description}</p>
+          <div className="product-price">
+            <strong>{p.annualPrice === 0 ? 'Free' : '
+          <a
+            className="link-arrow product-offering-link"
+            href={p.externalUrl || p.path}
+            target={p.externalUrl ? '_blank' : undefined}
+            rel={p.externalUrl ? 'noopener noreferrer' : undefined}
+          >
+            {p.cta} <Icon name={p.externalUrl ? 'external' : 'arrow'} size={16} />
+          </a>
+        </article>
+      ))}
+    </div>
+  );
+}
+ + p.annualPrice.toLocaleString('en-US')}</strong>
+            {p.annualPrice > 0 && <span> / year</span>}
+            {p.id === 'infoarb' && <small>Currently free for a limited time</small>}
+          </div>
           <a
             className="link-arrow product-offering-link"
             href={p.externalUrl || p.path}
