@@ -25,7 +25,7 @@ export default function ProductGrid({ compact = false }) {
           </div>
           <p className="product-description">{p.description}</p>
           <a
-            className="link-arrow"
+            className="link-arrow product-offering-link"
             href={p.externalUrl || p.path}
             target={p.externalUrl ? '_blank' : undefined}
             rel={p.externalUrl ? 'noopener noreferrer' : undefined}
