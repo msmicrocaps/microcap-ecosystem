@@ -125,3 +125,7 @@
  .overview-v2 .v2-comparison-actions .btn{padding:10px 8px}
 }
 @media(max-width:380px){.overview-v2 .v2-comparison-actions{grid-template-columns:1fr}}
+
+.overview-v2 .v2-access-table tr.v2-premium-exclusive td:last-child{background:#dceee3;color:#174e42}
+.overview-v2 .circuit-join-heading p{color:#e5eef2;font-weight:600;margin:8px 0 0}
+.overview-v2 .v2-comparison-footer .conference-universal-cta{margin:0;border:0}
