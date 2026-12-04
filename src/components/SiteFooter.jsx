@@ -12,7 +12,7 @@ export default function SiteFooter() {
         <div>
           <p className="eyebrow">Explore</p>
           <a href="/products/">Our Products</a>
-          <a href="/">Virtual Conferences</a>
+          <a href="/conferences/">Virtual Conferences</a>
         </div>
         <div>
           <p className="eyebrow">About</p>
