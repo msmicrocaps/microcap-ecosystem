@@ -26,7 +26,7 @@ export default function ConferenceLanding() {
           <p className="lead circuit-mission-copy">We handpick microcap companies from GeoInvesting and the MS Microcaps Quality Index for live virtual conferences. Hear directly from management, ask your questions live, and join from anywhere around the world.</p>
           <p className="circuit-mission-formats">Company presentations, fireside chats, investor pitches, expert insights, and roundtables.</p>
           <div className="circuit-join-heading">
-            <div><p className="eyebrow">Conference Access & Premium Benefits</p><h2>Everyone can attend for free.</h2></div>
+            <div><p className="eyebrow">Free Conference Access & Premium Benefits</p><h2>Everyone can attend for free.</h2></div>
             <p>All attendees, including Premium members, must register. One registration covers both days.</p>
           </div>
           <div className="circuit-access">
@@ -38,7 +38,7 @@ export default function ConferenceLanding() {
                 <li>Ask questions during moderated Q&amp;A</li>
                 <li>Explore pre-conference research assets</li>
               </ul>
-              <button type="button" className="access-cta" data-free-pass>Get Your Free Conference Pass →</button>
+              <button type="button" className="access-cta" data-free-pass>Register to Attend for Free →</button>
             </article>
             <article className="member">
               <span className="access-tag">Additional benefits with any paid subscription in our ecosystem</span>
@@ -48,7 +48,7 @@ export default function ConferenceLanding() {
                 <li>Access to the paid offering you subscribe to, plus all post-conference research assets</li>
                 <li>Unembargoed access to conference replays</li>
               </ul>
-              <button type="button" className="access-cta" data-free-pass>Get Your Free Conference Pass →</button><a href="/products/" className="access-cta">Explore Premium Benefits →</a>
+              <button type="button" className="access-cta" data-free-pass>Register to Attend for Free →</button><a href="/products/" className="access-cta">After you register, explore our Premium ecosystem →</a>
             </article>
           </div>
           <div className="circuit-formats">
@@ -127,7 +127,7 @@ export default function ConferenceLanding() {
                 ))}
               </div>
             </div>
-            <p className="inline-note">Specific session times will be announced soon.</p>
+            <p className="inline-note">View the tentative schedule on the Event page.</p>
             <div className="hero-actions">
               <a href="/conferences/december-2026/" className="btn btn-gold btn-small">View Two-Day Schedule <Icon name="arrow" size={17} /></a>
                
