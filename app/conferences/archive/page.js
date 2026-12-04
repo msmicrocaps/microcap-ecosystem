@@ -6,7 +6,7 @@ import ArchiveBrowser from './ArchiveBrowser.jsx';
 
 export const metadata = pageMetadata({
   title: 'Conference Video Archive',
-  description: 'Search microcap conference recordings by ticker, company or presenter and browse session types grouped by conference.',
+  description: 'Browse microcap conference recordings by session type, organized by conference.',
   pathname: '/conferences/archive/'
 });
 
@@ -31,16 +31,16 @@ export default function ArchivePage() {
         <header className="archive-intro">
           <p className="eyebrow line">Conference Circuit / Past Conferences</p>
           <h1>Conference video archive.</h1>
-          <p className="lead">Search by company, ticker or presenter. Select a session type and browse recordings organized by conference.</p>
+          <p className="lead">Browse recordings organized by conference, or select a session type.</p>
           <div className="archive-stats archive-stats-mobile">
-            <span><strong>{archiveEvents.length}</strong> conferences</span>
+            <span><strong>{conferenceCount}</strong> conferences</span>
             <span><strong>{archiveSessions.length}</strong> recordings</span>
             <span>2024–2026</span>
           </div>
         </header>
         <section className="archive-filter-panel" aria-label="Find conference recordings">
           <div className="archive-search-row">
-            <div className="archive-search-combobox">
+            <div className="archive-search-combobox" hidden>
               <label className="archive-search-label" htmlFor="archive-search">
                 <Icon name="search" size={21} />
                 <input
@@ -56,9 +56,9 @@ export default function ArchivePage() {
               </label>
               <div id="archive-suggestions" role="listbox" className="archive-suggestions" aria-label="Suggested archive searches" hidden></div>
             </div>
-            <button type="button" id="archive-clear" className="archive-reset-icon" title="Reset all archive filters" aria-label="Reset search and session type filters">↺</button>
+            <button type="button" id="archive-clear" className="archive-reset-icon" hidden title="Reset all archive filters" aria-label="Reset search and session type filters">↺</button>
             <div className="archive-stats archive-stats-desktop" aria-label="Archive at a glance">
-              <span><strong>{archiveEvents.length}</strong> conferences</span>
+              <span><strong>{conferenceCount}</strong> conferences</span>
               <span><strong>{archiveSessions.length}</strong> recordings</span>
               <span>2024–2026</span>
             </div>
@@ -68,7 +68,7 @@ export default function ArchivePage() {
           <div className="archive-category-grid" role="group" aria-label="Session type">
             <button type="button" className="archive-category-card is-selected" data-category="" aria-pressed="true">
               <span className="archive-category-icon"><Icon name="layers" size={26} /></span>
-              <strong>All Sessions</strong>
+              <strong>All Conferences</strong>
               <small>{archiveSessions.length} recordings</small>
             </button>
             {categories.map(c => (
@@ -82,15 +82,15 @@ export default function ArchivePage() {
         </section>
         <section id="recordings" className="archive-library" aria-label="Conference recordings">
           <div className="archive-type-heading" aria-live="polite" aria-atomic="true">
-            <button type="button" id="archive-type-title" className="archive-type-chip" aria-label="All Sessions" disabled>All Sessions</button>
+            <button type="button" id="archive-type-title" className="archive-type-chip" aria-label="All Conferences" disabled>All Conferences</button>
             <span id="archive-counter" className="archive-type-count">{archiveSessions.length} recordings</span>
           </div>
           <div id="archive-current-filters" className="archive-active-filters" hidden></div>
           <div id="archive-results" className="archive-grouped-results"></div>
           <div id="archive-empty" className="archive-empty" hidden>
             <Icon name="search" size={30} />
-            <h3>No recordings match your search</h3>
-            <p>Try another company, symbol or presenter.</p>
+            <h3>No recordings match this filter</h3>
+            <p>Choose another session type.</p>
             <button type="button" id="archive-empty-reset" className="btn btn-secondary">Clear filters</button>
           </div>
           <p className="archive-player-note">Recordings play on this page in the Vimeo player. Availability depends on Vimeo's embedding permissions.</p>
