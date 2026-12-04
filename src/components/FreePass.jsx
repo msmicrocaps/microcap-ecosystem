@@ -110,7 +110,7 @@ export default function FreePass() {
         const premiumText = document.createElement('p');
         premiumText.textContent = 'Your conference registration is complete. Any paid subscription in our ecosystem includes additional research and post-conference benefits. No second registration is needed.';
         const premiumLink = document.createElement('a');
-        premiumLink.href = '/products/'; premiumLink.className = 'link-arrow'; premiumLink.textContent = 'Explore Premium Benefits →';
+        premiumLink.href = '/products/'; premiumLink.className = 'link-arrow'; premiumLink.textContent = 'Explore Our Premium Ecosystem →';
         premium.append(premiumText, premiumLink); resultBox.append(premium);
         const done = document.createElement('button'); done.type = 'button'; done.className = 'free-pass-submit';
         done.textContent = 'Close'; done.addEventListener('click', () => dialog.close());
@@ -131,7 +131,7 @@ export default function FreePass() {
       form.hidden = false;
       dialog.querySelector('.free-pass-disclosure').hidden = false;
       dialog.querySelector('.free-pass-intro').hidden = false;
-      dialog.querySelector('#free-pass-title').textContent = 'Get Your Free Conference Pass';
+      dialog.querySelector('#free-pass-title').textContent = 'Register to Attend for Free';
       dialog.querySelector('.free-pass-close').setAttribute('aria-label', 'Close registration');
       dialog.querySelector('.free-pass-success')?.remove();
     }
@@ -151,7 +151,7 @@ export default function FreePass() {
       <div className="free-pass-inner">
         <button className="free-pass-close" type="button" data-close-free-pass aria-label="Close registration">×</button>
         <p className="eyebrow">December 15–16, 2026 · Virtual</p>
-        <h2 id="free-pass-title">Get Your Free Conference Pass</h2>
+        <h2 id="free-pass-title">Register to Attend for Free</h2>
         <p className="free-pass-intro">Everyone can attend for free. All attendees, including Premium members, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation.</p>
         <form id="free-pass-form" name="december-2026-free-pass" method="POST" action="/products/" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="december-2026-free-pass" />
