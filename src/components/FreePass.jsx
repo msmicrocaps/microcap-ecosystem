@@ -53,15 +53,6 @@ export default function FreePass() {
         }
         try { localStorage.setItem('dec2026_research_registered', 'yes'); } catch {}
         document.dispatchEvent(new Event('research-registration-complete'));
-        inputs.set('name', [inputs.get('first_name'), inputs.get('last_name')].filter(Boolean).join(' '));
-        let preferenceSaved = true;
-        try {
-          const saved = await fetch('/', {
-            method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(inputs).toString()
-          });
-          preferenceSaved = saved.ok;
-        } catch { preferenceSaved = false; }
         const content = dialog.querySelector('.free-pass-inner');
         const resultBox = document.createElement('div');
         resultBox.className = 'free-pass-success';
@@ -100,11 +91,6 @@ export default function FreePass() {
         researchLink.href = result.research_url || '/conferences/december-2026/research/assets/';
         researchLink.className = 'btn btn-primary'; researchLink.textContent = 'Access Your Research →';
         researchInfo.append(researchLink); resultBox.append(researchInfo);
-        if (!preferenceSaved && inputs.get('marketing_opt_in') === 'yes') {
-          const note = document.createElement('p');
-          note.textContent = 'Your Zoom registration is confirmed, but your optional future-event updates preference could not be saved. Please contact MS Microcaps if you want to subscribe.';
-          resultBox.append(note);
-        }
         const premium = document.createElement('div');
         premium.className = 'registration-premium-benefits';
         const premiumText = document.createElement('p');
@@ -153,22 +139,18 @@ export default function FreePass() {
         <p className="eyebrow">December 15–16, 2026 · Virtual</p>
         <h2 id="free-pass-title">Register to Attend for Free</h2>
         <p className="free-pass-intro">Everyone can attend for free. All attendees, including Premium members, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation.</p>
-        <form id="free-pass-form" name="december-2026-free-pass" method="POST" action="/products/" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="december-2026-free-pass" />
-          <input type="hidden" name="event" value="December 15–16, 2026 Virtual Microcap Conference" />
+        <form id="free-pass-form" name="december-2026-free-pass" method="POST" action="/products/">
           <p className="hidden-honeypot"><label>Leave this blank <input name="bot-field" tabIndex="-1" autoComplete="off" /></label></p>
           <label htmlFor="free-pass-first-name">First name</label>
           <input id="free-pass-first-name" type="text" name="first_name" autoComplete="given-name" maxLength={100} required />
           <label htmlFor="free-pass-last-name">Last name (optional)</label>
           <input id="free-pass-last-name" type="text" name="last_name" autoComplete="family-name" maxLength={100} />
-          <input type="hidden" name="name" value="" />
           <label htmlFor="free-pass-email">Email</label>
           <input id="free-pass-email" type="email" name="email" autoComplete="email" maxLength={180} required />
-          <label className="free-pass-checkbox"><input type="checkbox" name="marketing_opt_in" value="yes" /><span>Also send me occasional updates about future events. (Optional)</span></label>
           <button className="free-pass-submit" type="submit">Complete free registration →</button>
           <p className="free-pass-feedback" id="free-pass-feedback" role="status" aria-live="polite"></p>
         </form>
-        <p className="free-pass-disclosure">Registration is processed by Zoom. You will receive a separate confirmation email from Zoom, including your personal joining information. Optional future-event marketing consent is separate.</p>
+        <p className="free-pass-disclosure">Registration is processed by Zoom. You will receive a separate confirmation email from Zoom, including your personal joining information.</p>
       </div>
     </dialog>
   );

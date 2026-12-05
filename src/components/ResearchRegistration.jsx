@@ -53,12 +53,6 @@ export default function ResearchRegistration() {
         }
         try { localStorage.setItem('dec2026_research_registered', 'yes'); } catch {}
         document.dispatchEvent(new Event('research-registration-complete'));
-        inputs.set('name', [inputs.get('first_name'), inputs.get('last_name')].filter(Boolean).join(' '));
-        let saved = true;
-        try {
-          const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(inputs).toString() });
-          saved = r.ok;
-        } catch { saved = false; }
         dialog.querySelector('#research-registration-title').textContent = "You're registered!";
         dialog.querySelector('.free-pass-intro').hidden = true;
         const message = document.createElement('div');
@@ -94,11 +88,6 @@ export default function ResearchRegistration() {
         link.href = result.research_url || '/conferences/december-2026/research/assets/';
         link.textContent = 'Access Your Research →'; access.append(link);
         message.append(access);
-        if (!saved && inputs.get('marketing_opt_in') === 'yes') {
-          const note = document.createElement('p');
-          note.textContent = 'Your conference registration succeeded, but we could not save your optional future-event updates preference.';
-          message.append(note);
-        }
         const premium = document.createElement('div');
         premium.className = 'registration-premium-benefits';
         const premiumText = document.createElement('p');
@@ -145,23 +134,18 @@ export default function ResearchRegistration() {
         <p className="eyebrow">December 15–16, 2026 · Virtual Conference</p>
         <h2 id="research-registration-title">Register to Attend for Free</h2>
         <p className="free-pass-intro">Everyone can attend for free. All attendees, including Premium members, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation.</p>
-        <form id="research-registration-form" name="december-2026-research-registration" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="december-2026-research-registration" />
-          <input type="hidden" name="event" value="December 15–16, 2026 Virtual Microcap Conference" />
-          <input type="hidden" name="registration_source" value="conference-research-hub" />
+        <form id="research-registration-form" name="december-2026-research-registration" method="POST" action="/">
           <p className="hidden-honeypot"><label>Leave this blank <input name="bot-field" tabIndex="-1" autoComplete="off" /></label></p>
           <label htmlFor="research-registration-first">First name</label>
           <input id="research-registration-first" type="text" name="first_name" autoComplete="given-name" maxLength={100} required />
           <label htmlFor="research-registration-last">Last name (optional)</label>
           <input id="research-registration-last" type="text" name="last_name" autoComplete="family-name" maxLength={100} />
-          <input type="hidden" name="name" value="" />
           <label htmlFor="research-registration-email">Email</label>
           <input id="research-registration-email" type="email" name="email" autoComplete="email" maxLength={180} required />
-          <label className="free-pass-checkbox"><input type="checkbox" name="marketing_opt_in" value="yes" /><span>Also send me occasional updates about future events. (Optional)</span></label>
           <button className="free-pass-submit" type="submit">Register for Free Research &amp; Conference Access →</button>
           <p className="free-pass-feedback" id="research-registration-feedback" role="status" aria-live="polite"></p>
         </form>
-        <p className="free-pass-disclosure">Zoom processes your conference registration and sends your personal joining information. Research access is provided through the protected attendee research area. When enabled, your research password appears immediately after registration. Optional future-event marketing is a separate choice.</p>
+        <p className="free-pass-disclosure">Zoom processes your conference registration and sends your personal joining information. Research access is provided through the protected attendee research area. When enabled, your research password appears immediately after registration.</p>
       </div>
     </dialog>
   );
