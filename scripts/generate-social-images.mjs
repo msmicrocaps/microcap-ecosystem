@@ -41,7 +41,7 @@ function svg(d){
 <path d="M0 531 H1200" stroke="#4C7689" stroke-width="2" opacity=".55"/>
 <path d="M56 98 H444" stroke="#D6AC60" stroke-width="3" opacity=".7"/>
 ${decorative(d.motif,d.accent)}
-<rect x="57" y="61" width="15" height="15" rx="3" fill="${d.accent}"/><text x="87" y="77" fill="#F6FBFA" font-size="26" font-weight="800" font-family="Arial,Helvetica,sans-serif">MS Microcaps</text><text x="267" y="77" fill="#A6D1CE" font-size="22" font-weight="700" font-family="Arial,Helvetica,sans-serif">+ GeoInvesting</text>
+<rect x="57" y="61" width="15" height="15" rx="3" fill="${d.accent}"/><text x="87" y="77" fill="#F6FBFA" font-size="26" font-weight="800" font-family="Arial,Helvetica,sans-serif">MS Microcaps</text><text x="267" y="77" fill="#A6D1CE" font-size="22" font-weight="700" font-family="Arial,Helvetica,sans-serif">+ GeoInvesting</text><text x="1130" y="77" text-anchor="end" fill="#D6E9EA" font-size="22" font-weight="600" font-family="Arial,Helvetica,sans-serif">Powered by <tspan fill="#78C8B2" font-weight="800">InfoArb Monitor</tspan></text>
 <text x="70" y="174" fill="${d.accent}" font-size="22" font-weight="800" letter-spacing="2" font-family="Arial,Helvetica,sans-serif">${esc(d.eyebrow)}</text>
 ${title}
 <text x="70" y="482" fill="#D6E9EA" font-size="27" font-weight="500" font-family="Arial,Helvetica,sans-serif">${esc(d.sub)}</text>
@@ -88,9 +88,9 @@ function ogSvg(d){
   <ellipse cx="600" cy="319" rx="292" ry="183" transform="rotate(-29 600 319)" fill="none" stroke="${d.accent}" stroke-width="7" opacity=".8"/>
   <rect x="306" y="49" width="588" height="532" rx="30" fill="#0B2A40" fill-opacity=".63" stroke="#81A9AC" stroke-opacity=".28" stroke-width="2"/>
   <rect x="460" y="120" width="280" height="5" rx="2.5" fill="${d.accent}"/>
-  <text x="600" y="192" text-anchor="middle" fill="#E4F3F3" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="30">MS Microcaps</text>
+  <text x="600" y="192" text-anchor="middle" fill="#E4F3F3" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="24">MS Microcaps + GeoInvesting</text>
   ${titleLines}
-  <text x="600" y="481" text-anchor="middle" fill="${d.accent}" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="21" letter-spacing="1.1">GEOINVESTING + MS MICROCAPS</text>
+  <text x="600" y="481" text-anchor="middle" fill="${d.accent}" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="23">Powered by InfoArb Monitor</text>
   <rect x="460" y="514" width="280" height="4" rx="2" fill="${d.accent}" opacity=".8"/>
  </svg>`;
 }
