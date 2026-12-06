@@ -66,7 +66,7 @@ function conferenceEditorial(squareSafe=false){
 }
 
 function svg(d){
- if(d.file==='conferences')return conferenceEditorial();
+ if(d.file==='conferences'||d.file==='december-2026')return conferenceEditorial();
  const titleSize=(d.lines.some(x=>x.length>20)?60:69);
  const title=d.lines.map((line,i)=>'<text x="70" y="'+(288+i*86)+'" fill="#F8FAFA" font-size="'+titleSize+'" font-weight="800" letter-spacing="-2" font-family="Arial,Helvetica,sans-serif">'+esc(line)+'</text>').join('');
  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -105,7 +105,7 @@ const ogTitles={
  'for-companies':['For Companies']
 };
 function ogSvg(d){
- if(d.file==='conferences')return conferenceEditorial(true);
+ if(d.file==='conferences'||d.file==='december-2026')return conferenceEditorial(true);
  const lines=ogTitles[d.file];
  const longLine=lines.some(line=>line.length>17);
  const fontSize=longLine?57:76;
