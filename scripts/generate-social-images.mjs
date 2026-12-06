@@ -31,7 +31,42 @@ function decorative(motif,accent){
  const play='<circle cx="992" cy="325" r="161" fill="#154B63" stroke="'+accent+'" stroke-width="8"/><circle cx="992" cy="325" r="116" fill="#1F5B72" stroke="#7CC6C0" stroke-width="3"/><path d="M953 254 L953 396 L1077 325Z" fill="'+accent+'"/>';
  return common+(motif==='play'?play:motif==='cards'?cards:motif==='timeline'?timeline:orbit+bars);
 }
+// Approved minimal editorial conference artwork, adapted for each sharing format.
+function conferenceEditorial(squareSafe=false){
+ const bg='<rect width="1200" height="630" fill="#092638"/>';
+ if(squareSafe)return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${bg}
+ <circle cx="1030" cy="330" r="410" fill="#0c3c48"/>
+ <g font-family="Georgia,DejaVu Serif,serif" text-anchor="middle">
+ <text x="600" y="70" fill="#fff" font-size="26" font-weight="bold">MS Microcaps + GeoInvesting</text>
+ <text x="600" y="105" fill="#d2e3e6" font-size="22" font-style="italic">Powered by InfoArb Monitor</text>
+ <text x="600" y="185" fill="#fff" font-size="48" font-weight="bold">Virtual Microcap</text>
+ <text x="600" y="242" fill="#fff" font-size="54" font-weight="bold">Conference</text>
+ <rect x="420" y="270" width="360" height="66" fill="none" stroke="#f3c66e" stroke-width="2"/>
+ <text x="600" y="316" fill="#f3c66e" font-size="42" font-weight="bold">Dec. 15–16</text>
+ </g>
+ <circle cx="600" cy="433" r="67" fill="#0c3c48" stroke="#f3c66e" stroke-width="6"/>
+ <path d="M582 397 L582 469 L638 433Z" fill="#f3c66e"/>
+ <text x="600" y="555" text-anchor="middle" fill="#d2e3e6" font-size="22" font-family="Arial,Helvetica,sans-serif">Company sessions · Investor discussions</text>
+ </svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${bg}
+ <ellipse cx="1130" cy="325" rx="420" ry="505" fill="#0c3c48"/>
+ <rect x="74" y="84" width="7" height="78" fill="#f3c66e"/>
+ <text x="106" y="114" fill="#fff" font-family="Georgia,DejaVu Serif,serif" font-weight="bold" font-size="37">MS Microcaps + GeoInvesting</text>
+ <text x="106" y="158" fill="#d2e3e6" font-family="Arial,Helvetica,sans-serif" font-style="italic" font-size="28">Powered by InfoArb Monitor</text>
+ <g fill="#fff" font-family="Georgia,DejaVu Serif,serif" font-weight="bold">
+ <text x="74" y="268" font-size="69" letter-spacing="-2">Virtual Microcap</text>
+ <text x="74" y="350" font-size="76" letter-spacing="-2">Conference</text>
+ </g>
+ <rect x="76" y="396" width="302" height="70" fill="none" stroke="#f3c66e" stroke-width="2"/>
+ <text x="227" y="445" text-anchor="middle" fill="#f3c66e" font-family="Georgia,DejaVu Serif,serif" font-size="46" font-weight="bold">Dec. 15–16</text>
+ <text x="76" y="539" fill="#d2e3e6" font-family="Arial,Helvetica,sans-serif" font-size="28">Company sessions <tspan fill="#f3c66e"> • </tspan> Investor discussions</text>
+ <circle cx="973" cy="320" r="151" fill="none" stroke="#f3c66e" stroke-width="8"/>
+ <path d="M940 253 L940 387 L1050 320Z" fill="#f3c66e"/>
+ </svg>`;
+}
+
 function svg(d){
+ if(d.file==='conferences')return conferenceEditorial();
  const titleSize=(d.lines.some(x=>x.length>20)?60:69);
  const title=d.lines.map((line,i)=>'<text x="70" y="'+(288+i*86)+'" fill="#F8FAFA" font-size="'+titleSize+'" font-weight="800" letter-spacing="-2" font-family="Arial,Helvetica,sans-serif">'+esc(line)+'</text>').join('');
  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -70,6 +105,7 @@ const ogTitles={
  'for-companies':['For Companies']
 };
 function ogSvg(d){
+ if(d.file==='conferences')return conferenceEditorial(true);
  const lines=ogTitles[d.file];
  const longLine=lines.some(line=>line.length>17);
  const fontSize=longLine?57:76;
