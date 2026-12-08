@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 const companyInfo = {
   POWW: { name: 'Outdoor Holding Company', focus: 'Online marketplace for firearms, ammunition and accessories' },
   'INX.V': { name: 'Intouch Insight', focus: 'Customer experience analytics' },
-  SYRA: { name: 'Syra Health', focus: 'Healthcare analytics and operational efficiency solutions' },
+  SYRA: { name: 'Syra Health', focus: 'Population Health, Behavioral Health, and Workforce Solutions' },
   'CNO.V': { name: 'California Nanotechnologies', focus: 'Advanced materials' },
   ASYS: { name: 'Amtech Systems', focus: 'Semiconductor equipment' },
   ELWT: { name: 'Elauwit Connection Inc.', focus: 'Managed fiber internet and Wi-Fi networks for multifamily properties' },
