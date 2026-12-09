@@ -84,6 +84,6 @@ export const products = [
     description:'Discover public companies wherever you go with location-based search, nearby company profiles, and opportunities to research or plan company visits.',
     cta:'Go to iHound',
     path:'/technology/',
-    externalUrl:'https://investorhoud.com/'
+    externalUrl:'https://investorhound.com/'
   }
 ];
