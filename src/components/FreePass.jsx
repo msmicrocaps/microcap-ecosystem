@@ -144,7 +144,7 @@ export default function FreePass({ inline = false }) {
         {!inline && <button className="free-pass-close" type="button" data-close-free-pass aria-label="Close registration">×</button>}
         <p className="eyebrow">December 15–16, 2026 · Virtual</p>
         <h2 id={prefix + "-title"}>Register to Attend for Free</h2>
-        <p className="free-pass-intro">{inline ? "One registration covers both days and includes complimentary pre-conference research. All attendees, including Premium members, must register." : "Everyone can attend for free. All attendees, including Premium members, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation."}</p>
+        <p className="free-pass-intro">{inline ? "One registration covers both days and includes complimentary pre-conference research. All attendees, including subscribers to any of our services, must register." : "Everyone can attend for free. All attendees, including subscribers to any of our services, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation."}</p>
         <form id={prefix + "-form"} name="december-2026-free-pass" method="POST" action="/products/">
           <p className="hidden-honeypot"><label>Leave this blank <input name="bot-field" tabIndex="-1" autoComplete="off" /></label></p>
           <label htmlFor={prefix + "-first-name"}>First name</label>

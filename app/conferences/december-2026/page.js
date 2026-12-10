@@ -83,7 +83,7 @@ export default function December2026Page() {
       <section className="section-tight" id="registration">
         <div className="join-header event-join-header">
           <div><p className="eyebrow">Free Conference Access & Premium Benefits</p><h2>Everyone can attend for free.</h2></div>
-          <p>All attendees, including Premium members, must register. One registration covers both days.</p>
+          <p>All attendees, including subscribers to any of our services, must register. One registration covers both days.</p>
         </div>
         <div className="join-grid">
           <article className="join-card join-free">

@@ -2013,3 +2013,7 @@ html:has(.circuit-subnav){scroll-padding-top:145px}
 .quick-registration-more{text-align:center;margin:18px 0 0;font-size:.92rem}
 .quick-registration-page .quick-registration-more a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.quick-registration-page{padding:18px 0 12px}.quick-registration-heading{margin-bottom:14px}.quick-registration-card .free-pass-inner{padding:19px 18px}.quick-registration-card .free-pass-intro{font-size:.9rem}.quick-registration-card .free-pass-submit{margin-top:14px}}
+
+/* Quick registration: highlight the optional conference information link. */
+.quick-registration-page .quick-registration-more a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:9px 14px;border-radius:5px;background:#f3ca71;color:#103849;text-decoration:none;line-height:1.4;text-align:center;white-space:normal}
+.quick-registration-page .quick-registration-more a:hover,.quick-registration-page .quick-registration-more a:focus-visible{background:#edb94f;text-decoration:underline}

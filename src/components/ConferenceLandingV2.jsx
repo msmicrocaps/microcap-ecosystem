@@ -28,7 +28,7 @@ export default function ConferenceLandingV2() {
             <div><h2>Free Conference Access &amp; Premium Benefits</h2><p>Any paid subscription in our ecosystem includes additional conference research and post-conference benefits.</p></div>
           </div>
           <div className="v2-access-comparison">
-            <table className="v2-access-table" aria-label="Compare benefits for all attendees and Premium members">
+            <table className="v2-access-table" aria-label="Compare benefits for all attendees and subscribers to any of our services">
               <colgroup><col className="v2-benefit-col" /><col className="v2-free-col" /><col className="v2-premium-col" /></colgroup>
               <thead><tr><th scope="col">What you get</th><th scope="col">Free Access</th><th scope="col">Premium</th></tr></thead>
               <tbody>

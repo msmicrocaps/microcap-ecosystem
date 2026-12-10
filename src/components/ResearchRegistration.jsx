@@ -133,7 +133,7 @@ export default function ResearchRegistration() {
         <button className="free-pass-close" type="button" data-close-research-registration aria-label="Close research registration">×</button>
         <p className="eyebrow">December 15–16, 2026 · Virtual Conference</p>
         <h2 id="research-registration-title">Register to Attend for Free</h2>
-        <p className="free-pass-intro">Everyone can attend for free. All attendees, including Premium members, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation.</p>
+        <p className="free-pass-intro">Everyone can attend for free. All attendees, including subscribers to any of our services, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation.</p>
         <form id="research-registration-form" name="december-2026-research-registration" method="POST" action="/">
           <p className="hidden-honeypot"><label>Leave this blank <input name="bot-field" tabIndex="-1" autoComplete="off" /></label></p>
           <label htmlFor="research-registration-first">First name</label>

@@ -39,7 +39,7 @@ export default function SiteHeader({ pathname = '/' }) {
                 <div className="circuit-menu-feature">
                   <p className="circuit-menu-kicker">Upcoming virtual conference</p>
                   <h3>December 15–16, 2026</h3>
-                  <p>Everyone can attend for free. All attendees, including Premium members, must register once for both days.</p>
+                  <p>Everyone can attend for free. All attendees, including subscribers to any of our services, must register once for both days.</p>
                   <div className="ticker-strip">
                     {event.participants.filter(p => p.ticker && p.type !== 'Investor Pitch').map(p => (
                       <span key={p.ticker}>{p.ticker}</span>
