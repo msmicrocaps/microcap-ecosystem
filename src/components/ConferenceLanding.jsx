@@ -27,7 +27,7 @@ export default function ConferenceLanding() {
           <p className="circuit-mission-formats">Company presentations, fireside chats, investor pitches, expert insights, and roundtables.</p>
           <div className="circuit-join-heading">
             <div><p className="eyebrow">Free Conference Access & Premium Benefits</p><h2>Everyone can attend for free.</h2></div>
-            <p>All attendees, including Premium members, must register. One registration covers both days.</p>
+            <p><strong>All attendees</strong>, including subscribers to any of our services, must register. One registration covers both days.</p>
           </div>
           <div className="circuit-access">
             <article className="circuit-access-free">

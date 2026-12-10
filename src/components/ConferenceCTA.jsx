@@ -5,7 +5,7 @@ export default function ConferenceCTA({ research = false, compact = false }) {
     <section className={`conference-universal-cta${compact ? ' is-compact' : ''}`} aria-label="Conference registration">
       <div>
         <h2>{conferenceAccess.heading}</h2>
-        <p>{conferenceAccess.registration}</p>
+        <p><strong>All attendees</strong>{conferenceAccess.registration.slice("All attendees".length)}</p>
         <p>{conferenceAccess.premium}</p>
       </div>
       <div className="conference-universal-actions">

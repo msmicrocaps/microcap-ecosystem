@@ -1,14 +1,17 @@
 'use client';
 import { useEffect } from 'react';
 
-export default function FreePass() {
+export default function FreePass({ inline = false }) {
+  const prefix = inline ? 'quick-pass' : 'free-pass';
+  const Root = inline ? 'section' : 'dialog';
   useEffect(() => {
-    const dialog = document.getElementById('free-pass-dialog');
-    const form = document.getElementById('free-pass-form');
-    const feedback = document.getElementById('free-pass-feedback');
+    const dialog = document.getElementById(prefix + '-dialog');
+    const form = document.getElementById(prefix + '-form');
+    const feedback = document.getElementById(prefix + '-feedback');
     if (!dialog || !form) return;
 
     function handleClick(event) {
+      if (inline) return;
       const trigger = event.target.closest('[data-free-pass]');
       if (trigger) {
         event.preventDefault();
@@ -57,9 +60,9 @@ export default function FreePass() {
         const resultBox = document.createElement('div');
         resultBox.className = 'free-pass-success';
         resultBox.setAttribute('role', 'status');
-        dialog.querySelector('#free-pass-title').textContent = "You're registered!";
+        dialog.querySelector('#' + prefix + '-title').textContent = "You're registered!";
         dialog.querySelector('.free-pass-intro').hidden = true;
-        dialog.querySelector('.free-pass-close').setAttribute('aria-label', 'Close confirmation');
+        dialog.querySelector('.free-pass-close')?.setAttribute('aria-label', 'Close confirmation');
         const confirmed = document.createElement('p');
         confirmed.className = 'free-pass-success-status';
         confirmed.textContent = 'Registration confirmed for the December 15–16, 2026 MS Microcaps Virtual Conference.';
@@ -98,12 +101,15 @@ export default function FreePass() {
         const premiumLink = document.createElement('a');
         premiumLink.href = '/products/'; premiumLink.className = 'link-arrow'; premiumLink.textContent = 'Explore Our Premium Ecosystem →';
         premium.append(premiumText, premiumLink); resultBox.append(premium);
-        const done = document.createElement('button'); done.type = 'button'; done.className = 'free-pass-submit';
-        done.textContent = 'Close'; done.addEventListener('click', () => dialog.close());
-        resultBox.append(done);
+        if (!inline) {
+          const done = document.createElement('button'); done.type = 'button'; done.className = 'free-pass-submit';
+          done.textContent = 'Close'; done.addEventListener('click', () => dialog.close());
+          resultBox.append(done);
+        }
         form.hidden = true;
         content.querySelector('.free-pass-disclosure').hidden = true;
         content.append(resultBox);
+        if (inline) { const title = dialog.querySelector('#' + prefix + '-title'); title.tabIndex = -1; title.focus(); title.scrollIntoView({block:'nearest',behavior:'auto'}); }
       } catch {
         feedback.textContent = 'Could not confirm registration. If you already received a Zoom confirmation email, please do not register again. Otherwise, try again shortly.';
       } finally {
@@ -117,8 +123,8 @@ export default function FreePass() {
       form.hidden = false;
       dialog.querySelector('.free-pass-disclosure').hidden = false;
       dialog.querySelector('.free-pass-intro').hidden = false;
-      dialog.querySelector('#free-pass-title').textContent = 'Register to Attend for Free';
-      dialog.querySelector('.free-pass-close').setAttribute('aria-label', 'Close registration');
+      dialog.querySelector('#' + prefix + '-title').textContent = 'Register to Attend for Free';
+      dialog.querySelector('.free-pass-close')?.setAttribute('aria-label', 'Close registration');
       dialog.querySelector('.free-pass-success')?.remove();
     }
 
@@ -130,28 +136,28 @@ export default function FreePass() {
       form.removeEventListener('submit', handleSubmit);
       dialog.removeEventListener('close', handleClose);
     };
-  }, []);
+  }, [inline, prefix]);
 
   return (
-    <dialog id="free-pass-dialog" className="free-pass-dialog" aria-labelledby="free-pass-title">
+    <Root id={prefix + "-dialog"} className={inline ? "free-pass-dialog quick-registration-card" : "free-pass-dialog"} aria-labelledby={prefix + "-title"}>
       <div className="free-pass-inner">
-        <button className="free-pass-close" type="button" data-close-free-pass aria-label="Close registration">×</button>
+        {!inline && <button className="free-pass-close" type="button" data-close-free-pass aria-label="Close registration">×</button>}
         <p className="eyebrow">December 15–16, 2026 · Virtual</p>
-        <h2 id="free-pass-title">Register to Attend for Free</h2>
-        <p className="free-pass-intro">Everyone can attend for free. All attendees, including Premium members, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation.</p>
-        <form id="free-pass-form" name="december-2026-free-pass" method="POST" action="/products/">
+        <h2 id={prefix + "-title"}>Register to Attend for Free</h2>
+        <p className="free-pass-intro">{inline ? <>One registration covers both days and includes complimentary pre-conference research. <strong>All attendees</strong>, including subscribers to any of our services, must register.</> : <>Everyone can attend for free. <strong>All attendees</strong>, including subscribers to any of our services, must register. One registration covers both days and includes complimentary pre-conference research. Zoom will email your joining details and reminders. Your research password is provided in the website confirmation.</>}</p>
+        <form id={prefix + "-form"} name="december-2026-free-pass" method="POST" action="/products/">
           <p className="hidden-honeypot"><label>Leave this blank <input name="bot-field" tabIndex="-1" autoComplete="off" /></label></p>
-          <label htmlFor="free-pass-first-name">First name</label>
-          <input id="free-pass-first-name" type="text" name="first_name" autoComplete="given-name" maxLength={100} required />
-          <label htmlFor="free-pass-last-name">Last name (optional)</label>
-          <input id="free-pass-last-name" type="text" name="last_name" autoComplete="family-name" maxLength={100} />
-          <label htmlFor="free-pass-email">Email</label>
-          <input id="free-pass-email" type="email" name="email" autoComplete="email" maxLength={180} required />
+          <label htmlFor={prefix + "-first-name"}>First name</label>
+          <input id={prefix + "-first-name"} type="text" name="first_name" autoComplete="given-name" maxLength={100} required />
+          <label htmlFor={prefix + "-last-name"}>Last name (optional)</label>
+          <input id={prefix + "-last-name"} type="text" name="last_name" autoComplete="family-name" maxLength={100} />
+          <label htmlFor={prefix + "-email"}>Email</label>
+          <input id={prefix + "-email"} type="email" name="email" autoComplete="email" maxLength={180} required />
           <button className="free-pass-submit" type="submit">Complete free registration →</button>
-          <p className="free-pass-feedback" id="free-pass-feedback" role="status" aria-live="polite"></p>
+          <p className="free-pass-feedback" id={prefix + "-feedback"} role="status" aria-live="polite"></p>
         </form>
-        <p className="free-pass-disclosure">Registration is processed by Zoom. You will receive a separate confirmation email from Zoom, including your personal joining information.</p>
+        <p className="free-pass-disclosure">Registration is processed by Zoom. You will receive a separate confirmation email from Zoom, including your personal joining information.{inline && " Your research password appears in the website confirmation."}</p>
       </div>
-    </dialog>
+    </Root>
   );
 }

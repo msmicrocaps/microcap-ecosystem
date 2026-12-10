@@ -4,6 +4,7 @@ import { event } from '../data/site.js';
 export default function SiteHeader({ pathname = '/' }) {
   const isOverviewV2 = pathname === '/overview-v2/';
   const isConferences = pathname === '/' || isOverviewV2 || pathname.startsWith('/conferences/');
+  const isQuickRegistration = pathname === '/conferences/quick-registration/';
   const isProducts = pathname === '/products/';
   const isLegal = ['/disclaimer/', '/privacy/', '/terms/'].includes(pathname);
 
@@ -32,12 +33,13 @@ export default function SiteHeader({ pathname = '/' }) {
                     <a href="/conferences/december-2026/research/">Conference Research Hub</a>
                     <a href="/conferences/archive/">Past Conferences</a>
                     <a href="/products/">Our Ecosystem</a>
+                    <a href="/conferences/quick-registration/">Quick Registration</a>
                   </nav>
                 </div>
                 <div className="circuit-menu-feature">
                   <p className="circuit-menu-kicker">Upcoming virtual conference</p>
                   <h3>December 15–16, 2026</h3>
-                  <p>Everyone can attend for free. All attendees, including Premium members, must register once for both days.</p>
+                  <p>Everyone can attend for free. <strong>All attendees</strong>, including subscribers to any of our services, must register once for both days.</p>
                   <div className="ticker-strip">
                     {event.participants.filter(p => p.ticker && p.type !== 'Investor Pitch').map(p => (
                       <span key={p.ticker}>{p.ticker}</span>
@@ -83,9 +85,10 @@ export default function SiteHeader({ pathname = '/' }) {
             <a href="/conferences/december-2026/research/" aria-current={pathname.startsWith('/conferences/december-2026/research/') ? 'page' : undefined}>Conference Research Hub</a>
             <a href="/conferences/archive/" aria-current={pathname === '/conferences/archive/' ? 'page' : undefined}>Past Conferences</a>
             <a href="/products/" aria-current={pathname === '/products/' ? 'page' : undefined}>Our Ecosystem</a>
-            <button type="button" className="header-pass-cta subnav-pass-cta" data-free-pass aria-label="Register to attend the December 15–16, 2026 conference for free">
+            <a href="/conferences/quick-registration/" aria-current={isQuickRegistration ? "page" : undefined}>Quick Registration</a>
+            {!isQuickRegistration && <button type="button" className="header-pass-cta subnav-pass-cta" data-free-pass aria-label="Register to attend the December 15–16, 2026 conference for free">
               Register to Attend for Free
-            </button>
+            </button>}
           </div>
           <button type="button" className="circuit-scroll-arrow circuit-scroll-next" data-circuit-scroll="1" aria-label="Scroll conference tabs right" aria-controls="conference-tab-strip"><span aria-hidden="true" /></button>
           </div>

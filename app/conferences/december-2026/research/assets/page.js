@@ -25,7 +25,7 @@ export default function AssetsPage() {
       <div className="pagehead">
         <p className="eyebrow line">Conference Circuit / December 15–16, 2026 / Research</p>
         <h1>Pre-Conference Research</h1>
-        <p className="lead">Prepare for the upcoming virtual conference with complimentary company research available exclusively to registered attendees. Additional resources are available to Premium members of <a className="research-offerings-link" href="/products/">any one of our services</a>.</p>
+        <p className="lead">Prepare for the upcoming virtual conference with complimentary company research available exclusively to registered attendees. Additional resources are available to subscribers to <a className="research-offerings-link" href="/products/">any of our services</a>.</p>
       </div>
       <section id="research-access-loading" className="research-private-content" role="status" aria-live="polite">
         <p>Checking research access…</p>
