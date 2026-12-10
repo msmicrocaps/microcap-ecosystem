@@ -45,7 +45,7 @@ export default function ResearchPage() {
         <aside className="research-hub-access" aria-labelledby="hub-access-title">
           <p className="eyebrow">Complimentary attendee research</p>
           <h2 id="hub-access-title">Unlock Pre-Conference Research</h2>
-          <p>All attendees, including subscribers to any of our services, must register for the conference. Your free pass includes complimentary pre-conference research. No paid subscription required.</p>
+          <p><strong>All attendees</strong>, including subscribers to any of our services, must register for the conference. Your free pass includes complimentary pre-conference research. No paid subscription required.</p>
           <button type="button" className="btn btn-primary research-hub-register" data-research-cta data-research-registration>
             Register to Attend for Free <Icon name="arrow" size={17} />
           </button>
