@@ -3,7 +3,7 @@ import { getFmpConfig } from '../../../lib/env.js';
 // Public SVG mini-charts for the December conference Research Hub.
 // The upstream proxy token is server-side only. Never expose it to the browser.
 // Environment: FMP_PROXY_KEY (secret), FMP_PROXY_BASE_URL (proxy base URL).
-const SYMBOLS = new Set(['SYRA', 'POWW', 'INX.V', 'INXSF', 'CNO.V', 'ELWT', 'ASYS', 'BOF']);
+const SYMBOLS = new Set(['SYRA', 'POWW', 'INX.V', 'INXSF', 'CNO.V', 'TGEN', 'ELWT', 'ASYS', 'BOF']);
 const SYMBOL_RE = /^[A-Z0-9][A-Z0-9.\-^=]{0,14}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 

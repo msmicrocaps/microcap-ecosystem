@@ -15,6 +15,7 @@ const companyInfo = {
   SYRA: { name: 'Syra Health', focus: 'Population Health, Behavioral Health, and Workforce Solutions' },
   'CNO.V': { name: 'California Nanotechnologies', focus: 'Advanced materials' },
   ASYS: { name: 'Amtech Systems', focus: 'Semiconductor equipment' },
+  TGEN: { name: 'Tecogen Inc.', focus: 'Natural gas-powered cooling and cogeneration systems' },
   ELWT: { name: 'Elauwit Connection Inc.', focus: 'Managed fiber internet and Wi-Fi networks for multifamily properties' },
   BOF: { name: 'BranchOut Food', focus: 'Dried fruit and vegetable products' }
 };
@@ -43,7 +44,7 @@ export default function December2026Page() {
           </div>
           <span className="chip">All times ET</span>
         </div>
-        <p className="inline-note">Each day includes opening remarks, expert and investor insights, and company sessions. Session times are subject to change; the Surprise Company is to be announced.</p>
+        <p className="inline-note">Each day includes opening remarks, expert and investor insights, and company sessions. Session times are subject to change.</p>
         <div className="event-agenda-grid">
           {conferenceSchedule.map(day => (
             <article key={day.day} className="event-agenda-day">
