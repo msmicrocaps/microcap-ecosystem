@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   pathname: '/conferences/december-2026/research/'
 });
 
-const industries = {'SYRA':'Population Health, Behavioral Health, and Workforce Solutions','POWW':'Outdoor marketplace','INX.V':'Customer experience analytics','CNO.V':'Advanced materials','ASYS':'Semiconductor equipment','TGEN':'Natural gas-powered cooling and cogeneration','ELWT':'Managed fiber internet','BOF':'Food products'};
+const industries = {'SYRA':'Population Health, Behavioral Health, and Workforce Solutions','POWW':'Outdoor marketplace','INX.V':'Customer experience analytics','CNO.V':'Advanced materials','ASYS':'Semiconductor equipment','TGEN':'Natural Gas Cooling Solutions for Data Centers','ELWT':'Managed fiber internet','BOF':'Food products'};
 const companyNames = {
   'SYRA': 'Syra Health Corp.',
   'POWW': 'Outdoor Holding Company',

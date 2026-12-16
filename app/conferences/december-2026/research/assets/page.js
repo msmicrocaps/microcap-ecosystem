@@ -14,7 +14,7 @@ const researchRows = [
   ['SYRA', 'Syra Health Corp.', 'Company Presentation', 'SYRA'],
   ['CNO.V / CANOF', 'California Nanotechnologies Corp.', 'Fireside Chat', 'CNO.V'],
   ['ASYS', 'Amtech Systems', 'Company Presentation', 'ASYS'],
-  ['TGEN', 'Tecogen Inc.', 'Company Presentation', 'TGEN'],
+  ['TGEN', 'Tecogen Inc.', 'Expert Insights · Natural Gas Cooling Solutions for Data Centers', 'TGEN'],
   ['ELWT', 'Elauwit Connection Inc.', 'Fireside Chat', 'ELWT'],
   ['BOF', 'BranchOut Food', 'Company Presentation', 'BOF'],
   ['???', "Diego La Torre's Mystery Stock", 'Investor Pitch']
