@@ -11,25 +11,26 @@ export const metadata = pageMetadata({
   pathname: '/conferences/december-2026/research/'
 });
 
-const industries = {'SYRA':'Population Health, Behavioral Health, and Workforce Solutions','POWW':'Outdoor marketplace','INX.V':'Customer experience analytics','CNO.V':'Advanced materials','ASYS':'Semiconductor equipment','ELWT':'Managed fiber internet','BOF':'Food products'};
+const industries = {'SYRA':'Population Health, Behavioral Health, and Workforce Solutions','POWW':'Outdoor marketplace','INX.V':'Customer experience analytics','CNO.V':'Advanced materials','ASYS':'Semiconductor equipment','TGEN':'Natural gas-powered cooling and cogeneration','ELWT':'Managed fiber internet','BOF':'Food products'};
 const companyNames = {
   'SYRA': 'Syra Health Corp.',
   'POWW': 'Outdoor Holding Company',
   'INX.V': 'Intouch Insight Ltd.',
   'CNO.V': 'California Nanotechnologies Corp.',
   'ASYS': 'Amtech Systems',
+  'TGEN': 'Tecogen Inc.',
   'ELWT': 'Elauwit Connection Inc.',
   'BOF': 'BranchOut Food'
 };
 
 export default function ResearchPage() {
   const companies = event.participants
-    .filter(p => p.ticker || p.name || p.presenter || p.placeholder)
+    .filter(p => p.ticker || p.name || p.presenter)
     .map(p => ({
       ...p,
       companyName: p.name
         ? `${p.name} · ${p.topic}`
-        : (p.presenter ? 'TBD' : (p.placeholder ? 'Surprise Company' : (companyNames[p.ticker] || p.ticker)))
+        : (p.presenter ? 'TBD' : (companyNames[p.ticker] || p.ticker))
     }));
 
   return (
@@ -93,14 +94,14 @@ export default function ResearchPage() {
                         </>
                       ) : (
                         <>
-                          <strong className={p.placeholder ? 'surprise-label' : undefined}>{p.placeholder ? 'Surprise Company' : p.ticker}</strong>
+                          <strong>{p.ticker}</strong>
                           {p.displayTicker && <p className="research-company-name">OTC: {p.displayTicker}</p>}
-                          <p className="research-company-name">{p.placeholder ? 'Infrastructure · To be announced' : p.companyName}</p>
+                          <p className="research-company-name">{p.companyName}</p>
                           {industries[p.ticker] && <p className="research-company-name">{industries[p.ticker]}</p>}
                         </>
                       )}
                       {p.pitches && <p className="research-pitched-stocks">Featuring {p.pitches.map(item => `${item.name} (${item.ticker})`).join(' · ')}</p>}
-                      <p className="research-confirmed-caption">Day {p.day} · {p.placeholder ? 'Session to be confirmed' : p.type}</p>
+                      <p className="research-confirmed-caption">Day {p.day} · {p.type}</p>
                     </td>
                     <td className="research-chart-cell">
                       <span className="research-mobile-chart-label">1-Year Price Chart</span>
@@ -112,13 +113,13 @@ export default function ResearchPage() {
                               width="220" height="76" loading="lazy" decoding="async"
                             />
                           : <span className="research-chart-pending">
-                              {p.presenter ? 'Pitch revealed during conference' : (p.placeholder ? 'Company to be announced' : '')}
+                              {p.presenter ? 'Pitch revealed during conference' : ''}
                             </span>
                         }
                       </div>
                     </td>
                     <td>
-                      {p.name ? null : p.presenter ? <span className="research-chart-pending">Revealed during conference</span> : p.placeholder ? <span className="research-chart-pending">To be announced</span> : <div className="asset-badges">
+                      {p.name ? null : p.presenter ? <span className="research-chart-pending">Revealed during conference</span> : <div className="asset-badges">
                         <button
                           type="button"
                           className="research-asset-cta"
@@ -155,7 +156,7 @@ export default function ResearchPage() {
                         </a>
                       ) : (
                         <span className="research-chart-pending research-news-unavailable">
-                          {p.presenter ? 'Pitch revealed during conference' : (p.placeholder ? 'Company to be announced' : 'No company news available')}
+                          {p.presenter ? 'Pitch revealed during conference' : 'No company news available'}
                         </span>
                       )}
                     </td>

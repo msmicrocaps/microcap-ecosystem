@@ -98,14 +98,14 @@ export default function ConferenceLandingV2() {
               <p><strong>Day 1 · December 15, 2026</strong></p>
               <div className="company-mini-grid">
                 {event.participants.filter(p => p.day === 1).map((p, i) => (
-                  <div key={i} className={['company-mini', p.placeholder && 'surprise-company', Boolean(p.name || p.presenter) && 'company-mini-pitch'].filter(Boolean).join(' ')}>
-                    <strong>{p.placeholder ? 'Surprise Company' : (p.name || p.presenter || p.ticker)}</strong>
+                  <div key={i} className={['company-mini', Boolean(p.name || p.presenter) && 'company-mini-pitch'].filter(Boolean).join(' ')}>
+                    <strong>{p.name || p.presenter || p.ticker}</strong>
                     {p.displayTicker && <small>OTC: {p.displayTicker}</small>}
                     {p.pitches
                       ? <><small>{p.type} · {p.topic}</small><span className="company-mini-pitch-stocks">{p.pitches.map(s => `${s.name} (${s.ticker})`).join(' · ')}</span></>
                       : p.presenter
                         ? <small>{p.type}</small>
-                        : <small>{p.placeholder ? 'To be announced' : p.type}</small>
+                        : <small>{p.type}</small>
                     }
                   </div>
                 ))}
@@ -113,20 +113,20 @@ export default function ConferenceLandingV2() {
               <p><strong>Day 2 · December 16, 2026</strong></p>
               <div className="company-mini-grid">
                 {event.participants.filter(p => p.day === 2).map((p, i) => (
-                  <div key={i} className={['company-mini', p.placeholder && 'surprise-company', Boolean(p.name || p.presenter) && 'company-mini-pitch'].filter(Boolean).join(' ')}>
-                    <strong>{p.placeholder ? 'Surprise Company' : (p.name || p.presenter || p.ticker)}</strong>
+                  <div key={i} className={['company-mini', Boolean(p.name || p.presenter) && 'company-mini-pitch'].filter(Boolean).join(' ')}>
+                    <strong>{p.name || p.presenter || p.ticker}</strong>
                     {p.displayTicker && <small>OTC: {p.displayTicker}</small>}
                     {p.pitches
                       ? <><small>{p.type} · {p.topic}</small><span className="company-mini-pitch-stocks">{p.pitches.map(s => `${s.name} (${s.ticker})`).join(' · ')}</span></>
                       : p.presenter
                         ? <small>{p.type} · MS Microcaps / GeoInvesting Analyst</small>
-                        : <small>{p.placeholder ? 'To be announced' : p.type}</small>
+                        : <small>{p.type}</small>
                     }
                   </div>
                 ))}
               </div>
             </div>
-            <p className="inline-note">View the schedule. Surprise Company details to be announced.</p>
+            <p className="inline-note">View the schedule on the Event page.</p>
             <div className="hero-actions">
               <a href="/conferences/december-2026/" className="btn btn-gold btn-small">View Two-Day Schedule <Icon name="arrow" size={17} /></a>
                
