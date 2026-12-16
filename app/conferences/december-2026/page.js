@@ -15,7 +15,7 @@ const companyInfo = {
   SYRA: { name: 'Syra Health', focus: 'Population Health, Behavioral Health, and Workforce Solutions' },
   'CNO.V': { name: 'California Nanotechnologies', focus: 'Advanced materials' },
   ASYS: { name: 'Amtech Systems', focus: 'Semiconductor equipment' },
-  TGEN: { name: 'Tecogen Inc.', focus: 'Natural gas-powered cooling and cogeneration systems' },
+  TGEN: { name: 'Tecogen Inc.', focus: 'Natural Gas Cooling Solutions for Data Centers' },
   ELWT: { name: 'Elauwit Connection Inc.', focus: 'Managed fiber internet and Wi-Fi networks for multifamily properties' },
   BOF: { name: 'BranchOut Food', focus: 'Dried fruit and vegetable products' }
 };

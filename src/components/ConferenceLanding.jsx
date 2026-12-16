@@ -106,7 +106,7 @@ export default function ConferenceLanding() {
                       ? <><small>{p.type} · {p.topic}</small><span className="company-mini-pitch-stocks">{p.pitches.map(s => `${s.name} (${s.ticker})`).join(' · ')}</span></>
                       : p.presenter
                         ? <small>{p.type}</small>
-                        : <small>{p.type}</small>
+                        : <small>{p.type}{p.topic ? ` · ${p.topic}` : ''}</small>
                     }
                   </div>
                 ))}
@@ -121,7 +121,7 @@ export default function ConferenceLanding() {
                       ? <><small>{p.type} · {p.topic}</small><span className="company-mini-pitch-stocks">{p.pitches.map(s => `${s.name} (${s.ticker})`).join(' · ')}</span></>
                       : p.presenter
                         ? <small>{p.type} · MS Microcaps / GeoInvesting Analyst</small>
-                        : <small>{p.type}</small>
+                        : <small>{p.type}{p.topic ? ` · ${p.topic}` : ''}</small>
                     }
                   </div>
                 ))}
