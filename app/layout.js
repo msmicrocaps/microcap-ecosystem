@@ -1,4 +1,5 @@
 import '@/styles/global.css';
+import '@/styles/conference-series.css';
 import { getSiteUrl } from '@/lib/site-url.js';
 import SiteChrome from '@/components/SiteChrome.jsx';
 

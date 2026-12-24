@@ -2,7 +2,6 @@
 import { usePathname } from 'next/navigation';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
-import FreePass from './FreePass.jsx';
 import SiteEffects from './SiteEffects.jsx';
 
 function withTrailingSlash(pathname) {
@@ -16,7 +15,6 @@ export default function SiteChrome({ children }) {
     <>
       <SiteHeader pathname={pathname} />
       <main id="main">{children}</main>
-      <FreePass />
       <SiteFooter />
       <SiteEffects />
     </>

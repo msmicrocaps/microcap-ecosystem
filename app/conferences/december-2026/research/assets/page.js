@@ -17,7 +17,7 @@ const researchRows = [
   ['TGEN', 'Tecogen Inc.', 'Expert Insights · Natural Gas Cooling Solutions for Data Centers', 'TGEN'],
   ['ELWT', 'Elauwit Connection Inc.', 'Fireside Chat', 'ELWT'],
   ['BOF', 'BranchOut Food', 'Company Presentation', 'BOF'],
-  ['???', "Diego La Torre's Mystery Stock", 'Investor Pitch']
+  ['—', 'Diego La Torre', 'Investor Pitch']
 ];
 
 export default function AssetsPage() {
@@ -26,7 +26,7 @@ export default function AssetsPage() {
       <div className="pagehead">
         <p className="eyebrow line">Conference Circuit / December 15–16, 2026 / Research</p>
         <h1>Pre-Conference Research</h1>
-        <p className="lead">Prepare for the upcoming virtual conference with complimentary company research available exclusively to registered attendees. Additional resources are available to subscribers to <a className="research-offerings-link" href="/products/">any of our services</a>.</p>
+        <p className="lead">Explore original December conference company research available to authorized attendees. Additional resources are available to subscribers to <a className="research-offerings-link" href="/products/">any of our services</a>.</p>
       </div>
       <section id="research-access-loading" className="research-private-content" role="status" aria-live="polite">
         <p>Checking research access…</p>

@@ -1,6 +1,7 @@
-import ConferenceCTA from './ConferenceCTA.jsx';
+import UpcomingEvents from './UpcomingEvents.jsx';
+import { pastEvents } from '../data/events.js';
+import { decemberReplayData } from '../../lib/december-replays.js';
 import Icon from './Icon.jsx';
-import { event } from '../data/site.js';
 import { archiveSessions } from '../data/archiveCatalog.js';
 import ConferenceLandingClient from './ConferenceLandingClient.jsx';
 
@@ -13,43 +14,23 @@ const examples = [
 ];
 
 const samples = examples.map(e => ({ ...e, session: archiveSessions.find(s => s.vimeoId === e.id) }));
-const companies = event.participants.filter(p => p.ticker);
+
 
 export default function ConferenceLandingV2() {
+  const {availableCount} = decemberReplayData();
   return (
     <div className="circuit-page overview-v2">
       <section className="circuit-hero">
         <div className="shell">
-          <h1>Conference Circuits</h1>
+          <h1>Microcap Conferences</h1>
           <h2 className="circuit-mission-heading">Meet the companies. Find your next idea.</h2>
-          <p className="lead circuit-mission-copy">We handpick microcap companies from GeoInvesting and the MS Microcaps Quality Index for live virtual conferences. Hear directly from management, ask your questions live, and join from anywhere around the world.</p>
-          <div className="v2-join-intro"><strong>Everyone can attend for free.</strong><a href="#two-ways-to-join">See conference and Premium benefits <span aria-hidden="true">↓</span></a></div>
-          <div className="circuit-join-heading" id="two-ways-to-join">
-            <div><h2>Free Conference Access &amp; Premium Benefits</h2><p>Any paid subscription in our ecosystem includes additional conference research and post-conference benefits.</p></div>
-          </div>
-          <div className="v2-access-comparison">
-            <table className="v2-access-table" aria-label="Compare benefits for all attendees and subscribers to any of our services">
-              <colgroup><col className="v2-benefit-col" /><col className="v2-free-col" /><col className="v2-premium-col" /></colgroup>
-              <thead><tr><th scope="col">What you get</th><th scope="col">Free Access</th><th scope="col">Premium</th></tr></thead>
-              <tbody>
-                {[
-                  ['Live conference sessions', true],
-                  ['Moderated Q&A', true],
-                  ['Pre-conference research', true],
-                  ['All post-conference research', false],
-                  ['Replays without an embargo', false],
-                  ['Research included in your subscription', false]
-                ].map(([benefit, free]) => (
-                  <tr key={benefit} className={free ? undefined : "v2-premium-exclusive"}>
-                    <th scope="row">{benefit}</th>
-                    <td><span className={free ? 'v2-included' : 'v2-not-included'} role="img" aria-label={free ? 'Included' : 'Not included'}>{free ? '✓' : '—'}</span></td>
-                    <td><span className="v2-included" role="img" aria-label="Included">✓</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="v2-comparison-footer"><ConferenceCTA compact /></div>
-          </div>
+          <p className="lead circuit-mission-copy">Meet management teams, ask questions and discover companies through live conversations with experienced microcap investors. Explore our upcoming virtual and in-person events, or watch previous sessions.</p>
+        </div>
+      </section>
+      <div className="shell"><UpcomingEvents />
+        <section className="section-tight"><article className="event-card latest-event"><span className="chip">Past event</span><h2>Latest conference</h2><h3>{pastEvents[0].title}</h3><p>{pastEvents[0].summary}</p><p>{availableCount ? availableCount+' public recordings available.' : 'Public replay availability is pending publication approval. Paid subscribers can check their subscription for early access.'}</p><div className="hero-actions"><a className="btn btn-primary" href={pastEvents[0].href+'#recordings'}>{availableCount ? 'Watch replays' : 'Replay access'} →</a><a className="link-arrow" href={pastEvents[0].href}>See conference details →</a></div></article></section>
+      </div>
+      <section className="circuit-hero"><div className="shell">
           <div className="circuit-formats">
             <div className="section-heading" style={{ marginBottom: 0 }}>
               <h2>Explore past session formats</h2>
@@ -85,54 +66,6 @@ export default function ConferenceLandingV2() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="conference-lower shell">
-        <div className="conference-columns conference-columns-single">
-          <article className="conference-panel conference-panel-dark">
-            <p className="eyebrow">Upcoming Conference</p>
-            <h2>{event.dateLabel}</h2>
-            <p>Two days of company sessions, investor insights, and fireside chats. One free registration covers both days, December 15 and 16, 2026.</p>
-            <div className="conference-mini-agenda">
-              <p><strong>Day 1 · December 15, 2026</strong></p>
-              <div className="company-mini-grid">
-                {event.participants.filter(p => p.day === 1).map((p, i) => (
-                  <div key={i} className={['company-mini', Boolean(p.name || p.presenter) && 'company-mini-pitch'].filter(Boolean).join(' ')}>
-                    <strong>{p.name || p.presenter || p.ticker}</strong>
-                    {p.displayTicker && <small>OTC: {p.displayTicker}</small>}
-                    {p.pitches
-                      ? <><small>{p.type} · {p.topic}</small><span className="company-mini-pitch-stocks">{p.pitches.map(s => `${s.name} (${s.ticker})`).join(' · ')}</span></>
-                      : p.presenter
-                        ? <small>{p.type}</small>
-                        : <small>{p.type}{p.topic ? ` · ${p.topic}` : ''}</small>
-                    }
-                  </div>
-                ))}
-              </div>
-              <p><strong>Day 2 · December 16, 2026</strong></p>
-              <div className="company-mini-grid">
-                {event.participants.filter(p => p.day === 2).map((p, i) => (
-                  <div key={i} className={['company-mini', Boolean(p.name || p.presenter) && 'company-mini-pitch'].filter(Boolean).join(' ')}>
-                    <strong>{p.name || p.presenter || p.ticker}</strong>
-                    {p.displayTicker && <small>OTC: {p.displayTicker}</small>}
-                    {p.pitches
-                      ? <><small>{p.type} · {p.topic}</small><span className="company-mini-pitch-stocks">{p.pitches.map(s => `${s.name} (${s.ticker})`).join(' · ')}</span></>
-                      : p.presenter
-                        ? <small>{p.type} · MS Microcaps / GeoInvesting Analyst</small>
-                        : <small>{p.type}{p.topic ? ` · ${p.topic}` : ''}</small>
-                    }
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="inline-note">View the schedule on the Event page.</p>
-            <div className="hero-actions">
-              <a href="/conferences/december-2026/" className="btn btn-gold btn-small">View Two-Day Schedule <Icon name="arrow" size={17} /></a>
-               
-            </div>
-            <ConferenceCTA compact />
-          </article>
         </div>
       </section>
 

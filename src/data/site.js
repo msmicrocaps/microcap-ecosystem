@@ -14,7 +14,7 @@ export const conferenceSchedule = [
 
   {time:'10:30–10:45 AM',title:'Opening Comments',type:'Intro',detail:'Diego La Torre · MS Microcaps / GeoInvesting Analyst'},
   {time:'10:45–11:30 AM',title:'TGEN',ticker:'TGEN',type:'Expert Insights',topic:'Natural Gas Cooling Solutions for Data Centers'},
-  {time:'11:45 AM–12:30 PM',title:'Diego La Torre',type:'Investor Pitch',detail:'Company TBD'},
+  {time:'11:45 AM–12:30 PM',title:'Diego La Torre',type:'Investor Pitch',detail:'MS Microcaps / GeoInvesting Analyst'},
   {time:'12:45–1:30 PM',title:'ELWT',ticker:'ELWT',type:'Fireside Chat'},
   {time:'1:45–2:30 PM',title:'ASYS',ticker:'ASYS',type:'Company Presentation'},
   {time:'2:45–3:30 PM',title:'BOF',ticker:'BOF',type:'Company Presentation'}
@@ -24,7 +24,7 @@ export const event = {
  id:'december-2026',title:'Virtual Microcap Conference',
  fullTitle:'December 15–16, 2026 Virtual Microcap Conference',
  dateLabel:'December 15–16, 2026',dateISO:'2026-12-15',endDateISO:'2026-12-16',
- format:'Virtual · Free registration · Two-day recurring webinar',
+ format:'Virtual · Past event',
  registrationUrl:process.env.NEXT_PUBLIC_CONFERENCE_REGISTRATION_URL || process.env.PUBLIC_CONFERENCE_REGISTRATION_URL || '',
  scheduleStatus:'All times Eastern',
  participants:[
@@ -35,7 +35,7 @@ export const event = {
   {name:'James Sbrolla',day:1,type:'Expert Insights',status:'Confirmed',topic:'Cleantech in MicroCaps',organization:'Environmental Business Consultants (EBC)',pitches:[{name:'BioRem Technologies',ticker:'BRM.V',exchange:'TSXV'},{name:'CHAR Technologies',ticker:'YES.V',exchange:'TSXV'},{name:'THS Maple',ticker:'YAY.V',exchange:'TSXV'}]},
   {ticker:'CNO.V',displayTicker:'CANOF',day:1,type:'Fireside Chat',status:'Confirmed'},
   {ticker:'TGEN',day:2,type:'Expert Insights',status:'Confirmed',topic:'Natural Gas Cooling Solutions for Data Centers'},
-  {day:2,type:'Investor Pitch',status:'Confirmed',presenter:'Diego La Torre',companyName:'TBD'},
+  {day:2,type:'Investor Pitch',status:'Confirmed',presenter:'Diego La Torre',companyName:'Investor Pitch'},
   {ticker:'ELWT',day:2,type:'Fireside Chat',status:'Confirmed'},
   {ticker:'ASYS',day:2,type:'Company Presentation',status:'Confirmed'},
   {ticker:'BOF',day:2,type:'Company Presentation',status:'Confirmed'}
@@ -44,7 +44,7 @@ export const event = {
 export const offerings = [
   { title: 'Research', path: '/research/', icon: 'layers', detail: 'Microcap Investing Cliff Notes and GeoInvesting.', category:'Ideas, analysis & context' },
   { title: 'Portfolios', path: '/portfolios/', icon: 'bars', detail: 'MS Active Portfolio and all our research assets.', category:'Follow the thinking' },
-  { title: 'Conference Circuit', path: '/conferences/', icon: 'video', detail: 'Virtual conference platform. Free registration is available.', category:'Hear the people behind the story' },
+  { title: 'Conference Circuit', path: '/conferences/', icon: 'video', detail: 'Virtual and in-person conference series.', category:'Hear the people behind the story' },
   { title: 'Investor Tools', path: '/technology/', icon: 'screen', detail: 'InfoArb Monitor and iHound.', category:'Tools for the curious investor' }
 ];
 export const exampleArchive = [

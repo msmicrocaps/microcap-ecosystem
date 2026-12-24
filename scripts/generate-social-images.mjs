@@ -15,8 +15,8 @@ const designs=[
  {file:'home',eyebrow:'ONE PLACE TO EXPLORE',lines:['Our Microcap','Investing Ecosystem'],sub:'Research · Conferences · Investor tools',accent:'#EBC47A',motif:'orbit'},
  {file:'products',eyebrow:'OUR ECOSYSTEM',lines:['Research. Conferences.','Investor Tools.'],sub:'Discover what each offering does',accent:'#68C6B1',motif:'cards'},
  {file:'story',eyebrow:'OUR STORY',lines:['How It All','Came Together'],sub:'From GeoInvesting to MS Microcaps',accent:'#E6B65B',motif:'timeline'},
- {file:'conferences',eyebrow:'CONFERENCE CIRCUIT',lines:['Meet the Companies.','Hear the Story.'],sub:'Virtual company sessions · Investor discussions',accent:'#EBC47A',motif:'play'},
- {file:'december-2026',eyebrow:'LIVE VIRTUAL MICROCAP CONFERENCE',lines:['December 15–16,','2026'],sub:'Company presentations · Fireside chats · Investor insights',accent:'#F0BD6A',motif:'play'},
+ {file:'conferences',eyebrow:'CONFERENCE CIRCUIT',lines:['Meet the Companies.','Hear the Story.'],sub:'Virtual and in-person events · Investor discussions',accent:'#EBC47A',motif:'play'},
+ {file:'december-2026',eyebrow:'PAST VIRTUAL MICROCAP CONFERENCE',lines:['December 15–16,','2026'],sub:'Company presentations · Fireside chats · Investor insights',accent:'#F0BD6A',motif:'play'},
  {file:'research-hub',eyebrow:'DECEMBER 15–16, 2026',lines:['Conference','Research Hub'],sub:'Pre-conference research · Company news · InfoArb',accent:'#78C8B2',motif:'cards'},
  {file:'archive',eyebrow:'CONFERENCE CIRCUIT',lines:['Conference','Video Archive'],sub:'Watch presentations, pitches and investor discussions',accent:'#EBC47A',motif:'play'},
  {file:'for-companies',eyebrow:'CONFERENCE CIRCUIT / FOR COMPANIES',lines:['Get Your Company','In Front of Investors'],sub:'What participating companies can expect',accent:'#7ED3BA',motif:'orbit'}
@@ -66,7 +66,7 @@ function conferenceEditorial(squareSafe=false){
 }
 
 function svg(d){
- if(d.file==='conferences'||d.file==='december-2026')return conferenceEditorial();
+ if(d.file==='december-2026')return conferenceEditorial();
  const titleSize=(d.lines.some(x=>x.length>20)?60:69);
  const title=d.lines.map((line,i)=>'<text x="70" y="'+(288+i*86)+'" fill="#F8FAFA" font-size="'+titleSize+'" font-weight="800" letter-spacing="-2" font-family="Arial,Helvetica,sans-serif">'+esc(line)+'</text>').join('');
  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -105,7 +105,7 @@ const ogTitles={
  'for-companies':['For Companies']
 };
 function ogSvg(d){
- if(d.file==='conferences'||d.file==='december-2026')return conferenceEditorial(true);
+ if(d.file==='december-2026')return conferenceEditorial(true);
  const lines=ogTitles[d.file];
  const longLine=lines.some(line=>line.length>17);
  const fontSize=longLine?57:76;

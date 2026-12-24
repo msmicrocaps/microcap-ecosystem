@@ -1,0 +1,13 @@
+/* Permanent conference series */
+.event-card-grid,.replay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.event-card,.replay-card{background:#fff;border:1px solid #dce5ea;border-radius:14px;padding:24px;color:#15364b;box-shadow:0 4px 20px #16374b09}
+.event-card h3,.replay-card h3{margin:12px 0 6px}
+.event-card-date{font-weight:700;color:#526778}
+.event-card .btn{margin-top:8px}.latest-event{background:#f5f9fc}
+.event-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin-bottom:48px}
+.event-interest-form{display:grid;gap:14px}.event-interest-form label{display:grid;gap:5px;font-weight:600;font-size:.93rem}
+.event-interest-form input,.event-interest-form select{width:100%;min-height:44px;border:1px solid #b6c7d3;padding:10px 12px;border-radius:6px;background:white;color:#17394e;font:inherit}
+.interest-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.event-interest-form .interest-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.replay-card{scroll-margin-top:110px}.replay-card iframe{width:100%;aspect-ratio:16/9;border:0;margin-top:12px}.replay-meta{color:#526778;font-size:.88rem}
+.event-form-status{padding:12px;background:#eef5f8;border-radius:6px}.event-upcoming{scroll-margin-top:110px}
+@media(max-width:760px){.event-card-grid,.replay-grid,.event-detail-grid{grid-template-columns:1fr}.event-card,.replay-card{padding:18px}.interest-fields{grid-template-columns:1fr}}

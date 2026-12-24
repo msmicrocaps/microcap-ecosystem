@@ -51,14 +51,6 @@ export default function AboutPage() {
             <span className="story-journey-date">2025</span>
             <div><h3>Expanding our investor tools: Investor Hound</h3><p>We launch <strong>Investor Hound</strong>, a location-based discovery tool that helps investors find public companies nearby and uncover opportunities to connect with businesses while traveling or attending investor events.</p></div>
           </article>
-          <article className="story-journey-milestone story-journey-placeholder">
-            <span className="story-journey-date">Date TBA</span>
-            <div>
-              <p className="story-journey-placeholder-tag">Milestone to complete</p>
-              <h3>Our First Skull Session</h3>
-              <p>A new chapter in direct management conversations and investor dialogue. We'll add the date and story of our first Skull Session here.</p>
-            </div>
-          </article>
           <article className="story-journey-milestone">
             <span className="story-journey-date">Today</span>
             <div><h3>A nine-person team</h3><p>Our team has grown to <strong>nine people</strong>, bringing together research, investing perspectives, technology, and direct conversations with companies and investors.</p></div>

@@ -1,7 +1,6 @@
-import ConferenceCTA from '@/components/ConferenceCTA.jsx';
 import { pageMetadata } from '@/lib/metadata.js';
 import Icon from '@/components/Icon.jsx';
-import ResearchRegistration from '@/components/ResearchRegistration.jsx';
+import { decemberSessionId } from '@/lib/december-replays.js';
 import ResearchHubClient from './ResearchHubClient.jsx';
 import { event } from '@/data/site.js';
 
@@ -30,7 +29,7 @@ export default function ResearchPage() {
       ...p,
       companyName: p.name
         ? `${p.name} · ${p.topic}`
-        : (p.presenter ? 'TBD' : (companyNames[p.ticker] || p.ticker))
+        : (p.presenter ? 'Investor Pitch' : (companyNames[p.ticker] || p.ticker))
     }));
 
   return (
@@ -38,18 +37,15 @@ export default function ResearchPage() {
       <section className="research-hub-hero" aria-label="Conference research and attendee access">
         <div className="pagehead research-hub-intro">
           <p className="eyebrow line">Conference Circuit / December 15–16, 2026 / Research</p>
-          <h1>Conference Research Hub</h1>
-          <p className="lead">Explore the participating companies and company news below. Everyone can attend for free, including subscribers to any of our services. One registration covers both days.</p>
-          <p>Any paid subscription in our ecosystem includes additional conference research and post-conference benefits. <a href="/products/" className="link-arrow">After you register, explore our Premium ecosystem →</a></p>
-          <p className="research-password-notice"><strong>Your research access password is provided in your registration confirmation on this website. Save it for use on another device.</strong></p>
+          <h1>December 2026 Conference Research</h1>
+          <p className="lead">Explore the companies and news from our completed December conference. Existing registrants retain their authorized research access.</p>
+          <p>For post-conference research and early replay access, check your <a href="/products/">subscription</a>. For help obtaining authorized access, contact your product support team.</p>
+          <p className="research-password-notice">Use the password from your original registration confirmation.</p>
         </div>
         <aside className="research-hub-access" aria-labelledby="hub-access-title">
           <p className="eyebrow">Complimentary attendee research</p>
           <h2 id="hub-access-title">Unlock Pre-Conference Research</h2>
-          <p><strong>All attendees</strong>, including subscribers to any of our services, must register for the conference. Your free pass includes complimentary pre-conference research. No paid subscription required.</p>
-          <button type="button" className="btn btn-primary research-hub-register" data-research-cta data-research-registration>
-            Register to Attend for Free <Icon name="arrow" size={17} />
-          </button>
+          <p>Already registered? Enter the existing research password below. New visitors should contact their subscription support team for authorized access.</p>
           <div className="research-hub-login">
             <h3>Already registered?</h3>
             <p>Enter your research access password. This browser can remember your access for up to 30 days.</p>
@@ -79,7 +75,7 @@ export default function ResearchPage() {
                   <th>Company / Session</th>
                   <th>1-Year Chart</th>
                   <th>Pre-Conference Research Assets</th>
-                  <th>Company News on InfoArb Monitor</th>
+                  <th>Company News on InfoArb Monitor</th><th>Replay</th>
                 </tr>
               </thead>
               <tbody>
@@ -113,23 +109,13 @@ export default function ResearchPage() {
                               width="220" height="76" loading="lazy" decoding="async"
                             />
                           : <span className="research-chart-pending">
-                              {p.presenter ? 'Pitch revealed during conference' : ''}
+                              {p.presenter ? 'Investor pitch' : ''}
                             </span>
                         }
                       </div>
                     </td>
                     <td>
-                      {p.name ? null : p.presenter ? <span className="research-chart-pending">Revealed during conference</span> : <div className="asset-badges">
-                        <button
-                          type="button"
-                          className="research-asset-cta"
-                          data-research-cta
-                          data-research-registration
-                          aria-label={`Register to attend for free and access pre-conference research`}
-                        >
-                          Register to Attend for Free <Icon name="arrow" size={15} />
-                        </button>
-                      </div>}
+                      {p.name || p.presenter ? <span className="research-chart-pending">Check authorized access</span> : <a className="research-asset-cta" href="#hub-research-password">Unlock research →</a>}
                     </td>
                     <td className="research-news-cell">
                       {p.pitches?.length ? (
@@ -156,10 +142,11 @@ export default function ResearchPage() {
                         </a>
                       ) : (
                         <span className="research-chart-pending research-news-unavailable">
-                          {p.presenter ? 'Pitch revealed during conference' : 'No company news available'}
+                          {'No company news available'}
                         </span>
                       )}
                     </td>
+                    <td><a className="link-arrow" href={'/conferences/december-2026/#'+decemberSessionId(p.day,{...p,title:p.name||p.presenter||p.ticker})}>Replay access →</a></td>
                   </tr>
                 ))}
               </tbody>
@@ -169,8 +156,7 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <ConferenceCTA research />
-      <ResearchRegistration />
+      <section className="section-tight"><h2>Post-conference research</h2><p>Access depends on your subscription and publication permissions. <a href="/products/">Explore the research ecosystem →</a></p></section>
       <ResearchHubClient />
     </div>
   );

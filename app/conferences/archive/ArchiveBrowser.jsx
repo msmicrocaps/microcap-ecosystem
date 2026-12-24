@@ -164,17 +164,9 @@ export default function ArchiveBrowser({ archiveSessions, archiveEvents, archive
         const grouped = new Map();
         found.forEach(s => { if (!grouped.has(s.eventId)) grouped.set(s.eventId, []); grouped.get(s.eventId).push(s); });
         const visibleEvents = events.filter(e => grouped.has(e.id));
-        const ctaPositions = new Set(
-          visibleEvents.length <= 2 ? [visibleEvents.length - 1] :
-            [0, Math.floor((visibleEvents.length - 1) / 2), visibleEvents.length - 1]
-        );
-        results.innerHTML = visibleEvents.map((e, index) => {
-          const list = grouped.get(e.id).sort((a, b) => a.order - b.order);
-          const section = '<section class="archive-conference-group"><div class="archive-group-heading"><h3>' + safe(e.name) + '</h3><span class="archive-conference-count">' + list.length + ' recording' + (list.length === 1 ? '' : 's') + '</span></div><div class="archive-video-grid">' + list.map(card).join('') + '</div></section>';
-          const actions = ctaPositions.has(index)
-            ? '<aside class="archive-between-cta" aria-label="Conference access options"><div class="archive-between-text"><span class="archive-between-kicker">JOIN OUR NEXT CONFERENCE</span><p>Everyone can attend for free. <strong>All attendees</strong>, including subscribers to any of our services, must register once for both days. Any paid subscription in our ecosystem includes additional research and post-conference benefits.</p></div><div class="archive-between-actions"><button type="button" data-free-pass class="archive-between-free">Register to Attend for Free <span aria-hidden="true">→</span></button><a href="/products/" class="archive-between-premium">After you register, explore our Premium ecosystem <span aria-hidden="true">→</span></a></div></aside>'
-            : '';
-          return section + actions;
+        results.innerHTML = visibleEvents.map(e => {
+          const list = grouped.get(e.id).sort((a,b)=>a.order-b.order);
+          return '<section class="archive-conference-group"><div class="archive-group-heading"><h3>'+safe(e.name)+'</h3><span class="archive-conference-count">'+list.length+' recording'+(list.length===1?'':'s')+'</span></div><div class="archive-video-grid">'+list.map(card).join('')+'</div></section>';
         }).join('');
         empty.hidden = found.length > 0;
         categories.forEach(b => { const active = b.dataset.category === state.category; b.classList.toggle('is-selected', active); b.setAttribute('aria-pressed', String(active)); });
