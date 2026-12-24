@@ -1,4 +1,6 @@
-import { sourceTags, upcomingEvents } from '../../../src/data/events.js';
+import { sourceTags } from '../../../src/data/events.js';
+import {appendRegistration, RegistrationConfigurationError} from '../../../lib/conference-registration-sheets.js';
+export const runtime='nodejs';
 const roles=['Investor','Company interested in presenting','Other'];
 const likelihoods=['I plan to come','Probably','Interested, not sure yet'];
 const respond=(status,body)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
@@ -12,13 +14,9 @@ export async function POST(request){
   const str=(k)=>typeof input[k]==='string'?input[k].trim():'';
   const event_id=str('event_id'), first_name=str('first_name'), last_name=str('last_name'),email=str('email').toLowerCase(),role=str('role'),phone=str('phone'),likelihood=str('likelihood'),src=str('src');
   const florida=event_id==='february-2027';
-  if(!upcomingEvents.some(e=>e.id===event_id)||!first_name||!last_name||first_name.length>100||last_name.length>100||email.length>180||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!roles.includes(role)||phone.length>50||(florida&&!likelihoods.includes(likelihood)))return respond(400,{message:'Please check the required fields.'});
-  const endpoint=process.env.EVENT_INTEREST_SHEET_WEBHOOK,secret=process.env.EVENT_INTEREST_SHEET_SECRET;
-  if(!endpoint||!secret)return respond(503,{message:'The interest list is not accepting submissions yet. Please check back shortly.'});
+  if(!florida||!first_name||!last_name||first_name.length>100||last_name.length>100||email.length>180||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!roles.includes(role)||phone.length>50||(florida&&!likelihoods.includes(likelihood)))return respond(400,{message:'Please check the required fields.'});
   try{
-    const url=new URL(endpoint);if(url.protocol!=='https:')throw Error();
-    const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret,event_id,first_name,last_name,email,role,phone:florida?phone:'',likelihood:florida?likelihood:'',src:sourceTags.includes(src)?src:'direct'}),signal:AbortSignal.timeout(15000),cache:'no-store'});
-    const result=await res.json();if(!res.ok||result.ok!==true)throw Error();
+    await appendRegistration({event_id,first_name,last_name,email,role,phone,likelihood,src:sourceTags.includes(src)?src:'direct'});
     return respond(200,{ok:true});
-  }catch{return respond(502,{message:'We could not save your interest right now. Please try again shortly.'});}
+  }catch(error){if(error instanceof RegistrationConfigurationError)return respond(503,{message:'The interest list is not accepting submissions yet. Please check back shortly.'});return respond(502,{message:'We could not save your interest right now. Please try again shortly.'});}
 }

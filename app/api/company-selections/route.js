@@ -1,5 +1,4 @@
-import {createHash} from 'node:crypto';
-import {put} from '@vercel/blob';
+import {appendRegistration, RegistrationConfigurationError} from '../../../lib/conference-registration-sheets.js';
 import {getJanuaryRoster} from '../../../lib/january-company-roster.js';
 import {sourceTags} from '../../../src/data/events.js';
 export const runtime='nodejs';
@@ -22,10 +21,6 @@ export async function POST(request){
  const origin=request.headers.get('origin');if(origin&&origin!==new URL(request.url).origin)return response(403,{message:'Invalid request origin.'});
  let input;try{const len=Number(request.headers.get('content-length')||0);if(len>24000)throw Error();const raw=await request.text();if(raw.length>24000)throw Error();input=JSON.parse(raw);}catch{return response(400,{message:'Invalid submission.'});}
  const selection=validateSelections(input);if(!selection)return response(400,{message:'Please enter a valid email and select or suggest at least one company.'});
- const token=process.env.BLOB_READ_WRITE_TOKEN;if(!token)return response(503,{message:'The selection list is not accepting submissions yet. Please check back shortly.'});
- const fingerprint=createHash('sha256').update(selection.email).digest('hex');
- // Separate preview and production data; never use public access or expose object paths.
- const scope=process.env.VERCEL_ENV==='production'?'production':'preview';
- try{await put('conference-selections/'+scope+'/january-2027/'+fingerprint+'.json',JSON.stringify({...selection,submitted_at:new Date().toISOString()}),{access:'private',token,contentType:'application/json',addRandomSuffix:false,allowOverwrite:true});return response(200,{ok:true});}
- catch{return response(502,{message:'Could not save your selections. Please try again shortly.'});}
+ try{await appendRegistration(selection);return response(200,{ok:true});}
+ catch(error){if(error instanceof RegistrationConfigurationError)return response(503,{message:'The selection list is not accepting submissions yet. Please check back shortly.'});return response(502,{message:'Could not save your selections. Please try again shortly.'});}
 }

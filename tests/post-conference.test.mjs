@@ -22,9 +22,10 @@ test('interest rejects invalid input and requires confirmed storage; source and 
   delete process.env.EVENT_INTEREST_SHEET_WEBHOOK;delete process.env.EVENT_INTEREST_SHEET_SECRET;
   assert.equal((await interest(request(data))).status,503);
   assert.equal((await interest(request({...data,event_id:'december-2026'}))).status,400);
-  process.env.EVENT_INTEREST_SHEET_WEBHOOK='https://example.test/webhook';process.env.EVENT_INTEREST_SHEET_SECRET='test-only';
-  globalThis.fetch=async(url,options)=>{const body=JSON.parse(options.body);assert.equal(body.email,'test@example.test');assert.equal(body.src,'discord');assert.equal(body.role,'Company interested in presenting');assert.equal(body.event_id,'february-2027');return Response.json({ok:true});};
+  process.env.EVENT_INTEREST_SHEET_WEBHOOK='https://script.google.com/macros/s/test-deployment/exec';process.env.EVENT_INTEREST_SHEET_SECRET='test-only-secret-for-local-unit-tests';
+  globalThis.fetch=async(url,options)=>{const body=JSON.parse(options.body);assert.equal(body.email,'test@example.test');assert.equal(body.src,'discord');assert.equal(body.role,'Company interested in presenting');assert.equal(body.event_id,'february-2027');return Response.json({ok:true,spreadsheetId:'1ARwTTu0YuP-zRX290ohUEDcwmFAgKvGPb5kbkyy1ZJ8',event_id:body.event_id,submission_id:body.submission_id,row:2});};
   assert.equal((await interest(request(data))).status,200);
+  globalThis.fetch=async(url,options)=>{const body=JSON.parse(options.body);return Response.json({ok:true,spreadsheetId:'117MPf28aeal2wHiPgzIaW-ODpZXWAug4ozVve9kl3BQ',event_id:body.event_id,submission_id:body.submission_id,row:2});};assert.equal((await interest(request(data))).status,502);
   globalThis.fetch=async()=>Response.json({ok:false});assert.equal((await interest(request(data))).status,502);
  }finally{globalThis.fetch=prevFetch;if(oldUrl===undefined)delete process.env.EVENT_INTEREST_SHEET_WEBHOOK;else process.env.EVENT_INTEREST_SHEET_WEBHOOK=oldUrl;if(oldSecret===undefined)delete process.env.EVENT_INTEREST_SHEET_SECRET;else process.env.EVENT_INTEREST_SHEET_SECRET=oldSecret;}
 });
@@ -58,6 +59,16 @@ test('public December PDF route serves only explicit one-pagers without a passwo
   assert.equal((await publicPdf(new Request('https://preview.example.test/api/research-pdf?symbol=..%2FPOWW'))).status,404);
  }finally{globalThis.fetch=realFetch;if(oldHost===undefined)delete process.env.RESEARCH_BLOB_HOST;else process.env.RESEARCH_BLOB_HOST=oldHost;if(oldToken===undefined)delete process.env.BLOB_READ_WRITE_TOKEN;else process.env.BLOB_READ_WRITE_TOKEN=oldToken;}
 });
-test('January API fails safely when storage not configured',async()=>{
- const old=process.env.BLOB_READ_WRITE_TOKEN;try{delete process.env.BLOB_READ_WRITE_TOKEN;const result=await pickCompanies(new Request('https://example.test/api/company-selections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'user@example.test',selected:['SYRA'],suggestions:[]})}));assert.equal(result.status,503);}finally{if(old!==undefined)process.env.BLOB_READ_WRITE_TOKEN=old;}
+test('January API preserves selections, suggestions and confirms only the January sheet',async()=>{
+ const oldUrl=process.env.EVENT_INTEREST_SHEET_WEBHOOK,oldSecret=process.env.EVENT_INTEREST_SHEET_SECRET,oldFetch=globalThis.fetch;
+ const req=()=>new Request('https://example.test/api/company-selections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'user@example.test',selected:['SYRA','BOF'],suggestions:['Example company'],src:'discord'})});
+ try{
+  delete process.env.EVENT_INTEREST_SHEET_WEBHOOK;delete process.env.EVENT_INTEREST_SHEET_SECRET;
+  assert.equal((await pickCompanies(req())).status,503);
+  process.env.EVENT_INTEREST_SHEET_WEBHOOK='https://script.google.com/macros/s/test-deployment/exec';process.env.EVENT_INTEREST_SHEET_SECRET='test-only-secret-for-local-unit-tests';
+  const ids=new Set();let row=1;
+  globalThis.fetch=async(url,opts)=>{const p=JSON.parse(opts.body);assert.equal(p.event_id,'january-2027');assert.equal(p.email,'user@example.test');assert.equal(p.src,'discord');assert.deepEqual(p.selected.map(c=>c.ticker),['SYRA','BOF']);assert.deepEqual(p.suggestions,['Example company']);assert.ok(p.selected.every(c=>c.name));ids.add(p.submission_id);return Response.json({ok:true,event_id:p.event_id,spreadsheetId:'117MPf28aeal2wHiPgzIaW-ODpZXWAug4ozVve9kl3BQ',submission_id:p.submission_id,row:++row});};
+  assert.equal((await pickCompanies(req())).status,200);assert.equal((await pickCompanies(req())).status,200);assert.equal(ids.size,2);assert.equal(row,3);
+  globalThis.fetch=async()=>Response.json({ok:true});assert.equal((await pickCompanies(req())).status,502);
+ }finally{globalThis.fetch=oldFetch;if(oldUrl===undefined)delete process.env.EVENT_INTEREST_SHEET_WEBHOOK;else process.env.EVENT_INTEREST_SHEET_WEBHOOK=oldUrl;if(oldSecret===undefined)delete process.env.EVENT_INTEREST_SHEET_SECRET;else process.env.EVENT_INTEREST_SHEET_SECRET=oldSecret;}
 });
