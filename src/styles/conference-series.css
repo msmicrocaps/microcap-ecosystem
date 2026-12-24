@@ -65,7 +65,7 @@
 .selection-form input[type=checkbox]{width:20px;height:20px;accent-color:#124b68;flex-shrink:0}
 .selection-section{border-top:1px solid #e0e8ec;padding-top:19px;margin-top:14px;display:grid;gap:9px}
 .selection-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.selection-heading h2{margin:0}
-.company-checkbox-list{padding:5px;border:1px solid #d6e1e8;border-radius:8px;margin:0;min-width:0;max-height:420px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.company-checkbox-list{padding:5px;border:1px solid #d6e1e8;border-radius:8px;margin:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .company-option{display:flex;align-items:center;gap:12px;padding:11px 9px;border-radius:6px;cursor:pointer;background:#fafcfd}
 .company-option:hover,.company-option.selected{background:#e4f2f8}.company-option strong{font-size:.92rem;line-height:1.3;display:block;overflow-wrap:anywhere}
 .company-option small{font-size:.79rem;color:#536c7d;display:block}
@@ -77,3 +77,12 @@
 .selection-trap,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .selection-success{max-width:850px;margin:0 auto 48px}
 @media(max-width:760px){.selection-form{padding:18px}.company-checkbox-list{grid-template-columns:1fr}.selection-form>.btn{width:100%}}
+
+.company-pagination{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.company-pagination>p{margin:0}
+.company-pagination-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.company-pagination-controls .btn{min-height:40px;padding:8px 13px;white-space:nowrap}
+.company-pagination-controls .btn:disabled{opacity:.45;cursor:not-allowed}
+.company-page-label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.company-page-label select{padding:7px 4px;border:1px solid #b6c7d3;border-radius:6px;background:white;color:#17394e;font:inherit}
+@media(max-width:480px){.company-pagination-controls{width:100%;justify-content:space-between;gap:5px}.company-pagination-controls .btn{padding:8px 10px}}

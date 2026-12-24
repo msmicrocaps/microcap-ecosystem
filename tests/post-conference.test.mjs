@@ -37,8 +37,9 @@ test('company roster deduplicates overlapping sources and ticker aliases',()=>{
  const rows=[{name:'Intouch Insight',ticker:'INX.V',aliases:['INXSF']},{name:'Intouch Insight Ltd.',ticker:'INXSF'},{name:'Another Company',ticker:'ABC'},{name:'Another Company',ticker:'ABC'}];
  const result=deduplicateCompanies(rows);
  assert.equal(result.length,2);assert.deepEqual(result.find(c=>c.ticker==='INX.V').aliases,['INXSF']);
- assert.equal(getJanuaryRoster({}).complete,false);
+ assert.equal(getJanuaryRoster({}).complete,true);
  assert.equal(getJanuaryRoster({JANUARY_COMPANY_ROSTER:JSON.stringify(rows)}).complete,true);
+ assert.ok(getJanuaryRoster({JANUARY_COMPANY_ROSTER:JSON.stringify(rows)}).companies.some(c=>c.ticker==='ABC'));
 });
 test('January company survey validates email, multiple choices and suggestions',()=>{
  const roster=getJanuaryRoster({});const picks=validateSelections({email:'USER@example.test',selected:['SYRA','BOF','SYRA'],suggestions:['NEW','new',' Other company '],src:'x'},roster);
