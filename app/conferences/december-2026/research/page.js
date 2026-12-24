@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/metadata.js';
 import Icon from '@/components/Icon.jsx';
-import { decemberSessionId } from '@/lib/december-replays.js';
+import { decemberSessionId, decemberSessionReplayHref } from '@/lib/december-replays.js';
 import { event } from '@/data/site.js';
 import { availableResearchPdfs } from '@/lib/research-pdfs.js';
 
@@ -61,7 +61,7 @@ export default async function ResearchPage() {
               </thead>
               <tbody>
                 {companies.map((p, i) => (
-                  <tr key={i}>
+                  <tr key={i} id={'research-'+decemberSessionId(p.day,p)}>
                     <td>
                       {p.presenter || p.name ? (
                         <>
@@ -127,7 +127,7 @@ export default async function ResearchPage() {
                         </span>
                       )}
                     </td>
-                    <td><a className="link-arrow" href={'/conferences/december-2026/#'+decemberSessionId(p.day,{...p,title:p.name||p.presenter||p.ticker})}>Replay access →</a></td>
+                    <td><a className="link-arrow" href={decemberSessionReplayHref(decemberSessionId(p.day,p))}>Replay access →</a></td>
                   </tr>
                 ))}
               </tbody>

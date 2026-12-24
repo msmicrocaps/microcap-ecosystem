@@ -124,3 +124,15 @@
  .december-request-intro{padding:0 6px}
  .series-main-nav .circuit-subnav-inner>a{font-size:.72rem;line-height:1.2}
 }
+
+/* December conference session actions and individually addressable research */
+.december-general-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.december-session-grid{margin-top:28px;scroll-margin-top:110px}
+.december-session-card{display:flex;flex-direction:column;align-items:flex-start}
+.december-session-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:14px}
+.december-session-actions .btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.research-table tr[id]{scroll-margin-top:110px}
+.research-table tr[id]:target{background:#fff6e3}
+.december-replay-player{max-width:1000px}
+.december-replay-player iframe{margin:0;display:block}
+@media(max-width:480px){.december-general-actions .btn{flex:1 1 100%}.december-session-actions{width:100%}.december-session-actions .btn{flex:1 1 auto}}

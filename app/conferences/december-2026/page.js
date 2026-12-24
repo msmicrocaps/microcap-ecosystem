@@ -1,8 +1,9 @@
-import { decemberReplayData } from '@/lib/december-replays.js';
+import { decemberReplayData, decemberReplayListUrl, decemberSessionReplayHref, decemberSessionResearchHref } from '@/lib/december-replays.js';
 export const dynamic = 'force-dynamic';
 import { pageMetadata } from '@/lib/metadata.js';
 import DecemberOneOnOneForm from '@/components/DecemberOneOnOneForm.jsx';
 import { followUpEvents } from '@/data/events.js';
+import { availableResearchPdfs } from '@/lib/research-pdfs.js';
 import { conferenceSchedule } from '@/data/site.js';
 
 export const metadata = pageMetadata({
@@ -22,8 +23,9 @@ const companyInfo = {
   BOF: { name: 'BranchOut Food', focus: 'Dried fruit and vegetable products' }
 };
 
-export default function December2026Page() {
-  const {sessions, availableCount} = decemberReplayData();
+export default async function December2026Page() {
+  const {sessions} = decemberReplayData();
+  const available = new Set(await availableResearchPdfs());
   const conference = followUpEvents.find(e=>e.id==='december-2026');
   return (
     <div className="shell">
@@ -34,7 +36,7 @@ export default function December2026Page() {
         <p><strong>Anyone can submit a request, even if they didn't attend the original conference.</strong></p>
         <div className="hero-actions">
           {conference && <a className="btn btn-primary" href="#request-one-on-one">Request a One-on-One →</a>}
-          <a className="btn btn-secondary" href="https://mscliffnotes.substack.com/p/december-2026-virtual-conference">Watch Replays →</a>
+          <a className="btn btn-secondary" href={decemberReplayListUrl}>Watch Replays →</a>
           <a className="btn btn-secondary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
         </div>
       </header>
@@ -47,13 +49,30 @@ export default function December2026Page() {
       </section>}
       <section className="section-tight december-research-section" id="conference-research" aria-labelledby="december-research-title">
         <div className="section-heading"><h2 id="december-research-title">Research the Companies Before You Meet Them</h2></div>
-        <p className="lead">Explore the company one-pagers from our December conference, available to everyone without registration or a password.</p>
-        <a className="btn btn-primary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
-      </section>
-      <section className="section-tight" id="recordings">
-        <div className="section-heading"><h2>Conference recordings</h2><a className="btn btn-secondary" href="https://mscliffnotes.substack.com/p/december-2026-virtual-conference">Watch Replays →</a><span className="chip">{availableCount} public recordings</span></div>
-        <p>{availableCount ? 'Watch the authorized public recordings below. Other sessions are listed pending public availability.' : 'Public replay availability is pending publication approval. Use Watch Replays for available subscription replay access. December company one-pagers are publicly accessible.'}</p>
-        <div className="replay-grid">{sessions.map(s=><article key={s.id} id={s.id} className="replay-card"><span className="chip">{s.type}</span><h3>{s.title}{s.ticker?' ('+s.ticker+(s.otc?' / '+s.otc:'')+')':''}</h3><p className="replay-meta">December {s.day===1?'15':'16'}, 2026{s.presenter?' · '+s.presenter:''}</p><p>{s.topic}</p>{s.published?<iframe title={s.title+' replay'} src={'https://player.vimeo.com/video/'+s.vimeoId} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen/>:<p className="inline-note">Public replay not yet available.</p>}{s.ticker&&<a className="link-arrow" href={'https://monitor.infoarb.io/news-feed?sortType=date&sortOrder=desc&symbol='+encodeURIComponent(s.ticker)}>Company news →</a>} <a className="link-arrow" href="/conferences/december-2026/research/">Conference research →</a></article>)}</div>
+        <p className="lead">Explore the company one-pagers from our December conference.</p>
+        <div className="december-general-actions">
+          <a className="btn btn-primary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
+          <a className="btn btn-secondary" href={decemberReplayListUrl}>Watch Replays →</a>
+        </div>
+        <div className="replay-grid december-session-grid" id="recordings">
+          {sessions.map(s => {
+            const researchHref = decemberSessionResearchHref(s, available);
+            return (
+              <article key={s.id} id={s.id} className="replay-card december-session-card">
+                <span className="chip">{s.type}</span>
+                <h3>{s.title}{s.ticker ? ' (' + s.ticker + (s.otc ? ' / ' + s.otc : '') + ')' : ''}</h3>
+                <p className="replay-meta">December {s.day === 1 ? '15' : '16'}, 2026{s.presenter ? ' · ' + s.presenter : ''}</p>
+                {s.topic && <p>{s.topic}</p>}
+                <div className="december-session-actions">
+                  {researchHref 
+                    ? <a className="btn btn-secondary btn-small" href={researchHref}>Conference Research</a>
+                    : <button type="button" className="btn btn-secondary btn-small" disabled title="No company research for opening comments">Conference Research</button>}
+                  <a className="btn btn-primary btn-small" href={decemberSessionReplayHref(s.id)}>Replay</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </section>
       <section className="section event-agenda-section" id="schedule">
         <div className="section-heading">
