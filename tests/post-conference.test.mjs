@@ -28,3 +28,36 @@ test('interest rejects invalid input and requires confirmed storage; source and 
   globalThis.fetch=async()=>Response.json({ok:false});assert.equal((await interest(request(data))).status,502);
  }finally{globalThis.fetch=prevFetch;if(oldUrl===undefined)delete process.env.EVENT_INTEREST_SHEET_WEBHOOK;else process.env.EVENT_INTEREST_SHEET_WEBHOOK=oldUrl;if(oldSecret===undefined)delete process.env.EVENT_INTEREST_SHEET_SECRET;else process.env.EVENT_INTEREST_SHEET_SECRET=oldSecret;}
 });
+
+import {deduplicateCompanies,getJanuaryRoster} from '../lib/january-company-roster.js';
+import {validateSelections,POST as pickCompanies} from '../app/api/company-selections/route.js';
+import {GET as publicPdf} from '../app/api/research-pdf/route.js';
+test('company roster deduplicates overlapping sources and ticker aliases',()=>{
+ const rows=[{name:'Intouch Insight',ticker:'INX.V',aliases:['INXSF']},{name:'Intouch Insight Ltd.',ticker:'INXSF'},{name:'Another Company',ticker:'ABC'},{name:'Another Company',ticker:'ABC'}];
+ const result=deduplicateCompanies(rows);
+ assert.equal(result.length,2);assert.deepEqual(result.find(c=>c.ticker==='INX.V').aliases,['INXSF']);
+ assert.equal(getJanuaryRoster({}).complete,false);
+ assert.equal(getJanuaryRoster({JANUARY_COMPANY_ROSTER:JSON.stringify(rows)}).complete,true);
+});
+test('January company survey validates email, multiple choices and suggestions',()=>{
+ const roster=getJanuaryRoster({});const picks=validateSelections({email:'USER@example.test',selected:['SYRA','BOF','SYRA'],suggestions:['NEW','new',' Other company '],src:'x'},roster);
+ assert.equal(picks.email,'user@example.test');assert.equal(picks.selected.length,2);assert.deepEqual(picks.suggestions,['NEW','Other company']);
+ assert.equal(validateSelections({email:'bad',selected:['SYRA'],suggestions:[]},roster),null);
+ assert.equal(validateSelections({email:'user@example.test',selected:['FAKE'],suggestions:[]},roster),null);
+ assert.ok(validateSelections({email:'user@example.test',selected:[],suggestions:['My company']},roster));
+ assert.equal(validateSelections({email:'user@example.test',selected:[],suggestions:[]},roster),null);
+});
+test('public December PDF route serves only explicit one-pagers without a password',async()=>{
+ const realFetch=globalThis.fetch,oldHost=process.env.RESEARCH_BLOB_HOST,oldToken=process.env.BLOB_READ_WRITE_TOKEN;
+ try{
+  process.env.RESEARCH_BLOB_HOST='test.private.blob.vercel-storage.com';process.env.BLOB_READ_WRITE_TOKEN='test';
+  globalThis.fetch=async(url,options)=>{assert.equal(url,'https://test.private.blob.vercel-storage.com/POWW.pdf');return new Response('%PDF-test',{headers:{'Content-Type':'application/pdf'}});};
+  const res=await publicPdf(new Request('https://preview.example.test/api/research-pdf?symbol=POWW'));
+  assert.equal(res.status,200);assert.equal(res.headers.get('Content-Type'),'application/pdf');
+  assert.equal((await publicPdf(new Request('https://preview.example.test/api/research-pdf?symbol=conference-selections'))).status,404);
+  assert.equal((await publicPdf(new Request('https://preview.example.test/api/research-pdf?symbol=..%2FPOWW'))).status,404);
+ }finally{globalThis.fetch=realFetch;if(oldHost===undefined)delete process.env.RESEARCH_BLOB_HOST;else process.env.RESEARCH_BLOB_HOST=oldHost;if(oldToken===undefined)delete process.env.BLOB_READ_WRITE_TOKEN;else process.env.BLOB_READ_WRITE_TOKEN=oldToken;}
+});
+test('January API fails safely when storage not configured',async()=>{
+ const old=process.env.BLOB_READ_WRITE_TOKEN;try{delete process.env.BLOB_READ_WRITE_TOKEN;const result=await pickCompanies(new Request('https://example.test/api/company-selections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'user@example.test',selected:['SYRA'],suggestions:[]})}));assert.equal(result.status,503);}finally{if(old!==undefined)process.env.BLOB_READ_WRITE_TOKEN=old;}
+});

@@ -1,13 +1,12 @@
-import { researchEnabled, isAuthenticated, json } from '../../../lib/research-auth.js';
-import { isIntegrationHostAllowed } from '../../../lib/env.js';
+import { json } from '../../../lib/research-auth.js';
 import { researchPdfFile, fetchResearchPdf } from '../../../lib/research-pdfs.js';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
-  if (!isIntegrationHostAllowed(request)) return json(403, { ok: false, message: 'Not enabled on this site.' });
-  if (!researchEnabled() || !isAuthenticated(request)) return json(401, { ok: false, message: 'Enter your research password to continue.' });
+  // The eight December one-pagers are explicitly approved for public access.
+  // researchPdfFile remains the exact allowlist; no arbitrary blob paths can be requested.
   const params = new URL(request.url).searchParams;
   const symbol = params.get('symbol');
   const filename = researchPdfFile(symbol);
@@ -21,9 +20,9 @@ export async function GET(request) {
     return new Response(response.body, { headers: {
       'Content-Type': 'application/pdf',
       'Content-Disposition': (params.get('download') === '1' ? 'attachment' : 'inline') + '; filename="' + filename + '"',
-      'Cache-Control': 'private, no-store',
+      'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-      'X-Robots-Tag': 'noindex, nofollow, noarchive'
+      'X-Robots-Tag': 'noindex'
     } });
   } catch {
     return json(503, { ok: false, message: 'Research PDF temporarily unavailable.' });

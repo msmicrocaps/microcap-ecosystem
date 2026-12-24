@@ -1,7 +1,6 @@
 import { pageMetadata } from '@/lib/metadata.js';
 import Icon from '@/components/Icon.jsx';
 import { decemberSessionId } from '@/lib/december-replays.js';
-import ResearchHubClient from './ResearchHubClient.jsx';
 import { event } from '@/data/site.js';
 
 export const metadata = pageMetadata({
@@ -34,38 +33,16 @@ export default function ResearchPage() {
 
   return (
     <div className="shell">
-      <section className="research-hub-hero" aria-label="Conference research and attendee access">
-        <div className="pagehead research-hub-intro">
-          <p className="eyebrow line">Conference Circuit / December 15–16, 2026 / Research</p>
-          <h1>December 2026 Conference Research</h1>
-          <p className="lead">Explore the companies and news from our completed December conference. Existing registrants retain their authorized research access.</p>
-          <p>For post-conference research and early replay access, check your <a href="/products/">subscription</a>. For help obtaining authorized access, contact your product support team.</p>
-          <p className="research-password-notice">Use the password from your original registration confirmation.</p>
-        </div>
-        <aside className="research-hub-access" aria-labelledby="hub-access-title">
-          <p className="eyebrow">Complimentary attendee research</p>
-          <h2 id="hub-access-title">Unlock Pre-Conference Research</h2>
-          <p>Already registered? Enter the existing research password below. New visitors should contact their subscription support team for authorized access.</p>
-          <div className="research-hub-login">
-            <h3>Already registered?</h3>
-            <p>Enter your research access password. This browser can remember your access for up to 30 days.</p>
-            <form id="hub-research-password-form">
-              <label htmlFor="hub-research-password">Research access password</label>
-              <p id="hub-research-feedback" role="alert" aria-live="polite" hidden></p>
-              <div className="research-password-row">
-                <input id="hub-research-password" name="password" type="password" autoComplete="current-password" required />
-                <button type="button" id="hub-password-visibility" aria-label="Show password" aria-pressed="false">Show</button>
-              </div>
-              <button className="btn btn-primary" type="submit">Go To Pre-Conference Research <Icon name="arrow" size={16} /></button>
-            </form>
-          </div>
-          <div className="research-hub-unlocked" id="hub-research-unlocked" hidden>
-            <p><strong>Research access is unlocked in this browser.</strong></p>
-            <a className="btn btn-primary" href="/conferences/december-2026/research/assets/">Go To Pre-Conference Research <Icon name="arrow" size={17} /></a>
-          </div>
-        </aside>
+      <header className="pagehead">
+        <p className="eyebrow line">December 2026 Conference Research</p>
+        <h1>Research the Companies Before You Meet Them</h1>
+        <p className="lead">Explore our company one-pagers from the December 2026 conference, available to everyone without registration.</p>
+      </header>
+      <section className="research-future-banner" aria-label="Research for future conferences">
+        <div><h2>Our research continues with every upcoming conference.</h2><p>We're preparing company research for every upcoming conference, so you can get familiar with the businesses before hearing from management.</p></div>
+        <a className="btn btn-gold" href="/conferences/#upcoming">View Upcoming Conferences →</a>
       </section>
-
+      <div className="section-heading"><h2>December 2026 company one-pagers</h2></div>
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="research-view-panel research-company-list">
           <div className="research-table-wrapper">
@@ -74,7 +51,7 @@ export default function ResearchPage() {
                 <tr>
                   <th>Company / Session</th>
                   <th>1-Year Chart</th>
-                  <th>Pre-Conference Research Assets</th>
+                  <th>Company One-Pager</th>
                   <th>Company News on InfoArb Monitor</th><th>Replay</th>
                 </tr>
               </thead>
@@ -115,7 +92,7 @@ export default function ResearchPage() {
                       </div>
                     </td>
                     <td>
-                      {p.name || p.presenter ? <span className="research-chart-pending">Check authorized access</span> : <a className="research-asset-cta" href="#hub-research-password">Unlock research →</a>}
+                      {p.ticker ? <div className="public-research-actions"><a className="btn btn-primary btn-small" target="_blank" rel="noopener noreferrer" href={'/api/research-pdf?symbol='+encodeURIComponent(p.ticker==='INX.V'?'INXSF':p.ticker)}>Read One-Pager ↗</a><a className="link-arrow" href={'/api/research-pdf?symbol='+encodeURIComponent(p.ticker==='INX.V'?'INXSF':p.ticker)+'&download=1'}>Download PDF</a></div> : <span className="research-chart-pending">No company one-pager</span>}
                     </td>
                     <td className="research-news-cell">
                       {p.pitches?.length ? (
@@ -152,12 +129,11 @@ export default function ResearchPage() {
               </tbody>
             </table>
           </div>
-          <p className="inline-note" style={{ marginTop: 16 }}>Registered attendees can unlock the protected research area using their conference research password. Company news links are available publicly through InfoArb Monitor.</p>
+          <p className="inline-note" style={{ marginTop: 16 }}>December one-pagers are available without registration. Company news links are available publicly through InfoArb Monitor.</p>
         </div>
       </section>
 
       <section className="section-tight"><h2>Post-conference research</h2><p>Access depends on your subscription and publication permissions. <a href="/products/">Explore the research ecosystem →</a></p></section>
-      <ResearchHubClient />
     </div>
   );
 }

@@ -11,3 +11,69 @@
 .replay-card{scroll-margin-top:110px}.replay-card iframe{width:100%;aspect-ratio:16/9;border:0;margin-top:12px}.replay-meta{color:#526778;font-size:.88rem}
 .event-form-status{padding:12px;background:#eef5f8;border-radius:6px}.event-upcoming{scroll-margin-top:110px}
 @media(max-width:760px){.event-card-grid,.replay-grid,.event-detail-grid{grid-template-columns:1fr}.event-card,.replay-card{padding:18px}.interest-fields{grid-template-columns:1fr}}
+
+/* Simplified conference navigation, cards and research */
+.series-monitor-return{display:inline-flex;align-items:center;gap:8px;border:1px solid #174e69;color:#174e69;border-radius:6px;padding:10px 16px;font-weight:700;font-size:.88rem;white-space:nowrap}
+.series-monitor-return:hover,.series-monitor-return:focus-visible{background:#edf4f6}
+.series-main-nav .circuit-subnav-inner{justify-content:flex-start;gap:14px;overflow:visible}
+.series-main-nav .circuit-subnav-inner>a{flex:0 0 auto}
+.free-attendance-accent{color:#ffc77e;white-space:nowrap}
+.series-event-card,.past-conference-card{gap:12px;padding:28px;align-items:flex-start;min-width:0}
+.series-event-card h3{font:700 clamp(1.65rem,2.7vw,2.45rem)/1.15 var(--sans);letter-spacing:-.035em;margin:0;color:#16354c}
+.event-format-badge{display:inline-flex;align-self:flex-start;border:0;padding:5px 12px;border-radius:5px;font-size:.8rem;font-weight:700;letter-spacing:.01em;line-height:1.35}
+.event-format-badge.virtual{background:#d9edf8;color:#164d70}
+.event-format-badge.in-person{background:#fce7c8;color:#794408}
+.series-event-card p{font-size:1rem;line-height:1.55}
+.series-primary{margin-top:auto!important;align-self:flex-start}
+.latest-past-grid{align-items:stretch}
+.latest-past-column{display:flex;flex-direction:column;min-width:0}
+.latest-past-column>.event-card{flex:1}
+.latest-past-section{padding-top:0}
+.latest-event{border-color:#b5cbd8;background:#f4f9fc}
+.latest-event-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:auto;width:100%}
+.latest-event-actions .link-arrow{padding-top:6px;margin:0;align-self:center;font-size:.9rem}
+.past-conference-list{list-style:none;padding:0;margin:0;width:100%}
+.past-conference-list li+li{border-top:1px solid #e0e8ec}
+.past-conference-list a{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0}
+.past-conference-list a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.past-conference-list small{display:block;font-size:.83rem;color:#687a89}
+.past-conference-list a>span:last-child{color:#246487;font-weight:700}
+.past-conference-card .btn{margin:0}
+.research-future-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#123952;color:white;padding:30px;border-radius:14px;margin:0 0 32px}
+.research-future-banner h2{font:700 clamp(1.35rem,2.5vw,2rem)/1.2 var(--sans);letter-spacing:-.025em;color:white;margin:0 0 9px}
+.research-future-banner p{color:#d9e9f2;margin:0;max-width:700px}
+.research-future-banner .btn{flex-shrink:0}
+.public-research-actions{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.public-research-actions .link-arrow{font-size:.8rem}
+@media(max-width:760px){
+ .series-monitor-return{padding:8px 10px;font-size:.77rem;white-space:normal;text-align:center}
+ .series-main-nav .circuit-subnav-inner{width:100%;justify-content:center;gap:0;overflow:visible}
+ .series-main-nav .circuit-subnav-inner>a{flex:1 1 0;text-align:center;justify-content:center;white-space:normal;font-size:.77rem;padding:12px 4px}
+ .series-event-card,.past-conference-card{padding:20px}
+ .latest-past-grid{gap:26px}
+ .latest-event-actions{align-items:stretch;flex-direction:column}
+ .latest-event-actions .link-arrow{align-self:flex-start}
+ .research-future-banner{flex-direction:column;align-items:flex-start;padding:22px}
+ .research-future-banner .btn{width:100%;white-space:normal}
+}
+/* January company selection */
+.selection-form{max-width:850px;margin:0 auto 46px;padding:26px 30px;gap:10px;align-items:stretch}
+.selection-form h2{font:700 1.35rem/1.25 var(--sans);letter-spacing:-.025em;margin:0 0 8px}
+.selection-form label{font-size:.95rem;font-weight:600}
+.selection-form input:not([type=checkbox]){width:100%;min-height:44px;border:1px solid #b6c7d3;padding:10px 12px;border-radius:6px;background:white;color:#17394e;font:inherit}
+.selection-form input:focus-visible,.selection-form button:focus-visible,.company-option:focus-within{outline:2px solid #28779a;outline-offset:2px}
+.selection-form input[type=checkbox]{width:20px;height:20px;accent-color:#124b68;flex-shrink:0}
+.selection-section{border-top:1px solid #e0e8ec;padding-top:19px;margin-top:14px;display:grid;gap:9px}
+.selection-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.selection-heading h2{margin:0}
+.company-checkbox-list{padding:5px;border:1px solid #d6e1e8;border-radius:8px;margin:0;min-width:0;max-height:420px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.company-option{display:flex;align-items:center;gap:12px;padding:11px 9px;border-radius:6px;cursor:pointer;background:#fafcfd}
+.company-option:hover,.company-option.selected{background:#e4f2f8}.company-option strong{font-size:.92rem;line-height:1.3;display:block;overflow-wrap:anywhere}
+.company-option small{font-size:.79rem;color:#536c7d;display:block}
+.selection-chips{display:flex;gap:6px;flex-wrap:wrap}
+.selection-chips button{background:#edf4f8;border:1px solid #bfd2df;padding:4px 9px;border-radius:99px;color:#16435c;font-size:.8rem;font-weight:700}
+.selection-empty{grid-column:1/-1;padding:12px}
+.suggestion-input{display:flex;gap:8px}.suggestion-input input{min-width:0}.suggestion-input .btn{min-height:44px;flex-shrink:0}
+.selection-form>.btn{margin:10px 0 0;align-self:flex-start}
+.selection-trap,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.selection-success{max-width:850px;margin:0 auto 48px}
+@media(max-width:760px){.selection-form{padding:18px}.company-checkbox-list{grid-template-columns:1fr}.selection-form>.btn{width:100%}}

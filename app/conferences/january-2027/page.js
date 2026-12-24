@@ -1,6 +1,11 @@
-import EventInterestForm from '@/components/EventInterestForm.jsx';
+import CompanySelectionForm from '@/components/CompanySelectionForm.jsx';
 import { pageMetadata } from '@/lib/metadata.js';
 import { conferenceEvents } from '@/data/events.js';
+import {getJanuaryRoster} from '@/lib/january-company-roster.js';
 const event=conferenceEvents.find(e=>e.id==='january-2027');
 export const metadata=pageMetadata({title:event.title,description:event.summary,pathname:event.href});
-export default function JanuaryPage(){return <div className="shell"><header className="pagehead"><p className="eyebrow line">January 2027 · Virtual</p><h1>January Virtual Microcap Event</h1><p className="lead">We’re planning our next virtual event. Details, participating companies and registration information will follow.</p><a className="btn btn-primary" href="#updates">Get updates →</a></header><div className="event-detail-grid"><article className="event-card"><h2>Event details coming soon</h2><p>The date, lineup, format and participation terms have not yet been confirmed. Request updates to hear when details are available; this is not a booking or meeting request.</p><a className="link-arrow" href="/conferences/december-2026/">Explore the December conference →</a></article><article className="event-card" id="updates"><h2>Get event updates</h2><EventInterestForm eventId={event.id}/></article></div></div>}
+export const dynamic='force-dynamic';
+export default function JanuaryPage(){
+ const roster=getJanuaryRoster();
+ return <div className="shell"><header className="pagehead"><p className="eyebrow line">January One-on-One Virtual Event</p><h1>Which companies would you like to meet?</h1><p className="lead">Select the companies you're interested in, or suggest another microcap you'd like us to invite. We'll use your input as we plan the event.</p></header><CompanySelectionForm companies={roster.companies} complete={roster.complete}/></div>;
+}

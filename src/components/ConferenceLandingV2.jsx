@@ -1,8 +1,7 @@
 import UpcomingEvents from './UpcomingEvents.jsx';
 import { pastEvents } from '../data/events.js';
-import { decemberReplayData } from '../../lib/december-replays.js';
 import Icon from './Icon.jsx';
-import { archiveSessions } from '../data/archiveCatalog.js';
+import { archiveSessions, archiveEvents } from '../data/archiveCatalog.js';
 import ConferenceLandingClient from './ConferenceLandingClient.jsx';
 
 const examples = [
@@ -17,18 +16,37 @@ const samples = examples.map(e => ({ ...e, session: archiveSessions.find(s => s.
 
 
 export default function ConferenceLandingV2() {
-  const {availableCount} = decemberReplayData();
+  const latest = pastEvents[0];
+  const earlier = archiveEvents.filter(e=>!e.isSpecial).sort((a,b)=>b.dates[1].localeCompare(a.dates[1])).slice(0,4);
   return (
     <div className="circuit-page overview-v2">
       <section className="circuit-hero">
         <div className="shell">
           <h1>Microcap Conferences</h1>
-          <h2 className="circuit-mission-heading">Meet the companies. Find your next idea.</h2>
+          <h2 className="circuit-mission-heading">Meet the companies. Find your next idea. <span className="free-attendance-accent">Free to attend.</span></h2>
           <p className="lead circuit-mission-copy">Meet management teams, ask questions and discover companies through live conversations with experienced microcap investors. Explore our upcoming virtual and in-person events, or watch previous sessions.</p>
         </div>
       </section>
       <div className="shell"><UpcomingEvents />
-        <section className="section-tight"><article className="event-card latest-event"><span className="chip">Past event</span><h2>Latest conference</h2><h3>{pastEvents[0].title}</h3><p>{pastEvents[0].summary}</p><p>{availableCount ? availableCount+' public recordings available.' : 'Public replay availability is pending publication approval. Paid subscribers can check their subscription for early access.'}</p><div className="hero-actions"><a className="btn btn-primary" href={pastEvents[0].href+'#recordings'}>{availableCount ? 'Watch replays' : 'Replay access'} →</a><a className="link-arrow" href={pastEvents[0].href}>See conference details →</a></div></article></section>
+        <section className="section-tight latest-past-section">
+          <div className="event-card-grid latest-past-grid">
+            <div className="latest-past-column">
+              <div className="section-heading"><h2>Latest Conference</h2></div>
+              <article className="event-card series-event-card latest-event">
+                <h3>{latest.title}</h3><span className="event-format-badge virtual">Virtual</span>
+                <p className="event-card-date">{latest.date}</p><p>{latest.summary}</p>
+                <div className="latest-event-actions"><a className="btn btn-primary" href={latest.replayUrl}>Replay Access →</a><a className="btn btn-secondary" href={latest.researchUrl}>Explore Conference Research →</a><a className="link-arrow" href={latest.href}>See Conference Details →</a></div>
+              </article>
+            </div>
+            <div className="latest-past-column">
+              <div className="section-heading"><h2>Past Conferences</h2></div>
+              <article className="event-card past-conference-card">
+                <ul className="past-conference-list">{earlier.map(e=><li key={e.id}><a href={'/conferences/archive/'+e.id+'/'}><span><strong>{e.name}</strong><small>{new Date(e.dates[0]+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</small></span><span aria-hidden="true">→</span></a></li>)}</ul>
+                <a className="btn btn-secondary series-primary" href="/conferences/archive/">See More →</a>
+              </article>
+            </div>
+          </div>
+        </section>
       </div>
       <section className="circuit-hero"><div className="shell">
           <div className="circuit-formats">
