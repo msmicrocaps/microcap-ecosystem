@@ -4,6 +4,7 @@ import { archiveEvents as olderEvents, archiveSessions as olderSessions } from '
 import { archiveDescriptions } from '@/data/archiveDescriptions.js';
 import ArchiveBrowser from './ArchiveBrowser.jsx';
 import ConferenceCTA from '@/components/ConferenceCTA.jsx';
+import { pastEvents } from '@/data/events.js';
 import { decemberReplayData } from '@/lib/december-replays.js';
 export const dynamic = 'force-dynamic';
 
@@ -25,8 +26,9 @@ const categoryInfo = [
 
 export default function ArchivePage() {
   const december = decemberReplayData();
-  const archiveEvents = [december.archiveEvent, ...olderEvents];
-  const archiveSessions = [...december.archiveSessions, ...olderSessions];
+  const decemberArchived = pastEvents.some(e => e.id === 'december-2026');
+  const archiveEvents = [...(decemberArchived ? [december.archiveEvent] : []), ...olderEvents];
+  const archiveSessions = [...(decemberArchived ? december.archiveSessions : []), ...olderSessions];
   const categories = categoryInfo.map(c => ({
     ...c,
     count: archiveSessions.filter(s => s.category === c.name).length
@@ -46,7 +48,7 @@ export default function ArchivePage() {
             <span>2024–2026</span>
           </div>
         </header>
-        <section className="event-card latest-event" aria-label="December conference"><h2>December 2026 Conference (Virtual)</h2><p>{december.availableCount ? december.availableCount+' authorized public recordings' : 'Public recordings pending availability.'}</p><a className="link-arrow" href="/conferences/december-2026/#recordings">Conference sessions and replay access →</a> · <a className="link-arrow" href="/conferences/december-2026/research/">Conference research →</a></section>
+        {decemberArchived && <section className="event-card latest-event" aria-label="December conference"><h2>December 2026 Conference (Virtual)</h2><p>{december.availableCount ? december.availableCount+' authorized public recordings' : 'Public recordings pending availability.'}</p><a className="link-arrow" href="/conferences/december-2026/#recordings">Conference sessions and replay access →</a> · <a className="link-arrow" href="/conferences/december-2026/research/">Conference research →</a></section>}
         <section className="archive-filter-panel" aria-label="Find conference recordings">
           <div className="archive-search-row">
             <div className="archive-search-combobox" hidden>

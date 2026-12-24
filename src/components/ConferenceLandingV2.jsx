@@ -1,5 +1,5 @@
 import UpcomingEvents from './UpcomingEvents.jsx';
-import { pastEvents } from '../data/events.js';
+import { followUpEvents } from '../data/events.js';
 import Icon from './Icon.jsx';
 import { archiveSessions, archiveEvents } from '../data/archiveCatalog.js';
 import ConferenceLandingClient from './ConferenceLandingClient.jsx';
@@ -16,7 +16,7 @@ const samples = examples.map(e => ({ ...e, session: archiveSessions.find(s => s.
 
 
 export default function ConferenceLandingV2() {
-  const latest = pastEvents[0];
+  const latest = followUpEvents[0];
   const earlier = archiveEvents.filter(e=>!e.isSpecial).sort((a,b)=>b.dates[1].localeCompare(a.dates[1])).slice(0,4);
   return (
     <div className="circuit-page overview-v2">
@@ -27,25 +27,27 @@ export default function ConferenceLandingV2() {
           <p className="lead circuit-mission-copy">Meet management teams, ask questions and discover companies through live conversations with experienced microcap investors. Explore our upcoming virtual and in-person events, or watch previous sessions.</p>
         </div>
       </section>
-      <div className="shell"><UpcomingEvents />
+      <div className="shell">
+        {latest && <section className="section follow-up-home" aria-labelledby="follow-up-home-title">
+          <article className="event-card campaign-feature">
+            <div className="campaign-feature-copy">
+              <span className="event-format-badge virtual">December 15–16, 2026 · Virtual</span>
+              <h2 id="follow-up-home-title">December Conference: One-on-One Requests Now Open</h2>
+              <p>Interested in speaking directly with management from our December conference? Select the companies you'd like to meet and submit your request.</p>
+              <p className="inline-note">Open to everyone, including investors who didn't attend the conference.</p>
+              <div className="campaign-actions"><a className="btn btn-primary" href={latest.requestUrl}>Request a One-on-One →</a><a className="btn btn-secondary" href={latest.researchUrl}>Explore Conference Research →</a></div>
+              <div className="campaign-tertiary"><a className="link-arrow" href={latest.replayUrl}>Replay Access →</a><a className="link-arrow" href={latest.href}>See Conference Details →</a></div>
+            </div>
+            <div className="campaign-feature-companies"><strong>8 participating companies</strong><p>ASYS · BOF · CANOF · ELWT<br/>INX.V / INXSF · POWW · SYRA · TGEN</p></div>
+          </article>
+        </section>}
+        <UpcomingEvents />
         <section className="section-tight latest-past-section">
-          <div className="event-card-grid latest-past-grid">
-            <div className="latest-past-column">
-              <div className="section-heading"><h2>Latest Conference</h2></div>
-              <article className="event-card series-event-card latest-event">
-                <h3>{latest.title}</h3><span className="event-format-badge virtual">Virtual</span>
-                <p className="event-card-date">{latest.date}</p><p>{latest.summary}</p>
-                <div className="latest-event-actions"><a className="btn btn-primary" href={latest.replayUrl}>Replay Access →</a><a className="btn btn-secondary" href={latest.researchUrl}>Explore Conference Research →</a><a className="link-arrow" href={latest.href}>See Conference Details →</a></div>
-              </article>
-            </div>
-            <div className="latest-past-column">
-              <div className="section-heading"><h2>Past Conferences</h2></div>
-              <article className="event-card past-conference-card">
-                <ul className="past-conference-list">{earlier.map(e=><li key={e.id}><a href={'/conferences/archive/'+e.id+'/'}><span><strong>{e.name}</strong><small>{new Date(e.dates[0]+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</small></span><span aria-hidden="true">→</span></a></li>)}</ul>
-                <a className="btn btn-secondary series-primary" href="/conferences/archive/">See More →</a>
-              </article>
-            </div>
-          </div>
+          <div className="section-heading"><h2>Past Conferences</h2></div>
+          <article className="event-card past-conference-card">
+            <ul className="past-conference-list">{earlier.map(e=><li key={e.id}><a href={'/conferences/archive/'+e.id+'/'}><span><strong>{e.name}</strong><small>{new Date(e.dates[0]+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</small></span><span aria-hidden="true">→</span></a></li>)}</ul>
+            <a className="btn btn-secondary series-primary" href="/conferences/archive/">See More →</a>
+          </article>
         </section>
       </div>
       <section className="circuit-hero"><div className="shell">

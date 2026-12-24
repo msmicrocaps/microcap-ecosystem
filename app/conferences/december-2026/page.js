@@ -25,9 +25,9 @@ export default function December2026Page() {
   return (
     <div className="shell">
       <div className="pagehead">
-        <p className="eyebrow line">Conference Circuit · Past event</p><h1>December 15–16, 2026 Virtual Microcap Conference</h1>
+        <p className="eyebrow line">Conference Circuit · Post-Conference One-on-Ones</p><h1>December 15–16, 2026 Virtual Microcap Conference</h1>
         <p className="lead">Eight microcap companies joined us over two days of presentations, fireside chats and investor insights.</p>
-        <div className="hero-actions"><a className="btn btn-primary" href="#recordings">{availableCount ? 'Watch the replays' : 'Replay access'} →</a><a className="btn btn-secondary" href="/conferences/december-2026/research/">Explore conference research</a><a className="link-arrow" href="/conferences/#upcoming">Upcoming Conferences →</a></div>
+        <div className="hero-actions"><a className="btn btn-primary" href="/conferences/post-conference-one-on-ones/request/">Request a One-on-One →</a><a className="btn btn-secondary" href="#recordings">{availableCount ? 'Watch the replays' : 'Replay access'} →</a><a className="btn btn-secondary" href="/conferences/december-2026/research/">Explore conference research</a><a className="link-arrow" href="/conferences/#upcoming">Upcoming Conferences →</a></div>
       </div>
       <section className="section-tight" id="recordings">
         <div className="section-heading"><h2>Conference recordings</h2><span className="chip">{availableCount} public recordings</span></div>

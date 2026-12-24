@@ -6,11 +6,12 @@ import {registrationSpreadsheets} from '../lib/conference-registration-sheets.js
 
 // Execute the deployed Apps Script source with mock Sheets/Lock services.
 function fixture() {
- const sheets = new Map(Object.values(registrationSpreadsheets).map(id=>[id,[]]));
+ const decemberId = "december-test-spreadsheet-id-123456789";
+ const sheets = new Map([...Object.values(registrationSpreadsheets),decemberId].map(id=>[id,[]]));
  let locked=false;
  const secret='test-secret-for-mock-google-sheets-1234';
  const context={
-  PropertiesService:{getScriptProperties:()=>({getProperty:()=>secret})},
+  PropertiesService:{getScriptProperties:()=>({getProperty:key=>key==="EVENT_INTEREST_SHEET_SECRET"?secret:key==="DECEMBER_ONE_ON_ONE_SHEET_ID"?decemberId:null})},
   ContentService:{MimeType:{JSON:'JSON'},createTextOutput:text=>({setMimeType:()=>JSON.parse(text)})},
   LockService:{getScriptLock:()=>({waitLock:()=>{assert.equal(locked,false);locked=true;},hasLock:()=>locked,releaseLock:()=>{locked=false;}})},
   SpreadsheetApp:{flush:()=>{},openById:id=>{
@@ -23,7 +24,7 @@ function fixture() {
  };
  runInNewContext(readFileSync(new URL('../scripts/event-interest-sheet.gs',import.meta.url),'utf8'),context);
  const submit=p=>context.doPost({postData:{contents:JSON.stringify({secret,submitted_at:'2027-01-01T12:00:00Z',environment:'preview',src:'discord',...p})}});
- return {sheets,submit};
+ return {sheets,submit,decemberId};
 }
 
 test('Apps Script routes each event to its own spreadsheet and appends each successful submission',()=>{
@@ -42,4 +43,14 @@ test('Apps Script routes each event to its own spreadsheet and appends each succ
  assert.equal(submit({...jan,submission_id:'blocked',secret:'wrong'}).ok,false);
  assert.equal(submit({...feb,submission_id:'wrong-event',event_id:'december-2026'}).ok,false);
  assert.equal(j.length,3);assert.equal(f.length,3);
+});
+
+test('December Apps Script writes one row to its dedicated sheet, retains full selections, and rejects other companies',()=>{
+ const {sheets,submit,decemberId}=fixture();
+ const payload={event_id:'december-2026-one-on-ones',email:'qa@example.test',submission_id:'dec-001',selected:[{ticker:'ASYS',name:'Amtech Systems'},{ticker:'INX.V',name:'Intouch Insight'}]};
+ const result=submit(payload);assert.equal(result.ok,true);assert.equal(result.spreadsheetId,decemberId);assert.equal(result.row,2);
+ assert.deepEqual(sheets.get(decemberId)[1],['2027-01-01T12:00:00Z','dec-001','december-2026-one-on-ones','qa@example.test','ASYS\nINX.V','Amtech Systems\nIntouch Insight','discord','preview']);
+ assert.equal(submit({...payload,selected:[{ticker:'AAPL',name:'Apple'}]}).ok,false);
+ assert.equal(sheets.get(registrationSpreadsheets['january-2027']).length,0);
+ assert.equal(sheets.get(registrationSpreadsheets['february-2027']).length,0);
 });

@@ -1,6 +1,6 @@
 import { conferenceNav } from '../data/events.js';
 export default function SiteHeader({ pathname = '/' }) {
-  const active = pathname.startsWith('/conferences/december-2026/') || pathname.startsWith('/conferences/archive/') ? '/conferences/archive/' : pathname === '/products/' ? '/products/' : pathname==='/' || pathname.startsWith('/conferences/') ? '/conferences/' : pathname;
+  const active = pathname.startsWith('/conferences/post-conference-one-on-ones/') || pathname.startsWith('/conferences/december-2026/') ? '/conferences/post-conference-one-on-ones/' : pathname.startsWith('/conferences/archive/') ? '/conferences/archive/' : pathname === '/products/' ? '/products/' : pathname==='/' || pathname.startsWith('/conferences/') ? '/conferences/' : pathname;
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="site-head"><div className="header-inner shell">
