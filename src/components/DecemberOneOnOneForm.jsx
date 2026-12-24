@@ -21,7 +21,7 @@ export default function DecemberOneOnOneForm(){
   }catch(err){setMessage(err.message||'Could not save your request. Please try again.');}
   finally{inFlight.current=false;setBusy(false);}
  }
- if(done)return <section role="status" className="event-card selection-success"><h2>Request Received</h2><p>Thanks for your interest. We'll use your selections to help plan the one-on-one sessions and contact you with updates.</p><p>Submitting a request expresses interest. It does not guarantee a meeting, since sessions will depend on management availability and scheduling.</p><a className="btn btn-primary" href="/conferences/post-conference-one-on-ones/">Back to Post-Conference One-on-Ones →</a></section>;
+ if(done)return <section role="status" className="event-card selection-success"><h2>Request Received</h2><p>Thanks for your interest. We'll use your selections to help plan the one-on-one sessions and contact you with updates.</p><p>Submitting a request expresses interest. It does not guarantee a meeting, since sessions will depend on management availability and scheduling.</p><a className="btn btn-primary" href="/conferences/december-2026/">Back to Conference Details →</a></section>;
  return <form onSubmit={submit} className="event-card selection-form follow-up-form">
   <label htmlFor="request-email">Email address <span aria-hidden="true">*</span></label>
   <input id="request-email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required maxLength={180} placeholder="you@example.com"/>

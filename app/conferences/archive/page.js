@@ -39,8 +39,8 @@ export default function ArchivePage() {
     <div className="archive-page">
       <div className="shell">
         <header className="archive-intro">
-          <p className="eyebrow line">Conference Circuit / Past Conferences</p>
-          <h1>Conference video archive.</h1>
+          <p className="eyebrow line">Conference Circuit / Archive</p>
+          <h1>Conference Archive</h1>
           <p className="lead">Browse recordings organized by conference, or select a session type.</p>
           <div className="archive-stats archive-stats-mobile">
             <span><strong>{conferenceCount}</strong> conferences</span>

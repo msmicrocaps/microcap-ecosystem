@@ -28,22 +28,23 @@ export default function ConferenceLandingV2() {
         </div>
       </section>
       <div className="shell">
-        {latest && <section className="section follow-up-home" aria-labelledby="follow-up-home-title">
-          <article className="event-card campaign-feature">
-            <div className="campaign-feature-copy">
-              <span className="event-format-badge virtual">December 15–16, 2026 · Virtual</span>
-              <h2 id="follow-up-home-title">December Conference: One-on-One Requests Now Open</h2>
-              <p>Interested in speaking directly with management from our December conference? Select the companies you'd like to meet and submit your request.</p>
-              <p className="inline-note">Open to everyone, including investors who didn't attend the conference.</p>
-              <div className="campaign-actions"><a className="btn btn-primary" href={latest.requestUrl}>Request a One-on-One →</a><a className="btn btn-secondary" href={latest.researchUrl}>Explore Conference Research →</a></div>
-              <div className="campaign-tertiary"><a className="link-arrow" href={latest.replayUrl}>Replay Access →</a><a className="link-arrow" href={latest.href}>See Conference Details →</a></div>
+        <div className="events-overview-grid">
+          <UpcomingEvents />
+          {latest && <section className="current-event-widget" aria-labelledby="current-event-title">
+            <div className="current-event-inner">
+              <p className="current-event-label">Current Event</p>
+              <h2 id="current-event-title">December 2026: Post-Conference One-on-Ones</h2>
+              <p>Meet with management teams from our December Virtual Microcap Conference.</p>
+              <p>Select the companies you're interested in and request a follow-up meeting.</p>
+              <div className="current-event-actions">
+                <a className="btn btn-gold" href={latest.requestUrl}>Request a One-on-One →</a>
+                <a className="btn btn-secondary" href={latest.followUpUrl}>Details →</a>
+              </div>
             </div>
-            <div className="campaign-feature-companies"><strong>8 participating companies</strong><p>ASYS · BOF · CANOF · ELWT<br/>INX.V / INXSF · POWW · SYRA · TGEN</p></div>
-          </article>
-        </section>}
-        <UpcomingEvents />
+          </section>}
+        </div>
         <section className="section-tight latest-past-section">
-          <div className="section-heading"><h2>Past Conferences</h2></div>
+          <div className="section-heading"><h2>Archive</h2></div>
           <article className="event-card past-conference-card">
             <ul className="past-conference-list">{earlier.map(e=><li key={e.id}><a href={'/conferences/archive/'+e.id+'/'}><span><strong>{e.name}</strong><small>{new Date(e.dates[0]+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</small></span><span aria-hidden="true">→</span></a></li>)}</ul>
             <a className="btn btn-secondary series-primary" href="/conferences/archive/">See More →</a>

@@ -137,7 +137,7 @@ export default async function ResearchPage() {
         </div>
       </section>
 
-      <section className="section-tight"><h2>Post-conference research</h2><p>Access depends on your subscription and publication permissions. <a href="/products/">Explore the research ecosystem →</a></p></section>
+      <section className="section-tight"><a className="btn btn-secondary" href="/conferences/december-2026/">Back to December Conference Details →</a> <a className="link-arrow" href="/products/">Our Products →</a></section>
     </div>
   );
 }

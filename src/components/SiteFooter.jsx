@@ -13,13 +13,13 @@ export default function SiteFooter() {
         <div>
           <p className="eyebrow">Explore</p>
           <a href="/products/">Our Products</a>
-          <a href="/conferences/">Upcoming Conferences</a>
-          <a href="/conferences/post-conference-one-on-ones/">Post-Conference One-on-Ones</a>
+          <a href="/conferences/">Conferences</a>
+          <a href="/conferences/december-2026/">Post-Conference One-on-Ones</a>
         </div>
         <div>
           <p className="eyebrow">About</p>
           <a href="/about/">Our Story</a>
-          <a href="/conferences/archive/">Conference Archive</a>
+          <a href="/conferences/archive/">Archive</a>
           <p className="eyebrow" style={{ marginTop: 16 }}>Legal</p>
           <a href="/disclaimer/">Disclaimer</a>
           <a href="/privacy/">Privacy Policy</a>

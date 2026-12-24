@@ -1,11 +1,13 @@
 import { decemberReplayData } from '@/lib/december-replays.js';
 export const dynamic = 'force-dynamic';
 import { pageMetadata } from '@/lib/metadata.js';
-import { event, conferenceSchedule } from '@/data/site.js';
+import DecemberOneOnOneForm from '@/components/DecemberOneOnOneForm.jsx';
+import { followUpEvents } from '@/data/events.js';
+import { conferenceSchedule } from '@/data/site.js';
 
 export const metadata = pageMetadata({
-  title: 'December 15\u201316, 2026 Virtual Microcap Conference',
-  description: 'December 15\u201316, 2026 virtual microcap conference with company presentations, fireside chats and investor pitches. View the conference schedule.',
+  title: 'December 2026: Post-Conference One-on-Ones',
+  description: 'Request one-on-one meetings with December 2026 conference management teams, read the company research, and explore recordings and conference sessions.',
   pathname: '/conferences/december-2026/'
 });
 
@@ -22,16 +24,39 @@ const companyInfo = {
 
 export default function December2026Page() {
   const {sessions, availableCount} = decemberReplayData();
+  const conference = followUpEvents.find(e=>e.id==='december-2026');
   return (
     <div className="shell">
-      <div className="pagehead">
-        <p className="eyebrow line">Conference Circuit · Post-Conference One-on-Ones</p><h1>December 15–16, 2026 Virtual Microcap Conference</h1>
-        <p className="lead">Eight microcap companies joined us over two days of presentations, fireside chats and investor insights.</p>
-        <div className="hero-actions"><a className="btn btn-primary" href="/conferences/post-conference-one-on-ones/request/">Request a One-on-One →</a><a className="btn btn-secondary" href="#recordings">{availableCount ? 'Watch the replays' : 'Replay access'} →</a><a className="btn btn-secondary" href="/conferences/december-2026/research/">Explore conference research</a><a className="link-arrow" href="/conferences/#upcoming">Upcoming Conferences →</a></div>
-      </div>
+      <header className="pagehead december-details-head">
+        <p className="eyebrow line">December 15–16, 2026 · Virtual Microcap Conference</p>
+        <h1>December 2026: Post-Conference One-on-Ones</h1>
+        <p className="lead">Eight microcap companies joined us over two days of presentations, fireside chats and investor insights. We're now collecting requests for individual follow-up meetings with their management teams.</p>
+        <p><strong>Anyone can submit a request, even if they didn't attend the original conference.</strong></p>
+        <div className="hero-actions">
+          {conference && <a className="btn btn-primary" href="#request-one-on-one">Request a One-on-One →</a>}
+          <a className="btn btn-secondary" href="https://mscliffnotes.substack.com/p/december-2026-virtual-conference">Watch Replays →</a>
+          <a className="btn btn-secondary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
+        </div>
+      </header>
+      {conference && <section className="section-tight december-request-section" id="request-one-on-one" aria-labelledby="december-request-title">
+        <div className="december-request-intro">
+          <h2 id="december-request-title">Which Management Teams Would You Like to Meet?</h2>
+          <p className="lead">Select one or more companies you'd be interested in meeting. We'll contact you by email as we organize the sessions.</p>
+        </div>
+        <DecemberOneOnOneForm/>
+      </section>}
+      <section className="section-tight december-research-section" id="conference-research" aria-labelledby="december-research-title">
+        <div className="section-heading"><h2 id="december-research-title">Research the Companies Before You Meet Them</h2></div>
+        <p className="lead">Explore the company one-pagers from our December conference, available to everyone without registration or a password.</p>
+        <a className="btn btn-primary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
+        <div className="research-future-banner december-future-research">
+          <div><h2>Company research for every upcoming conference</h2><p>We're preparing company research for every upcoming conference, so you can get familiar with the businesses before hearing from management.</p></div>
+          <a className="btn btn-gold" href="/conferences/#upcoming">View Upcoming Conferences →</a>
+        </div>
+      </section>
       <section className="section-tight" id="recordings">
-        <div className="section-heading"><h2>Conference recordings</h2><span className="chip">{availableCount} public recordings</span></div>
-        <p>{availableCount ? 'Watch the authorized public recordings below. Other sessions are listed pending public availability.' : 'Public replay availability is pending publication approval. Paid subscribers can check their subscription for early access. Existing attendee research access remains available.'}</p>
+        <div className="section-heading"><h2>Conference recordings</h2><a className="btn btn-secondary" href="https://mscliffnotes.substack.com/p/december-2026-virtual-conference">Watch Replays →</a><span className="chip">{availableCount} public recordings</span></div>
+        <p>{availableCount ? 'Watch the authorized public recordings below. Other sessions are listed pending public availability.' : 'Public replay availability is pending publication approval. Use Watch Replays for available subscription replay access. December company one-pagers are publicly accessible.'}</p>
         <div className="replay-grid">{sessions.map(s=><article key={s.id} id={s.id} className="replay-card"><span className="chip">{s.type}</span><h3>{s.title}{s.ticker?' ('+s.ticker+(s.otc?' / '+s.otc:'')+')':''}</h3><p className="replay-meta">December {s.day===1?'15':'16'}, 2026{s.presenter?' · '+s.presenter:''}</p><p>{s.topic}</p>{s.published?<iframe title={s.title+' replay'} src={'https://player.vimeo.com/video/'+s.vimeoId} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen/>:<p className="inline-note">Public replay not yet available.</p>}{s.ticker&&<a className="link-arrow" href={'https://monitor.infoarb.io/news-feed?sortType=date&sortOrder=desc&symbol='+encodeURIComponent(s.ticker)}>Company news →</a>} <a className="link-arrow" href="/conferences/december-2026/research/">Conference research →</a></article>)}</div>
       </section>
       <section className="section event-agenda-section" id="schedule">
@@ -79,7 +104,7 @@ export default function December2026Page() {
           ))}
         </div>
       </section>
-      <section className="section-tight"><a className="btn btn-primary" href="/products/">Explore our research ecosystem →</a></section>
+      <section className="section-tight"><a className="btn btn-primary" href="/products/">Our Products →</a></section>
     </div>
   );
 }

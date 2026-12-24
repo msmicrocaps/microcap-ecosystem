@@ -1,9 +1,7 @@
-import { pageMetadata } from '@/lib/metadata.js';
-import { getJanuaryRoster } from '@/lib/january-company-roster.js';
-import OneOnOneRequestTabs from '@/components/OneOnOneRequestTabs.jsx';
+import {redirect} from 'next/navigation';
 
-export const dynamic = 'force-dynamic';
-export const metadata = pageMetadata({title:'Request a One-on-One',description:'Choose management teams from our December conference or help plan the January one-on-one event.',pathname:'/conferences/post-conference-one-on-ones/request/'});
-export default function RequestPage(){
-  return <OneOnOneRequestTabs roster={getJanuaryRoster()} initialTab="december"/>;
+export default async function LegacyRequestPage({searchParams}){
+  const params=await searchParams;
+  const src=typeof params?.src==='string'?params.src:'';
+  redirect('/conferences/december-2026/'+(src?'?src='+encodeURIComponent(src):'')+'#request-one-on-one');
 }

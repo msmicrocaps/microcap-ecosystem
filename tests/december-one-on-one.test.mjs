@@ -8,8 +8,8 @@ import {appendRegistration,RegistrationConfigurationError,registrationSpreadshee
 const sheet='december-test-spreadsheet-id-123456789';
 const payload={email:'QA@example.test',selected:['ASYS','INXSF','INX.V','CANOF'],src:'discord'};
 test('four navigation items, separate December follow-up campaign and January planning',()=>{
- assert.deepEqual(conferenceNav.map(n=>n.title),['Upcoming Conferences','Post-Conference One-on-Ones','Past Conferences','Alumni System']);
- assert.equal(followUpEvents[0].id,'december-2026');assert.ok(!pastEvents.some(e=>e.id==='december-2026'));assert.ok(upcomingEvents.some(e=>e.id==='january-2027'));
+ assert.deepEqual(conferenceNav.map(n=>n.title),['Conferences','Post-Conference One-on-Ones','Archive','Our Products']);
+ assert.equal(followUpEvents[0].id,'december-2026');assert.equal(conferenceNav[1].href,followUpEvents[0].followUpUrl);assert.equal(followUpEvents[0].requestUrl,conferenceNav[1].href+'#request-one-on-one');assert.ok(!pastEvents.some(e=>e.id==='december-2026'));assert.ok(upcomingEvents.some(e=>e.id==='january-2027'));
 });
 test('exactly eight companies; aliases searchable and normalized; arbitrary companies rejected',()=>{
  assert.deepEqual(decemberCompanies.map(c=>c.ticker),['ASYS','BOF','CANOF','ELWT','INX.V','POWW','SYRA','TGEN']);

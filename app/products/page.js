@@ -13,7 +13,7 @@ export default function ProductsPage() {
     <div className="shell">
       <div className="pagehead products-intro">
         <div className="products-intro-copy">
-          <p className="eyebrow line">Our ecosystem</p>
+          <p className="eyebrow line">Our Products</p>
           <h1>Beyond the Conference</h1>
           <p className="lead">After a conference, you may want to dig further into a company you heard from, follow its announcements, or see what our research team thinks about it.</p>
           <p className="products-origin-story">We have several research services and investing tools to help with that. Here's what each one does and where to find it.</p>
