@@ -1,11 +1,19 @@
 import Icon from './Icon.jsx';
 import { products } from '../data/products.js';
+import styles from './ProductGrid.module.css';
 
-export default function ProductGrid({ compact = false }) {
+const productGroups = [
+  { title: 'Research & Coverage', ids: ['cliff-notes', 'geoinvesting'] },
+  { title: 'Research Tools', ids: ['infoarb', 'ihound'] },
+  { title: 'Conversations & Interviews', ids: ['skull-sessions'] }
+];
+
+const productById = new Map(products.map(product => [product.id, product]));
+
+function ProductCard({ p, featured = false }) {
+  const Heading = featured ? 'h2' : 'h3';
   return (
-    <div className={['product-showcase-grid', compact && 'is-compact'].filter(Boolean).join(' ')}>
-      {products.map((p, i) => (
-        <article key={p.id || i} className={['product-showcase-card', i === 0 && 'is-highlighted'].filter(Boolean).join(' ')}>
+        <article className={['product-showcase-card', featured && 'is-highlighted'].filter(Boolean).join(' ')}>
           <div className="product-card-top">
             <p className="eyebrow">{p.eyebrow}</p>
             <a
@@ -21,7 +29,7 @@ export default function ProductGrid({ compact = false }) {
           </div>
           <div className="product-heading-row">
             {p.logo && <img className="product-logo" src={p.logo} alt="" width="58" height="58" loading="lazy" decoding="async" />}
-            <h2>{p.name}</h2>
+            <Heading className={featured ? undefined : styles.cardHeading}>{p.name}</Heading>
           </div>
           <p className="product-description">{p.description}</p>
           <div className="product-price">
@@ -38,6 +46,23 @@ export default function ProductGrid({ compact = false }) {
             {p.cta} <Icon name={p.externalUrl ? 'external' : 'arrow'} size={16} />
           </a>
         </article>
+  );
+}
+
+export default function ProductGrid({ compact = false }) {
+  const gridClass = ['product-showcase-grid', styles.groupGrid, compact && 'is-compact'].filter(Boolean).join(' ');
+  return (
+    <div className={styles.catalog}>
+      <div className={`${gridClass} ${styles.single}`}>
+        <ProductCard p={productById.get('active-portfolio')} featured />
+      </div>
+      {productGroups.map((group, index) => (
+        <section key={group.title} aria-labelledby={`product-group-${index}`}>
+          <h2 className={styles.groupTitle} id={`product-group-${index}`}>{group.title}</h2>
+          <div className={`${gridClass}${group.ids.length === 1 ? ` ${styles.single}` : ''}`}>
+            {group.ids.map(id => <ProductCard key={id} p={productById.get(id)} />)}
+          </div>
+        </section>
       ))}
     </div>
   );

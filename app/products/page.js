@@ -14,9 +14,9 @@ export default function ProductsPage() {
       <div className="pagehead products-intro">
         <div className="products-intro-copy">
           <p className="eyebrow line">Our ecosystem</p>
-          <h1>Six ways to explore the microcap market.</h1>
-          <p className="lead">Our journey began in May 2008 with the founding of GeoInvesting and grew into a broader ecosystem of microcap research, community, and investing tools. Over the years, we've added new features and websites to provide investors with an investing edge.</p>
-          <p className="products-origin-story">We often hear questions about how these offerings fit together and where to find them. This page is a quick guide to each offering within the MS Microcaps and GeoInvesting ecosystem.</p>
+          <h1>Beyond the Conference</h1>
+          <p className="lead">After a conference, you may want to dig further into a company you heard from, follow its announcements, or see what our research team thinks about it.</p>
+          <p className="products-origin-story">We have several research services and investing tools to help with that. Here's what each one does and where to find it.</p>
         </div>
         <aside className="products-member-note" aria-label="Upcoming conferences"><ConferenceCTA compact /></aside>
       </div>
