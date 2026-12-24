@@ -64,9 +64,7 @@ export default async function December2026Page() {
                 <p className="replay-meta">December {s.day === 1 ? '15' : '16'}, 2026{s.presenter ? ' · ' + s.presenter : ''}</p>
                 {s.topic && <p>{s.topic}</p>}
                 <div className="december-session-actions">
-                  {researchHref 
-                    ? <a className="btn btn-secondary btn-small" href={researchHref}>Conference Research</a>
-                    : <button type="button" className="btn btn-secondary btn-small" disabled title="No company research for opening comments">Conference Research</button>}
+                  {researchHref && <a className="btn btn-secondary btn-small" href={researchHref}>Conference Research</a>}
                   <a className="btn btn-primary btn-small" href={decemberSessionReplayHref(s.id)}>Replay</a>
                 </div>
               </article>
