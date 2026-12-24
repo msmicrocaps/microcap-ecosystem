@@ -2,6 +2,9 @@ import { pageMetadata } from '@/lib/metadata.js';
 import Icon from '@/components/Icon.jsx';
 import { decemberSessionId } from '@/lib/december-replays.js';
 import { event } from '@/data/site.js';
+import { availableResearchPdfs } from '@/lib/research-pdfs.js';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = pageMetadata({
   title: 'December 15\u201316, 2026 Conference Research Hub',
@@ -21,7 +24,8 @@ const companyNames = {
   'BOF': 'BranchOut Food'
 };
 
-export default function ResearchPage() {
+export default async function ResearchPage() {
+  const available = new Set(await availableResearchPdfs());
   const companies = event.participants
     .filter(p => p.ticker || p.name || p.presenter)
     .map(p => ({
@@ -92,7 +96,7 @@ export default function ResearchPage() {
                       </div>
                     </td>
                     <td>
-                      {p.ticker ? <div className="public-research-actions"><a className="btn btn-primary btn-small" target="_blank" rel="noopener noreferrer" href={'/api/research-pdf?symbol='+encodeURIComponent(p.ticker==='INX.V'?'INXSF':p.ticker)}>Read One-Pager ↗</a><a className="link-arrow" href={'/api/research-pdf?symbol='+encodeURIComponent(p.ticker==='INX.V'?'INXSF':p.ticker)+'&download=1'}>Download PDF</a></div> : <span className="research-chart-pending">No company one-pager</span>}
+                      {p.ticker && available.has(p.ticker==='INX.V'?'INXSF':p.ticker) ? <div className="public-research-actions"><a className="btn btn-primary btn-small" target="_blank" rel="noopener noreferrer" href={'/api/research-pdf?symbol='+encodeURIComponent(p.ticker==='INX.V'?'INXSF':p.ticker)}>Read One-Pager ↗</a><a className="link-arrow" href={'/api/research-pdf?symbol='+encodeURIComponent(p.ticker==='INX.V'?'INXSF':p.ticker)+'&download=1'}>Download PDF</a></div> : <span className="research-chart-pending">{p.ticker ? 'One-pager not available yet' : 'No company one-pager'}</span>}
                     </td>
                     <td className="research-news-cell">
                       {p.pitches?.length ? (
