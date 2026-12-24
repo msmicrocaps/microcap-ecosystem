@@ -49,10 +49,6 @@ export default function December2026Page() {
         <div className="section-heading"><h2 id="december-research-title">Research the Companies Before You Meet Them</h2></div>
         <p className="lead">Explore the company one-pagers from our December conference, available to everyone without registration or a password.</p>
         <a className="btn btn-primary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
-        <div className="research-future-banner december-future-research">
-          <div><h2>Company research for every upcoming conference</h2><p>We're preparing company research for every upcoming conference, so you can get familiar with the businesses before hearing from management.</p></div>
-          <a className="btn btn-gold" href="/conferences/#upcoming">View Upcoming Conferences →</a>
-        </div>
       </section>
       <section className="section-tight" id="recordings">
         <div className="section-heading"><h2>Conference recordings</h2><a className="btn btn-secondary" href="https://mscliffnotes.substack.com/p/december-2026-virtual-conference">Watch Replays →</a><span className="chip">{availableCount} public recordings</span></div>
@@ -105,6 +101,12 @@ export default function December2026Page() {
         </div>
       </section>
       <section className="section-tight"><a className="btn btn-primary" href="/products/">Our Products →</a></section>
+      <section className="section-tight" aria-label="Research for future conferences">
+        <div className="research-future-banner december-future-research">
+          <div><h2>Company research for every upcoming conference</h2><p>We're preparing company research for every upcoming conference, so you can get familiar with the businesses before hearing from management.</p></div>
+          <a className="btn btn-gold" href="/conferences/#upcoming">View Upcoming Conferences →</a>
+        </div>
+      </section>
     </div>
   );
 }
