@@ -8,6 +8,6 @@ export const pastEvents = conferenceEvents.filter(e => e.status === 'past');
 export const conferenceNav = [
   { title: 'Upcoming Conferences', href: '/conferences/' },
   { title: 'Past Conferences', href: '/conferences/archive/' },
-  { title: 'Alumni System', href: '/products/' }
+  { title: 'Our Products', href: '/products/' }
 ];
 export const sourceTags = ['email-registrants','email-paid','email-free','discord','x','morning','weekly','infoarb','cliffnotes'];
