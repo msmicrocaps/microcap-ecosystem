@@ -30,7 +30,7 @@ export default async function DecemberSessionReplay({ params }) {
       <section className="section-tight">
         {session.published
           ? <div className="replay-card december-replay-player"><iframe title={session.title + ' replay'} src={'https://player.vimeo.com/video/' + session.vimeoId} allow="fullscreen; picture-in-picture" allowFullScreen /></div>
-          : <div className="notice"><strong>Individual public replay not available yet.</strong><p>See the complete conference replay collection for subscription access.</p></div>}
+          : <div className="notice"><strong>Individual public replay not available yet.</strong><p>Complete post-conference takeaways and video replays available with Microcap Investing Cliff Notes subscription.</p></div>}
         <div className="december-general-actions">
           <a className="btn btn-primary" href={decemberReplayListUrl}>Watch All Replays →</a>
         </div>
