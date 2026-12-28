@@ -136,3 +136,32 @@
 .december-replay-player{max-width:1000px}
 .december-replay-player iframe{margin:0;display:block}
 @media(max-width:480px){.december-general-actions .btn{flex:1 1 100%}.december-session-actions{width:100%}.december-session-actions .btn{flex:1 1 auto}}
+
+/* Private registration administration */
+.footer .footer-admin-login{display:inline-block;font-size:.72rem;color:#b6c7d3;margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+.admin-shell{padding:54px 0 30px;min-height:55vh}
+.admin-login{max-width:440px;margin:0 auto;background:white;border:1px solid #dce5ea;padding:30px;border-radius:12px}
+.admin-login h1{font-size:2rem;margin-bottom:10px}
+.admin-login form,.admin-login label{display:grid;gap:10px}
+.admin-login form{gap:16px}
+.admin-login input{border:1px solid #9cabb6;border-radius:6px;min-height:45px;color:var(--ink);padding:10px 12px}
+.admin-head,.admin-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.admin-head h1{margin-bottom:6px}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid #c8d6de;margin:20px 0 25px}
+.admin-tabs button{background:#eaf1f5;color:#17384e;border:0;border-radius:6px 6px 0 0;text-align:left;padding:12px 15px;font-weight:700}
+.admin-tabs button.active{background:#123952;color:#fff}
+.admin-records{background:white;border:1px solid #dce5ea;border-radius:10px;padding:22px}
+.admin-toolbar h2{font-size:1.6rem;margin:0 0 5px}
+.admin-toolbar p{margin:0}
+.admin-actions,.admin-pagination{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.admin-muted{font-size:.85rem;margin:12px 0;color:#526778}
+.admin-error{color:#92252b;background:#fff0f0;padding:8px 12px;border-radius:4px}
+.admin-table-wrap{overflow:auto;margin-top:18px;max-height:65vh}
+.admin-table-wrap table{border-collapse:collapse;width:100%;min-width:800px;font-size:.84rem}
+.admin-table-wrap th,.admin-table-wrap td{border-bottom:1px solid #dce5ea;text-align:left;vertical-align:top;padding:11px;white-space:normal;min-width:120px;max-width:340px;overflow-wrap:anywhere}
+.admin-table-wrap th{background:#eaf1f5;position:sticky;top:0;color:#123952}
+.admin-table-wrap tr:nth-child(even){background:#f7fafb}
+.admin-pagination{justify-content:flex-end;margin-top:15px;font-size:.9rem}
+.admin-empty{text-align:center;padding:30px}
+.admin-shell button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+@media(max-width:760px){.admin-shell{padding:30px 0}.admin-records{padding:13px}.admin-tabs button{flex:1 1 100%}.admin-actions{width:100%}}

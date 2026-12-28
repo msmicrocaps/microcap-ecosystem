@@ -24,7 +24,7 @@ export default function SiteFooter() {
           <a href="/disclaimer/">Disclaimer</a>
           <a href="/privacy/">Privacy Policy</a>
           <a href="/terms/">Terms of Use</a>
-          <p className="footer-note">© {year} MS Microcaps.</p>
+          <p className="footer-note">© {year} MS Microcaps. <a className="footer-admin-login" href="/conferences/admin/" rel="nofollow">Admin login</a></p>
         </div>
       </div>
     </footer>
