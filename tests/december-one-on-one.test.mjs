@@ -27,8 +27,8 @@ test('December lead destination is isolated and verified; no success on a missin
  await assert.rejects(appendRegistration(p,env,async(url,opts)=>{const data=JSON.parse(opts.body);return Response.json({ok:true,event_id:data.event_id,spreadsheetId:registrationSpreadsheets['february-2027'],submission_id:data.submission_id,row:2});}));
 });
 test('API rejects invalid requests and fails closed without storage',async()=>{
- const original=process.env.DECEMBER_ONE_ON_ONE_SHEET_ID;delete process.env.DECEMBER_ONE_ON_ONE_SHEET_ID;
+ const original=process.env.BLOB_READ_WRITE_TOKEN;delete process.env.BLOB_READ_WRITE_TOKEN;
  const request=body=>new Request('https://example.test/api/one-on-one-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  try{assert.equal((await POST(request(payload))).status,503);assert.equal((await POST(request({...payload,selected:['AAPL']}))).status,400);}
- finally{if(original!==undefined)process.env.DECEMBER_ONE_ON_ONE_SHEET_ID=original;}
+ finally{if(original!==undefined)process.env.BLOB_READ_WRITE_TOKEN=original;}
 });

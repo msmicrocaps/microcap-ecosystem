@@ -1,5 +1,5 @@
 import { sourceTags } from '../../../src/data/events.js';
-import {appendRegistration, RegistrationConfigurationError} from '../../../lib/conference-registration-sheets.js';
+import {appendRegistration, RegistrationConfigurationError} from '../../../lib/conference-registration-blob.js';
 export const runtime='nodejs';
 const roles=['Investor','Company interested in presenting','Other'];
 const likelihoods=['I plan to come','Probably','Interested, not sure yet'];

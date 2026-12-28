@@ -1,4 +1,4 @@
-import {appendRegistration, RegistrationConfigurationError} from '../../../lib/conference-registration-sheets.js';
+import {appendRegistration, RegistrationConfigurationError} from '../../../lib/conference-registration-blob.js';
 import {getJanuaryRoster} from '../../../lib/january-company-roster.js';
 import {sourceTags} from '../../../src/data/events.js';
 export const runtime='nodejs';
