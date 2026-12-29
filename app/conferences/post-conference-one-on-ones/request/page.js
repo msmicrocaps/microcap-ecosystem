@@ -1,7 +1,3 @@
 import {redirect} from 'next/navigation';
-
-export default async function LegacyRequestPage({searchParams}){
-  const params=await searchParams;
-  const src=typeof params?.src==='string'?params.src:'';
-  redirect('/conferences/december-2026/'+(src?'?src='+encodeURIComponent(src):'')+'#request-one-on-one');
-}
+import {januaryRedirect} from '@/lib/january-campaign.js';
+export default async function LegacyFollowUpPage({searchParams}){redirect(januaryRedirect(await searchParams));}

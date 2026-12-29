@@ -48,7 +48,7 @@ export default function ArchivePage() {
             <span>2024–2026</span>
           </div>
         </header>
-        {decemberArchived && <section className="event-card latest-event" aria-label="December conference"><h2>December 2026 Conference (Virtual)</h2><p>{december.availableCount ? december.availableCount+' authorized public recordings' : 'Public recordings pending availability.'}</p><a className="link-arrow" href="/conferences/december-2026/#recordings">Conference sessions and replay access →</a> · <a className="link-arrow" href="/conferences/december-2026/research/">Conference research →</a></section>}
+        {decemberArchived && <section className="event-card latest-event" aria-label="December conference"><h2>December 2026 Virtual Microcap Conference</h2><p>December 15–16, 2026 · {december.availableCount ? december.availableCount+' authorized public recordings' : 'Public recordings pending availability.'}</p><a className="link-arrow" href="/conferences/december-2026/">Conference sessions and replay access →</a> · <a className="link-arrow" href="/conferences/december-2026/research/">Conference research →</a></section>}
         <section className="archive-filter-panel" aria-label="Find conference recordings">
           <div className="archive-search-row">
             <div className="archive-search-combobox" hidden>

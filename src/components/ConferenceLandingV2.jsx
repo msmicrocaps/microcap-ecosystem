@@ -1,5 +1,6 @@
 import UpcomingEvents from './UpcomingEvents.jsx';
-import { followUpEvents } from '../data/events.js';
+import { upcomingEvents } from '../data/events.js';
+import { decemberReplayData } from '../../lib/december-replays.js';
 import Icon from './Icon.jsx';
 import { archiveSessions, archiveEvents } from '../data/archiveCatalog.js';
 import ConferenceLandingClient from './ConferenceLandingClient.jsx';
@@ -16,8 +17,8 @@ const samples = examples.map(e => ({ ...e, session: archiveSessions.find(s => s.
 
 
 export default function ConferenceLandingV2() {
-  const latest = followUpEvents[0];
-  const earlier = archiveEvents.filter(e=>!e.isSpecial).sort((a,b)=>b.dates[1].localeCompare(a.dates[1])).slice(0,4);
+  const latest = upcomingEvents.find(e=>e.id==='january-2027');
+  const earlier = [decemberReplayData().archiveEvent,...archiveEvents].filter(e=>!e.isSpecial).sort((a,b)=>b.dates[1].localeCompare(a.dates[1])).slice(0,4);
   return (
     <div className="circuit-page overview-v2">
       <section className="circuit-hero">
@@ -33,12 +34,13 @@ export default function ConferenceLandingV2() {
           {latest && <section className="current-event-widget" aria-labelledby="current-event-title">
             <div className="current-event-inner">
               <p className="current-event-label">Current Event</p>
-              <h2 id="current-event-title">December 2026: Post-Conference One-on-Ones</h2>
-              <p>Meet with management teams from our December Virtual Microcap Conference.</p>
-              <p>Select the companies you're interested in and request a follow-up meeting.</p>
+              <h2 id="current-event-title">January One-on-One Conference</h2>
+              <h3 className="current-event-subheading">Choose the Management Teams You Want to Meet</h3>
+              <p>Interested in speaking directly with microcap company management?</p>
+              <p>Request meetings with companies from our December conference or suggest other companies you'd like us to invite. We'll use investor requests to help plan the January sessions.</p>
               <div className="current-event-actions">
-                <a className="btn btn-gold" href={latest.requestUrl}>Request a One-on-One →</a>
-                <a className="btn btn-secondary" href={latest.followUpUrl}>Details →</a>
+                <a className="btn btn-gold" href={latest.href+"#request-companies"}>Choose Companies →</a>
+                <a className="btn btn-secondary" href={latest.href}>Event Details →</a>
               </div>
             </div>
           </section>}
@@ -46,7 +48,7 @@ export default function ConferenceLandingV2() {
         <section className="section-tight latest-past-section">
           <div className="section-heading"><h2>Archive</h2></div>
           <article className="event-card past-conference-card">
-            <ul className="past-conference-list">{earlier.map(e=><li key={e.id}><a href={'/conferences/archive/'+e.id+'/'}><span><strong>{e.name}</strong><small>{new Date(e.dates[0]+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</small></span><span aria-hidden="true">→</span></a></li>)}</ul>
+            <ul className="past-conference-list">{earlier.map(e=><li key={e.id}><a href={e.id==='december-2026'?'/conferences/december-2026/':'/conferences/archive/'+e.id+'/'}><span><strong>{e.name}</strong><small>{new Date(e.dates[0]+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</small></span><span aria-hidden="true">→</span></a></li>)}</ul>
             <a className="btn btn-secondary series-primary" href="/conferences/archive/">See More →</a>
           </article>
         </section>
