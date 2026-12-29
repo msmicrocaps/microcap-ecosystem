@@ -1,5 +1,4 @@
 import UpcomingEvents from './UpcomingEvents.jsx';
-import { upcomingEvents } from '../data/events.js';
 import { decemberReplayData } from '../../lib/december-replays.js';
 import Icon from './Icon.jsx';
 import { archiveSessions, archiveEvents } from '../data/archiveCatalog.js';
@@ -17,7 +16,6 @@ const samples = examples.map(e => ({ ...e, session: archiveSessions.find(s => s.
 
 
 export default function ConferenceLandingV2() {
-  const latest = upcomingEvents.find(e=>e.id==='january-2027');
   const earlier = [decemberReplayData().archiveEvent,...archiveEvents].filter(e=>!e.isSpecial).sort((a,b)=>b.dates[1].localeCompare(a.dates[1])).slice(0,4);
   return (
     <div className="circuit-page overview-v2">
@@ -29,21 +27,8 @@ export default function ConferenceLandingV2() {
         </div>
       </section>
       <div className="shell">
-        <div className="events-overview-grid">
+        <div className="events-overview-grid" style={{gridTemplateColumns:"minmax(0, 1fr)"}}>
           <UpcomingEvents />
-          {latest && <section className="current-event-widget" aria-labelledby="current-event-title">
-            <div className="current-event-inner">
-              <p className="current-event-label">Current Event</p>
-              <h2 id="current-event-title">January One-on-One Conference</h2>
-              <h3 className="current-event-subheading">Choose the Management Teams You Want to Meet</h3>
-              <p>Interested in speaking directly with microcap company management?</p>
-              <p>Request meetings with companies from our December conference or suggest other companies you'd like us to invite. We'll use investor requests to help plan the January sessions.</p>
-              <div className="current-event-actions">
-                <a className="btn btn-gold" href={latest.href+"#request-companies"}>Choose Companies →</a>
-                <a className="btn btn-secondary" href={latest.href}>Event Details →</a>
-              </div>
-            </div>
-          </section>}
         </div>
         <section className="section-tight latest-past-section">
           <div className="section-heading"><h2>Archive</h2></div>
