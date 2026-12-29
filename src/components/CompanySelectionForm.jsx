@@ -1,7 +1,7 @@
 'use client';
 import {useMemo,useState,useRef} from 'react';
 import {filterCompanies,paginateCompanies} from '../../lib/company-selection-pagination.js';
-import {featuredCompanies,normalizeSuggestions,campaignSource} from '../../lib/january-campaign.js';
+import {featuredCompanies,normalizeSuggestions,campaignSource,companyMatch} from '../../lib/january-campaign.js';
 
 export default function CompanySelectionForm({companies,complete}){
  const [search,setSearch]=useState(''),[email,setEmail]=useState(''),[fullName,setFullName]=useState(''),[investorType,setInvestorType]=useState(''),[questions,setQuestions]=useState(''),[selected,setSelected]=useState([]),[suggestion,setSuggestion]=useState(''),[suggestions,setSuggestions]=useState([]),[busy,setBusy]=useState(false),[done,setDone]=useState(false),[message,setMessage]=useState(''),[choiceError,setChoiceError]=useState(''),[trap,setTrap]=useState(''),[page,setPage]=useState(1);
@@ -12,7 +12,7 @@ export default function CompanySelectionForm({companies,complete}){
  const {items:visible,currentPage,pageCount,start,end}=paginateCompanies(matching,page);
  function searchCompanies(value){setSearch(value);setPage(1);}
  const toggle=t=>{setChoiceError('');setSelected(prev=>prev.includes(t)?prev.filter(x=>x!==t):[...prev,t]);};
- function addSuggestion(){if(!suggestion.trim())return;const normalized=normalizeSuggestions(selected,[...suggestions,suggestion],companies);if(normalized.suggestions.length>30){setChoiceError('Please add no more than 30 custom companies.');return;}setSelected(normalized.tickers);setSuggestions(normalized.suggestions);setSuggestion('');setChoiceError('');}
+ function addSuggestion(){const value=suggestion.trim();if(!value)return;const match=companyMatch(value,companies);if(!match&&suggestions.length>=30){setChoiceError('Please add no more than 30 custom companies.');return;}if(match)setSelected(prev=>[...new Set([...prev,match.ticker])]);else setSuggestions(prev=>normalizeSuggestions([],[...prev,value],companies).suggestions.slice(0,30));setSuggestion('');setChoiceError('');}
  async function submit(e){
   e.preventDefault();if(lock.current)return;
   const normalized=normalizeSuggestions(selected,[...suggestions,suggestion],companies);
