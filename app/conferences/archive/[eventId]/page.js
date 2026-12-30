@@ -1,10 +1,10 @@
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import {archiveEvents,archiveSessions} from '@/data/archiveCatalog.js';
 import {pageMetadata} from '@/lib/metadata.js';
 export function generateStaticParams(){return archiveEvents.filter(e=>!e.isSpecial).map(e=>({eventId:e.id}));}
 export async function generateMetadata({params}){const {eventId}=await params;const event=archiveEvents.find(e=>e.id===eventId&&!e.isSpecial);return event?pageMetadata({title:event.name,description:'Explore conference sessions and recordings.',pathname:'/conferences/archive/'+eventId+'/'}):{};}
 export default async function EventArchive({params}){
- const {eventId}=await params;const event=archiveEvents.find(e=>e.id===eventId&&!e.isSpecial);if(!event)notFound();
+ const {eventId}=await params;if(eventId==='december-2026')redirect('/conferences/december-2026/');const event=archiveEvents.find(e=>e.id===eventId&&!e.isSpecial);if(!event)notFound();
  const sessions=archiveSessions.filter(s=>s.eventId===eventId).sort((a,b)=>a.order-b.order);
  const dateFormat=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
  const dates=event.dates.map(d=>dateFormat.format(new Date(d+'T12:00:00Z')));

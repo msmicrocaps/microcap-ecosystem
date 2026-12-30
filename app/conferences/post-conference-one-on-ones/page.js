@@ -1,6 +1,3 @@
-import { permanentRedirect } from 'next/navigation';
-
-// Preserve previously shared campaign URLs without duplicating the details page.
-export default function LegacyFollowUpPage(){
-  permanentRedirect('/conferences/december-2026/');
-}
+import {redirect} from 'next/navigation';
+import {decemberRedirect} from '@/lib/december-campaign.js';
+export default async function LegacyRequestPage({searchParams}){redirect(decemberRedirect(await searchParams));}

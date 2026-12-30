@@ -23,7 +23,7 @@ test('distributed login attempts are bounded',async()=>{
 });
 test('event-specific CSV values and formula injection protection',()=>{
  const p={email:'qa@example.test',selected:[{ticker:'ASYS',name:'Amtech Systems'}],suggestions:['=HYPERLINK("bad")'],submission_id:'a'};
- assert.equal(adminEvents.length,3);assert.equal(recordValue(p,'tickers'),'ASYS');
+ assert.equal(adminEvents.length,4);assert.equal(recordValue(p,'tickers'),'ASYS');
  const csv=csvText(exportRows('january-2027',[p]));assert.ok(csv.includes('Amtech Systems'));assert.ok(csv.includes("'=HYPERLINK"));assert.ok(csv.includes('""bad""'));assert.ok(csvText([['+1 202 555 0100']]).includes("'+1"));
  assert.equal(sheetSyncConfigured('january-2027',env),false);
 });
