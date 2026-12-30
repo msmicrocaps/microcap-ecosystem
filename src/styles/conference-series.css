@@ -180,3 +180,16 @@
 .other-company-suggestions{max-width:850px;margin:0 auto}
 .other-company-suggestions .selection-form{border-color:#dce4e8;background:#f7f8f8;margin-bottom:12px}
 .other-company-suggestions .december-request-intro h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+
+/* Keep conference navigation and the recording player on the unified archive. */
+.archive-conference-anchor{scroll-margin-top:100px}
+.archive-conference-anchor:focus{outline:none}
+.archive-conference-jump{display:flex;align-items:center;gap:10px;flex:0 1 560px;min-width:0}
+.archive-conference-jump label{font:700 .88rem/1.3 var(--sans);white-space:nowrap;color:#163c50}
+.archive-conference-jump select{font:600 .93rem/1.35 var(--sans);color:#163c50;background:#fff;border:1px solid #cddbdc;border-radius:7px;padding:11px 32px 11px 12px;min-height:46px;width:100%;min-width:0}
+.archive-conference-jump select:focus-visible{outline:2px solid #b48a36;outline-offset:2px}
+@media(max-width:760px){
+ .archive-search-row:has(.archive-search-combobox[hidden]):has(.archive-conference-jump){display:flex;flex-wrap:wrap;width:100%}
+ .archive-conference-jump{flex:1 1 100%;align-items:stretch;flex-direction:column;gap:7px}
+ .archive-conference-anchor{scroll-margin-top:70px}
+}
