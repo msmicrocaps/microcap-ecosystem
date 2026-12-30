@@ -6,7 +6,7 @@ export default function UpcomingEvents({ format, heading = true }) {
     <div className="event-card-grid">{events.map(e => <article className="event-card series-event-card" key={e.id}>
       <h3>{e.title}</h3><span className={'event-format-badge '+(e.format==='Virtual'?'virtual':'in-person')}>{e.format==='Virtual'?'Virtual':'In-Person'}</span>
       <p className="event-card-date">{e.date}{e.location ? ' · '+e.location : ''}</p>
-      <p>{e.summary}</p><a className="btn btn-primary series-primary" href={e.id==="january-2027"?e.href+"#request-companies":e.href}>{e.cta} →</a>
+      <p>{e.summary}</p><a className="btn btn-primary series-primary" href={e.href}>{e.cta} →</a>
     </article>)}</div>
   </section>;
 }

@@ -5,21 +5,22 @@ import {decemberCompanies,decemberCampaignId} from '../lib/december-one-on-one-c
 import {filterCompanies} from '../lib/company-selection-pagination.js';
 import {POST,validateOneOnOneRequest} from '../app/api/one-on-one-requests/route.js';
 import {appendRegistration,RegistrationConfigurationError,registrationSpreadsheets} from '../lib/conference-registration-sheets.js';
-import {januaryRedirect,featuredCompanies} from '../lib/january-campaign.js';
+import {featuredCompanies} from '../lib/january-campaign.js';
+import {decemberRedirect} from '../lib/december-campaign.js';
 import {getJanuaryRoster} from '../lib/january-company-roster.js';
 const sheet='december-test-spreadsheet-id-123456789';
 const payload={email:'QA@example.test',selected:['ASYS','INXSF','INX.V','CANOF'],src:'discord'};
-test('four navigation items, December archived and January canonical',()=>{
- assert.deepEqual(conferenceNav.map(n=>n.title),['Conferences','One-on-Ones','Archive','Our Products']);
- assert.equal(followUpEvents.length,0);assert.equal(conferenceNav[1].href,'/conferences/january-2027/');assert.ok(pastEvents.some(e=>e.id==='december-2026'));assert.ok(upcomingEvents.some(e=>e.id==='january-2027'));
- assert.equal(januaryRedirect({src:'discord',utm_campaign:'jan',email:'private@example.test'}),'/conferences/january-2027/?src=discord&utm_campaign=jan#request-companies');
+test('four navigation items, December archived and active, January unpublished',()=>{
+ assert.deepEqual(conferenceNav.map(n=>n.title),['Conferences','Post-Conference One-on-Ones','Archive','Our Products']);
+ assert.equal(followUpEvents[0].id,'december-2026');assert.equal(conferenceNav[1].href,'/conferences/december-2026/');assert.ok(pastEvents.some(e=>e.id==='december-2026'));assert.ok(!upcomingEvents.some(e=>e.id==='january-2027'));
+ assert.equal(decemberRedirect({src:'discord',utm_campaign:'jan',email:'private@example.test'}),'/conferences/december-2026/?src=discord&utm_campaign=jan#request-one-on-one');
 });
-test('eight featured companies, aliases normalize, cached December submissions become January requests',()=>{
+test('eight featured companies, aliases normalize, December submissions remain December requests',()=>{
  assert.equal(featuredCompanies(getJanuaryRoster({}).companies).length,8);
  assert.deepEqual(decemberCompanies.map(c=>c.ticker),['ASYS','BOF','CANOF','ELWT','INX.V','POWW','SYRA','TGEN']);
  assert.equal(filterCompanies(decemberCompanies,'INXSF')[0].ticker,'INX.V');
  assert.equal(filterCompanies(decemberCompanies,'California')[0].ticker,'CANOF');
- const p=validateOneOnOneRequest(payload);assert.equal(p.event_id,'january-2027');assert.equal(p.email,'qa@example.test');assert.deepEqual(p.selected.map(c=>c.ticker),['ASYS','INX.V','CNO.V']);
+ const p=validateOneOnOneRequest(payload);assert.equal(p.event_id,decemberCampaignId);assert.equal(p.email,'qa@example.test');assert.deepEqual(p.selected.map(c=>c.ticker),['ASYS','INX.V','CANOF']);
  for(const bad of [{...payload,email:'invalid'},{...payload,selected:[]},{...payload,selected:['NOT-A-TICKER']},{...payload,bot_field:'spam'}])assert.equal(validateOneOnOneRequest(bad),null);
 });
 test('historical December sheet destination remains isolated',async()=>{

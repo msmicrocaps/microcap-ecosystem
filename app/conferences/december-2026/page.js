@@ -3,10 +3,12 @@ export const dynamic = 'force-dynamic';
 import { pageMetadata } from '@/lib/metadata.js';
 import { availableResearchPdfs } from '@/lib/research-pdfs.js';
 import { conferenceSchedule } from '@/data/site.js';
+import DecemberOneOnOneForm from '@/components/DecemberOneOnOneForm.jsx';
+import OtherCompanySuggestionsForm from '@/components/OtherCompanySuggestionsForm.jsx';
 
 export const metadata = pageMetadata({
-  title: 'December 2026 Virtual Microcap Conference',
-  description: 'Explore the December 15–16, 2026 conference sessions, replays and company research.',
+  title: 'December 2026: Post-Conference One-on-Ones',
+  description: 'Request virtual one-on-one conversations with December conference management teams, explore sessions, replays and research.',
   pathname: '/conferences/december-2026/'
 });
 
@@ -28,26 +30,32 @@ export default async function December2026Page() {
     <div className="shell">
       <header className="pagehead december-details-head">
         <p className="eyebrow line">December 15–16, 2026 · Virtual Microcap Conference</p>
-        <h1>December 2026 Virtual Microcap Conference</h1>
-        <p className="lead">Eight microcap companies joined us for two days of presentations, fireside chats and investor discussions. Explore the conference sessions, watch the replays and review the participating companies.</p>
+        <h1>December 2026: Post-Conference One-on-Ones</h1>
+        <p className="lead">Following our December 15–16 Virtual Microcap Conference, we’re organizing virtual one-on-one conversations with the management teams that participated.</p>
+        <p className="lead">Choose the companies you’d like to speak with, and we’ll do our best to arrange a meeting.</p>
         <div className="hero-actions">
-          <a className="btn btn-primary" href={decemberReplayListUrl}>Watch Replays →</a>
+          <a className="btn btn-primary" href="#request-one-on-one">Request a One-on-One →</a>
+          <a className="btn btn-secondary" href={decemberReplayListUrl}>Watch Replays →</a>
           <a className="btn btn-secondary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
         </div>
       </header>
-      <section className="section-tight december-request-section" id="january-opportunity" aria-labelledby="december-request-title">
+      <section className="section-tight december-request-section" id="request-one-on-one" aria-labelledby="december-request-title">
         <div className="december-request-intro">
-          <h2 id="december-request-title">Interested in meeting one of these management teams?</h2>
-          <p className="lead">You can request a conversation with a December conference company or suggest other companies for our January One-on-One Conference.</p>
+          <h2 id="december-request-title">Which Management Teams Would You Like to Meet?</h2>
+          <p className="lead">Select one or more companies you’d be interested in meeting. We’ll contact you by email as we organize the sessions.</p>
         </div>
-        <a className="btn btn-primary" href="/conferences/january-2027/#request-companies">Choose Companies for January →</a>
+        <DecemberOneOnOneForm/>
+      </section>
+      <section className="section-tight other-company-suggestions" aria-labelledby="other-company-title">
+        <div className="december-request-intro"><h2 id="other-company-title">Interested in Meeting Other Companies?</h2><p>Is there another microcap company whose management team you’d like to speak with? Let us know which companies interest you. We’ll consider your suggestions when organizing future investor conversations.</p></div>
+        <OtherCompanySuggestionsForm/>
       </section>
       <section className="section-tight december-research-section" id="conference-research" aria-labelledby="december-research-title">
         <div className="section-heading"><h2 id="december-research-title">Research the Companies Before You Meet Them</h2></div>
         <p className="lead">Explore the company one-pagers from our December conference.</p>
         <div className="december-general-actions">
           <a className="btn btn-primary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
-          <a className="btn btn-primary" href={decemberReplayListUrl}>Watch Replays →</a>
+          <a className="btn btn-secondary" href={decemberReplayListUrl}>Watch Replays →</a>
         </div>
         <div className="replay-grid december-session-grid" id="recordings">
           {sessions.map(s => {

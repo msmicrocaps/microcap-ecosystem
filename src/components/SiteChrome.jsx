@@ -3,7 +3,7 @@ import { usePathname } from 'next/navigation';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import SiteEffects from './SiteEffects.jsx';
-import JanuaryCampaignEffects from './JanuaryCampaignEffects.jsx';
+import DecemberCampaignEffects from './DecemberCampaignEffects.jsx';
 
 function withTrailingSlash(pathname) {
   if (!pathname || pathname === '/') return '/';
@@ -18,7 +18,7 @@ export default function SiteChrome({ children }) {
       <main id="main">{children}</main>
       <SiteFooter />
       <SiteEffects />
-      <JanuaryCampaignEffects pathname={pathname}/>
+      <DecemberCampaignEffects pathname={pathname}/>
     </>
   );
 }

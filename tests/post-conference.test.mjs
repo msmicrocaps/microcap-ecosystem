@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {decemberReplayData} from '../lib/december-replays.js';
 import {upcomingEvents} from '../src/data/events.js';
 import {POST as closed} from '../app/api/webinar-register/route.js';
-test('only January and Florida upcoming',()=>assert.deepEqual(upcomingEvents.map(e=>e.id),['january-2027','february-2027']));
+test('only Florida upcoming',()=>assert.deepEqual(upcomingEvents.map(e=>e.id),['february-2027']));
 test('December embargo, explicit approval and archive integrity',()=>{
  const env={DECEMBER_PUBLIC_REPLAY_RELEASE_AT:'2026-12-27T10:00:00-05:00',DECEMBER_REPLAY_MANIFEST:JSON.stringify({'inx-v':{publicApproved:true,vimeoId:'123456'},syra:{publicApproved:false,vimeoId:'5678'}})};
  const before=decemberReplayData(Date.parse('2026-12-27T14:59:59Z'),env);
@@ -52,9 +52,9 @@ test('public December PDF route serves only explicit one-pagers without a passwo
   assert.equal((await publicPdf(new Request('https://preview.example.test/api/research-pdf?symbol=..%2FPOWW'))).status,404);
  }finally{globalThis.fetch=realFetch;if(oldHost===undefined)delete process.env.RESEARCH_BLOB_HOST;else process.env.RESEARCH_BLOB_HOST=oldHost;if(oldToken===undefined)delete process.env.BLOB_READ_WRITE_TOKEN;else process.env.BLOB_READ_WRITE_TOKEN=oldToken;}
 });
-test('January API fails closed without private storage',async()=>{
+test('Retired January API cannot create new submissions',async()=>{
  const old=process.env.BLOB_READ_WRITE_TOKEN;
  const req=()=>new Request('https://example.test/api/company-selections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'user@example.test',selected:['SYRA','BOF'],suggestions:['Example company'],src:'discord'})});
- try{delete process.env.BLOB_READ_WRITE_TOKEN;assert.equal((await pickCompanies(req())).status,503);}
+ try{delete process.env.BLOB_READ_WRITE_TOKEN;assert.equal((await pickCompanies(req())).status,410);}
  finally{if(old!==undefined)process.env.BLOB_READ_WRITE_TOKEN=old;}
 });

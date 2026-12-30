@@ -14,7 +14,7 @@ export default function SiteFooter() {
           <p className="eyebrow">Explore</p>
           <a href="/products/">Our Products</a>
           <a href="/conferences/">Conferences</a>
-          <a href="/conferences/january-2027/">One-on-Ones</a>
+          <a href="/conferences/december-2026/">Post-Conference One-on-Ones</a>
         </div>
         <div>
           <p className="eyebrow">About</p>

@@ -19,12 +19,4 @@ export function validateSelections(input,roster=getJanuaryRoster()){
  if(!selected.length&&!normalized.suggestions.length)return null;
  return {event_id:'january-2027',email,full_name,selected,suggestions:normalized.suggestions,investor_type,questions,...campaignSource(input)};
 }
-export async function POST(request){
- if(!(request.headers.get('content-type')||'').includes('application/json'))return response(415,{message:'Invalid submission format.'});
- const origin=request.headers.get('origin');if(origin&&origin!==new URL(request.url).origin)return response(403,{message:'Invalid request origin.'});
- let input;try{const len=Number(request.headers.get('content-length')||0);if(len>32000)throw Error();const raw=await request.text();if(raw.length>32000)throw Error();input=JSON.parse(raw);}catch{return response(400,{message:'Invalid submission.'});}
- const selection=validateSelections(input);if(!selection||input.request_id!==undefined&&!validRequestId(input.request_id))return response(400,{message:'Please enter a valid email and select or suggest at least one company. Check optional fields and try again.'});
- console.info(JSON.stringify({campaign:'january-2027',event:'submit_attempt',src:selection.src}));
- try{await appendRegistration(selection,process.env,undefined,input.request_id);console.info(JSON.stringify({campaign:'january-2027',event:'submit_success',src:selection.src}));return response(200,{ok:true});}
- catch(error){if(error instanceof RegistrationConfigurationError)return response(503,{message:'Requests are temporarily unavailable. Your entries are preserved; please try again shortly.'});return response(502,{message:'Could not save your requests. Please try again shortly.'});}
-}
+export async function POST(){return response(410,{message:'This request form has closed. Please visit the December post-conference page.',request_url:'/conferences/december-2026/#request-one-on-one'});}

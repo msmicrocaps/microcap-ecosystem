@@ -1,10 +1,12 @@
-// Cached legacy form submissions use the same January handler; no new December records.
-import {POST as januaryPost,validateSelections} from '../company-selections/route.js';
+import {decemberCampaignId,decemberCompanies} from '../../../lib/december-one-on-one-companies.js';
+import {validEmail,campaignSource} from '../../../lib/december-campaign.js';
+import {handleDecemberRequest} from '../../../lib/december-request-handler.js';
 export const runtime='nodejs';
 export function validateOneOnOneRequest(input){
- return validateSelections({...input,suggestions:input?.suggestions??[]});
+ if(!input||typeof input!=='object'||Array.isArray(input)||input.bot_field||!validEmail(input.email)||!Array.isArray(input.selected)||!input.selected.length||input.selected.length>16||input.suggestions?.length)return null;
+ const companies=new Map(decemberCompanies.flatMap(c=>[c.ticker,...c.aliases].map(t=>[t,c])));
+ if(input.selected.some(t=>typeof t!=='string'||!companies.has(t)))return null;
+ const selected=[...new Map(input.selected.map(t=>{const c=companies.get(t);return [c.ticker,{ticker:c.ticker,name:c.name}];})).values()];
+ return {event_id:decemberCampaignId,email:input.email.trim().toLowerCase(),selected,...campaignSource(input)};
 }
-export async function POST(request){
- let input;try{const text=await request.text();if(text.length>32000)throw Error();input=JSON.parse(text);}catch{return Response.json({message:'Invalid submission.'},{status:400});}
- return januaryPost(new Request(request.url,{method:'POST',headers:request.headers,body:JSON.stringify({...input,suggestions:input?.suggestions??[]})}));
-}
+export async function POST(request){return handleDecemberRequest(request,validateOneOnOneRequest);}

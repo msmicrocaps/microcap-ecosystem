@@ -1,3 +1,3 @@
 import {redirect} from 'next/navigation';
-import {januaryRedirect} from '@/lib/january-campaign.js';
-export default async function LegacyFollowUpPage({searchParams}){redirect(januaryRedirect(await searchParams));}
+import {decemberRedirect} from '@/lib/december-campaign.js';
+export default async function LegacyRequestPage({searchParams}){redirect(decemberRedirect(await searchParams));}

@@ -1,4 +1,5 @@
 import UpcomingEvents from './UpcomingEvents.jsx';
+import { followUpEvents } from '../data/events.js';
 import { decemberReplayData } from '../../lib/december-replays.js';
 import Icon from './Icon.jsx';
 import { archiveSessions, archiveEvents } from '../data/archiveCatalog.js';
@@ -16,6 +17,7 @@ const samples = examples.map(e => ({ ...e, session: archiveSessions.find(s => s.
 
 
 export default function ConferenceLandingV2() {
+  const latest = followUpEvents[0];
   const earlier = [decemberReplayData().archiveEvent,...archiveEvents].filter(e=>!e.isSpecial).sort((a,b)=>b.dates[1].localeCompare(a.dates[1])).slice(0,4);
   return (
     <div className="circuit-page overview-v2">
@@ -27,8 +29,20 @@ export default function ConferenceLandingV2() {
         </div>
       </section>
       <div className="shell">
-        <div className="events-overview-grid" style={{gridTemplateColumns:"minmax(0, 1fr)"}}>
+        <div className="events-overview-grid">
           <UpcomingEvents />
+          {latest && <section className="current-event-widget" aria-labelledby="current-event-title">
+            <div className="current-event-inner">
+              <p className="current-event-label">Current Event</p>
+              <h2 id="current-event-title">December 2026: Post-Conference One-on-Ones</h2>
+              <p>We’re organizing virtual one-on-one conversations with management teams from our December Virtual Microcap Conference.</p>
+              <p>Choose the companies you’d like to speak with, and we’ll do our best to coordinate a meeting.</p>
+              <div className="current-event-actions">
+                <a className="btn btn-gold" href={latest.requestUrl}>Request a One-on-One →</a>
+                <a className="btn btn-secondary" href={latest.href}>Details →</a>
+              </div>
+            </div>
+          </section>}
         </div>
         <section className="section-tight latest-past-section">
           <div className="section-heading"><h2>Archive</h2></div>
