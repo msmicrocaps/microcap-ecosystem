@@ -193,3 +193,16 @@
  .archive-conference-jump{flex:1 1 100%;align-items:stretch;flex-direction:column;gap:7px}
  .archive-conference-anchor{scroll-margin-top:70px}
 }
+
+/* One request form for management meetings and additional company suggestions. */
+.meeting-contact-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:12px}
+.meeting-contact-fields>label{display:grid;gap:6px;min-width:0}
+.selection-form .meeting-field-hint{font-size:.88rem;color:#536c7d;margin:0}
+.meeting-suggestions-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meeting-suggestions-heading h2{margin:0}
+.meeting-optional{font-size:.78rem;color:#536c7d;font-weight:600}
+.meeting-submit-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.meeting-submit-row .inline-note{margin:0;flex:1;font-size:.82rem}
+.meeting-submit-row .btn{flex-shrink:0}
+@media(max-width:760px){.meeting-contact-fields{grid-template-columns:1fr}.meeting-submit-row{flex-direction:column;align-items:stretch}.meeting-submit-row .btn{width:100%}}
+@media(max-width:430px){.meeting-suggestions .suggestion-input{flex-direction:column}.meeting-suggestions .suggestion-input .btn{align-self:flex-start}}
