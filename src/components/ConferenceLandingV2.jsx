@@ -47,8 +47,8 @@ export default function ConferenceLandingV2() {
         <section className="section-tight latest-past-section">
           <div className="section-heading"><h2>Archive</h2></div>
           <article className="event-card past-conference-card">
-            <ul className="past-conference-list">{earlier.map(e=><li key={e.id}><a href={e.id==='december-2026'?'/conferences/december-2026/':'/conferences/archive/'+e.id+'/'}><span><strong>{e.name}</strong><small>{new Date(e.dates[0]+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</small></span><span aria-hidden="true">→</span></a></li>)}</ul>
-            <a className="btn btn-secondary series-primary" href="/conferences/archive/">See More →</a>
+            <ul className="past-conference-list">{earlier.map(e=><li key={e.id}><a href={'/conferences/archive/#'+e.id}><span><strong>{e.name}</strong><small>{new Date(e.dates[0]+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</small></span><span aria-hidden="true">→</span></a></li>)}</ul>
+            <a className="btn btn-secondary series-primary" href="/conferences/archive/">See All →</a>
           </article>
         </section>
       </div>

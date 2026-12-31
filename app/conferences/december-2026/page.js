@@ -4,7 +4,6 @@ import { pageMetadata } from '@/lib/metadata.js';
 import { availableResearchPdfs } from '@/lib/research-pdfs.js';
 import { conferenceSchedule } from '@/data/site.js';
 import DecemberOneOnOneForm from '@/components/DecemberOneOnOneForm.jsx';
-import OtherCompanySuggestionsForm from '@/components/OtherCompanySuggestionsForm.jsx';
 
 export const metadata = pageMetadata({
   title: 'December 2026: Post-Conference One-on-Ones',
@@ -35,20 +34,14 @@ export default async function December2026Page() {
         <p className="lead">Choose the companies you’d like to speak with, and we’ll do our best to arrange a meeting.</p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#request-one-on-one">Request a One-on-One →</a>
-          <a className="btn btn-secondary" href={decemberReplayListUrl}>Watch Replays →</a>
-          <a className="btn btn-secondary" href="/conferences/december-2026/research/">Explore Conference Research →</a>
         </div>
       </header>
       <section className="section-tight december-request-section" id="request-one-on-one" aria-labelledby="december-request-title">
         <div className="december-request-intro">
           <h2 id="december-request-title">Which Management Teams Would You Like to Meet?</h2>
-          <p className="lead">Select one or more companies you’d be interested in meeting. We’ll contact you by email as we organize the sessions.</p>
+          <p className="lead">Select December conference companies, suggest others you'd like to meet, or do both. We’ll contact you by email as we organize the sessions.</p>
         </div>
         <DecemberOneOnOneForm/>
-      </section>
-      <section className="section-tight other-company-suggestions" aria-labelledby="other-company-title">
-        <div className="december-request-intro"><h2 id="other-company-title">Interested in Meeting Other Companies?</h2><p>Is there another microcap company whose management team you’d like to speak with? Let us know which companies interest you. We’ll consider your suggestions when organizing future investor conversations.</p></div>
-        <OtherCompanySuggestionsForm/>
       </section>
       <section className="section-tight december-research-section" id="conference-research" aria-labelledby="december-research-title">
         <div className="section-heading"><h2 id="december-research-title">Research the Companies Before You Meet Them</h2></div>

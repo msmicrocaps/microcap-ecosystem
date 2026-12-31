@@ -48,9 +48,18 @@ export default function ArchivePage() {
             <span>2024–2026</span>
           </div>
         </header>
-        {decemberArchived && <section className="event-card latest-event" aria-label="December conference"><h2>December 2026 Virtual Microcap Conference</h2><p>December 15–16, 2026 · {december.availableCount ? december.availableCount+' authorized public recordings' : 'Public recordings pending availability.'}</p><a className="link-arrow" href="/conferences/december-2026/">Conference sessions and replay access →</a> · <a className="link-arrow" href="/conferences/december-2026/research/">Conference research →</a></section>}
+        {decemberArchived && <section id="december-2026" className="event-card latest-event archive-conference-anchor" aria-label="December conference" tabIndex={-1}><h2>December 2026 Virtual Microcap Conference</h2><p>December 15–16, 2026 · {december.availableCount ? december.availableCount+' authorized public recordings' : 'Public recordings pending availability.'}</p><a className="link-arrow" href="/conferences/december-2026/">Conference sessions and replay access →</a> · <a className="link-arrow" href="/conferences/december-2026/research/">Conference research →</a></section>}
         <section className="archive-filter-panel" aria-label="Find conference recordings">
           <div className="archive-search-row">
+            <div className="archive-conference-jump">
+              <label htmlFor="archive-conference-select">Jump to a conference</label>
+              <select id="archive-conference-select" defaultValue="">
+                <option value="">Select a conference</option>
+                {[...archiveEvents].sort((a,b)=>b.dates[1].localeCompare(a.dates[1])).map(event=>(
+                  <option key={event.id} value={event.id}>{event.name}</option>
+                ))}
+              </select>
+            </div>
             <div className="archive-search-combobox" hidden>
               <label className="archive-search-label" htmlFor="archive-search">
                 <Icon name="search" size={21} />

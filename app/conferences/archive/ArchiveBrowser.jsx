@@ -25,6 +25,7 @@ export default function ArchiveBrowser({ archiveSessions, archiveEvents, archive
       const norm = x => String(x || '').toLowerCase().trim().replace(/\s+/g, ' ');
       const dateLabel = iso => { const d = new Date(iso + 'T12:00:00'); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
       const events = [...archiveEvents].sort((a, b) => b.dates[1].localeCompare(a.dates[1]));
+      const conferenceSelect = document.getElementById('archive-conference-select');
       const byId = new Map(archiveSessions.map(s => [s.id, s]));
       results.addEventListener('error', event => {
         const img = event.target;
@@ -166,7 +167,8 @@ export default function ArchiveBrowser({ archiveSessions, archiveEvents, archive
         const visibleEvents = events.filter(e => grouped.has(e.id));
         results.innerHTML = visibleEvents.map(e => {
           const list = grouped.get(e.id).sort((a,b)=>a.order-b.order);
-          return '<section class="archive-conference-group"><div class="archive-group-heading"><h3>'+safe(e.name)+'</h3><span class="archive-conference-count">'+list.length+' recording'+(list.length===1?'':'s')+'</span></div><div class="archive-video-grid">'+list.map(card).join('')+'</div></section>';
+          const sectionId = e.id === 'december-2026' ? e.id + '-recordings' : e.id;
+          return '<section id="'+safe(sectionId)+'" class="archive-conference-group archive-conference-anchor" tabindex="-1"><div class="archive-group-heading"><h3>'+safe(e.name)+'</h3><span class="archive-conference-count">'+list.length+' recording'+(list.length===1?'':'s')+'</span></div><div class="archive-video-grid">'+list.map(card).join('')+'</div></section>';
         }).join('');
         empty.hidden = found.length > 0;
         categories.forEach(b => { const active = b.dataset.category === state.category; b.classList.toggle('is-selected', active); b.setAttribute('aria-pressed', String(active)); });
@@ -251,6 +253,39 @@ export default function ArchiveBrowser({ archiveSessions, archiveEvents, archive
       }, { signal });
       search.addEventListener('focus', () => { if (search.value.trim()) suggest(); }, { signal });
       function reset() { search.value = ''; state.category = ''; state.entity = null; hideSuggestions(); render(); }
+      // Conference links are navigation, not filters. Restore all sessions only
+      // when the current filters hide the requested conference.
+      function jumpToConference(id, focus = false) {
+        if (!events.some(event => event.id === id)) {
+          if (conferenceSelect) conferenceSelect.value = '';
+          return;
+        }
+        let section = document.getElementById(id);
+        if (!section) {
+          reset();
+          section = document.getElementById(id);
+        }
+        if (!section) return;
+        if (conferenceSelect) conferenceSelect.value = id;
+        if (focus) section.focus({ preventScroll: true });
+        section.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      function jumpFromHash() {
+        let id;
+        try { id = decodeURIComponent(window.location.hash.slice(1)); }
+        catch { return; }
+        jumpToConference(id);
+      }
+      conferenceSelect?.addEventListener('change', () => {
+        const id = conferenceSelect.value;
+        if (!id) return;
+        if (window.location.hash !== '#' + id) {
+          window.history.pushState(window.history.state, '', '#' + id);
+        }
+        jumpToConference(id, true);
+      }, { signal });
+      window.addEventListener('hashchange', jumpFromHash, { signal });
+      window.addEventListener('popstate', jumpFromHash, { signal });
       categories.forEach(b => b.addEventListener('click', () => {
         state.category = b.dataset.category;
         if (state.entity && !entityCount(state.entity)) state.entity = null;
@@ -277,6 +312,9 @@ export default function ArchiveBrowser({ archiveSessions, archiveEvents, archive
         dialog.showModal();
       }, { signal });
       render();
+      // The archive cards are rendered after hydration, so initial deep links
+      // need a second scroll once their target section exists.
+      jumpFromHash();
     })();
     return () => {
       ac.abort();

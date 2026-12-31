@@ -180,3 +180,29 @@
 .other-company-suggestions{max-width:850px;margin:0 auto}
 .other-company-suggestions .selection-form{border-color:#dce4e8;background:#f7f8f8;margin-bottom:12px}
 .other-company-suggestions .december-request-intro h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+
+/* Keep conference navigation and the recording player on the unified archive. */
+.archive-conference-anchor{scroll-margin-top:100px}
+.archive-conference-anchor:focus{outline:none}
+.archive-conference-jump{display:flex;align-items:center;gap:10px;flex:0 1 560px;min-width:0}
+.archive-conference-jump label{font:700 .88rem/1.3 var(--sans);white-space:nowrap;color:#163c50}
+.archive-conference-jump select{font:600 .93rem/1.35 var(--sans);color:#163c50;background:#fff;border:1px solid #cddbdc;border-radius:7px;padding:11px 32px 11px 12px;min-height:46px;width:100%;min-width:0}
+.archive-conference-jump select:focus-visible{outline:2px solid #b48a36;outline-offset:2px}
+@media(max-width:760px){
+ .archive-search-row:has(.archive-search-combobox[hidden]):has(.archive-conference-jump){display:flex;flex-wrap:wrap;width:100%}
+ .archive-conference-jump{flex:1 1 100%;align-items:stretch;flex-direction:column;gap:7px}
+ .archive-conference-anchor{scroll-margin-top:70px}
+}
+
+/* One request form for management meetings and additional company suggestions. */
+.meeting-contact-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:12px}
+.meeting-contact-fields>label{display:grid;gap:6px;min-width:0}
+.selection-form .meeting-field-hint{font-size:.88rem;color:#536c7d;margin:0}
+.meeting-suggestions-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meeting-suggestions-heading h2{margin:0}
+.meeting-optional{font-size:.78rem;color:#536c7d;font-weight:600}
+.meeting-submit-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.meeting-submit-row .inline-note{margin:0;flex:1;font-size:.82rem}
+.meeting-submit-row .btn{flex-shrink:0}
+@media(max-width:760px){.meeting-contact-fields{grid-template-columns:1fr}.meeting-submit-row{flex-direction:column;align-items:stretch}.meeting-submit-row .btn{width:100%}}
+@media(max-width:430px){.meeting-suggestions .suggestion-input{flex-direction:column}.meeting-suggestions .suggestion-input .btn{align-self:flex-start}}
